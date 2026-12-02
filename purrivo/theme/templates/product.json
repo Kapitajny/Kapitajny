@@ -1,0 +1,83 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "info-delivery": {
+          "type": "info",
+          "settings": {
+            "icon": "truck",
+            "title": "Dostawa",
+            "text": "<p>Metody, czas i koszt dostawy zobaczysz przed płatnością. <a href=\"/policies/shipping-policy\">Warunki dostawy</a></p>"
+          }
+        },
+        "info-returns": {
+          "type": "info",
+          "settings": {
+            "icon": "return",
+            "title": "14 dni na zwrot",
+            "text": "<p>Możesz odstąpić od umowy bez podania przyczyny. <a href=\"/policies/refund-policy\">Zwroty i reklamacje</a></p>"
+          }
+        },
+        "info-payment": {
+          "type": "info",
+          "settings": {
+            "icon": "shield",
+            "title": "Bezpieczna płatność",
+            "text": "<p>Płacisz w Shopify Checkout – szyfrowane połączenie, dane karty nie trafiają do sklepu.</p>"
+          }
+        }
+      },
+      "block_order": ["info-delivery", "info-returns", "info-payment"],
+      "settings": {
+        "subtitle": "Interaktywna piłka dla kota",
+        "sticky_bar": true,
+        "show_dynamic_checkout": false
+      }
+    },
+    "details": {
+      "type": "product-details",
+      "blocks": {
+        "h-1": { "type": "highlight", "settings": { "icon": "motion", "title": "Toczy się sama", "text": "<p>Po włączeniu piłka porusza się bez Twojej pomocy, więc kot ma za czym gonić.</p>" } },
+        "h-2": { "type": "highlight", "settings": { "icon": "tail", "title": "Ruchomy ogonek", "text": "<p>Ogonek zamocowany przy piłce porusza się razem z nią i zachęca do łapania.</p>" } },
+        "h-3": { "type": "highlight", "settings": { "icon": "bolt", "title": "Ładowanie przez USB", "text": "<p>Piłkę ładujesz kablem USB – szczegóły w instrukcji producenta.</p>" } },
+        "s-1": { "type": "spec", "settings": { "label": "Wymiary", "value": "" } },
+        "s-2": { "type": "spec", "settings": { "label": "Waga", "value": "" } },
+        "s-3": { "type": "spec", "settings": { "label": "Materiał", "value": "" } },
+        "s-4": { "type": "spec", "settings": { "label": "Akumulator i czas pracy", "value": "" } },
+        "s-5": { "type": "spec", "settings": { "label": "Czas ładowania", "value": "" } },
+        "s-6": { "type": "spec", "settings": { "label": "Tryby pracy", "value": "" } },
+        "s-7": { "type": "spec", "settings": { "label": "Zawartość zestawu", "value": "" } },
+        "s-8": { "type": "spec", "settings": { "label": "Producent", "value": "" } },
+        "s-9": { "type": "spec", "settings": { "label": "Podmiot odpowiedzialny w UE", "value": "" } },
+        "s-10": { "type": "spec", "settings": { "label": "Model / identyfikator produktu", "value": "" } },
+        "s-11": { "type": "spec", "settings": { "label": "Ostrzeżenia dotyczące bezpieczeństwa", "value": "" } }
+      },
+      "block_order": ["h-1", "h-2", "h-3", "s-1", "s-2", "s-3", "s-4", "s-5", "s-6", "s-7", "s-8", "s-9", "s-10", "s-11"],
+      "settings": { "heading": "Najważniejsze cechy", "specs_heading": "Specyfikacja" }
+    },
+    "how-it-works": {
+      "type": "how-it-works",
+      "blocks": {
+        "step-1": { "type": "step", "settings": { "title": "Naładuj", "text": "<p>Podłącz piłkę kablem USB i naładuj ją przed pierwszą zabawą.</p>" } },
+        "step-2": { "type": "step", "settings": { "title": "Włącz", "text": "<p>Uruchom piłkę przyciskiem na obudowie i postaw ją na podłodze.</p>" } },
+        "step-3": { "type": "step", "settings": { "title": "Obserwuj pogoń", "text": "<p>Piłka rusza, ogonek kusi, kot robi resztę. Po zabawie wyłącz piłkę i schowaj ją.</p>" } }
+      },
+      "block_order": ["step-1", "step-2", "step-3"],
+      "settings": { "heading": "Jak to działa", "text": "", "anchor": "jak-to-dziala" }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": { "type": "question", "settings": { "question": "Jak długo trwa ładowanie i ile piłka działa?", "answer": "" } },
+        "q-2": { "type": "question", "settings": { "question": "Czy ogonek można zdjąć lub wymienić?", "answer": "" } },
+        "q-3": { "type": "question", "settings": { "question": "Na jakich podłogach działa piłka?", "answer": "" } },
+        "q-4": { "type": "question", "settings": { "question": "Jak czyścić piłkę?", "answer": "<p>Przecieraj obudowę suchą lub lekko wilgotną ściereczką. Nie zanurzaj piłki w wodzie i nie myj jej pod bieżącą wodą – to urządzenie elektroniczne.</p>" } },
+        "q-5": { "type": "question", "settings": { "question": "Czy mogę zwrócić produkt?", "answer": "<p>Tak. Jako konsument masz 14 dni na odstąpienie od umowy bez podania przyczyny. Zasady opisuje <a href=\"/policies/refund-policy\">polityka zwrotów i reklamacji</a>.</p>" } }
+      },
+      "block_order": ["q-1", "q-2", "q-3", "q-4", "q-5"],
+      "settings": { "heading": "Pytania o produkt", "anchor": "faq", "structured_data": true }
+    }
+  },
+  "order": ["main", "details", "how-it-works", "faq"]
+}

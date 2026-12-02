@@ -1,0 +1,138 @@
+{
+  "accessibility": {
+    "close": "Zamknij",
+    "skip_to_content": "Przejdź do treści"
+  },
+  "general": {
+    "shop_now": "Kup teraz",
+    "payment": {
+      "methods": "Metody płatności"
+    },
+    "pagination": {
+      "label": "Paginacja",
+      "next": "Następna strona",
+      "previous": "Poprzednia strona",
+      "page": "Strona {{ current }} z {{ total }}"
+    }
+  },
+  "sections": {
+    "announcement": {
+      "label": "Ogłoszenie"
+    },
+    "header": {
+      "menu": "Menu",
+      "navigation": "Nawigacja główna",
+      "home": "strona główna"
+    },
+    "footer": {
+      "title": "Stopka",
+      "contact_form": "Formularz kontaktowy"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Dodaj do koszyka",
+      "sold_out": "Wyprzedane",
+      "unavailable": "Niedostępne",
+      "gallery": "Galeria zdjęć produktu",
+      "show_media": "Pokaż zdjęcie {{ index }}",
+      "variant": "Wariant",
+      "taxes_included": "Cena zawiera VAT.",
+      "price": {
+        "from_price_html": "od {{ price }}",
+        "regular_price": "Cena regularna",
+        "sale_price": "Cena promocyjna",
+        "lowest_30_days": "Najniższa cena z 30 dni przed obniżką: {{ price }}"
+      },
+      "quantity": {
+        "label": "Ilość",
+        "input_label": "Ilość: {{ product }}",
+        "increase": "Zwiększ ilość: {{ product }}",
+        "decrease": "Zmniejsz ilość: {{ product }}"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Koszyk",
+      "checkout": "Przejdź do kasy",
+      "continue_shopping": "Zobacz PURRIVO Smart Ball",
+      "empty": "Twój koszyk jest pusty",
+      "empty_text": "Dodaj piłkę do koszyka, a zobaczysz tu podsumowanie zamówienia.",
+      "subtotal": "Suma",
+      "update": "Zaktualizuj koszyk",
+      "remove": "Usuń",
+      "remove_title": "Usuń {{ title }} z koszyka",
+      "each": "{{ price }} / szt.",
+      "error": "Nie udało się zaktualizować koszyka. Odśwież stronę i spróbuj ponownie.",
+      "added": "Dodano do koszyka",
+      "quantity_updated": "Zaktualizowano ilość",
+      "item_removed": "Usunięto produkt z koszyka",
+      "taxes_included": "Ceny zawierają VAT.",
+      "taxes_excluded": "Podatki zostaną naliczone przy kasie.",
+      "shipping_at_checkout": "Koszt dostawy zobaczysz w następnym kroku.",
+      "free_shipping_remaining_html": "Brakuje <strong>{{ amount }}</strong> do darmowej dostawy",
+      "free_shipping_reached": "Masz darmową dostawę",
+      "item_count": {
+        "one": "{{ count }} produkt w koszyku",
+        "few": "{{ count }} produkty w koszyku",
+        "many": "{{ count }} produktów w koszyku",
+        "other": "{{ count }} produktu w koszyku"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "empty": "Brak produktów w tej kolekcji."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Tej strony tu nie ma",
+      "subtext": "Może kot ją gdzieś zakopał. Sprawdź adres albo wróć do sklepu.",
+      "home": "Strona główna"
+    },
+    "collections": {
+      "title": "Kolekcje"
+    },
+    "search": {
+      "title": "Szukaj",
+      "label": "Szukaj w sklepie",
+      "placeholder": "Czego szukasz?",
+      "submit": "Szukaj",
+      "results_count": {
+        "one": "{{ count }} wynik dla „{{ terms }}”",
+        "few": "{{ count }} wyniki dla „{{ terms }}”",
+        "many": "{{ count }} wyników dla „{{ terms }}”",
+        "other": "{{ count }} wyniku dla „{{ terms }}”"
+      }
+    },
+    "contact": {
+      "form": {
+        "name": "Imię",
+        "email": "E-mail",
+        "order": "Numer zamówienia (opcjonalnie)",
+        "message": "Wiadomość",
+        "send": "Wyślij wiadomość",
+        "post_success": "Dziękujemy. Wiadomość została wysłana.",
+        "error_heading": "Popraw błędy w formularzu:"
+      }
+    },
+    "password": {
+      "owner_login": "Wejdź z hasłem",
+      "label": "Hasło",
+      "enter": "Wejdź",
+      "error": "Nieprawidłowe hasło."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Karta podarunkowa {{ shop }} o wartości {{ value }}",
+      "heading": "Twoja karta podarunkowa",
+      "disabled": "Karta jest nieaktywna.",
+      "expires_on": "Ważna do {{ expires_on }}",
+      "shop_link": "Przejdź do sklepu",
+      "add_to_apple_wallet": "Dodaj do Apple Wallet"
+    }
+  }
+}

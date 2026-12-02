@@ -1,0 +1,88 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo_alt = settings.logo.alt | default: shop.name | escape
+-%}
+<sticky-header class="header-wrapper">
+  <header class="header container">
+    <button type="button" class="icon-button header__menu-toggle" aria-controls="MenuDrawer" aria-haspopup="dialog" data-menu-open aria-label="{{ 'sections.header.menu' | t }}">
+      {%- render 'icon', name: 'menu' -%}
+    </button>
+
+    <div class="header__brand">
+      <a href="{{ routes.root_url }}" class="header__logo" aria-label="{{ shop.name | escape }}{% if request.page_type != 'index' %} – {{ 'sections.header.home' | t }}{% endif %}">
+        {%- if settings.logo != blank -%}
+          {%- assign logo_w = settings.logo_width -%}
+          {%- assign logo_w2 = logo_w | times: 2 -%}
+          {{
+            settings.logo
+            | image_url: width: logo_w2
+            | image_tag: width: logo_w, alt: logo_alt, class: 'header__logo-image', loading: 'eager', style: 'width: var(--logo-width)'
+          }}
+        {%- else -%}
+          <span class="wordmark">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="header__nav" aria-label="{{ 'sections.header.navigation' | t }}">
+        <ul class="header__nav-list" role="list">
+          {%- for link in menu.links -%}
+            <li>
+              <a href="{{ link.url }}" class="header__nav-link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <a href="{{ routes.cart_url }}" class="header__cart" data-cart-open aria-label="{{ 'cart.general.title' | t }}">
+      {%- render 'icon', name: 'bag' -%}
+      <span id="CartCount">{% render 'cart-count' %}</span>
+    </a>
+  </header>
+</sticky-header>
+
+<menu-drawer>
+  <dialog class="drawer menu-drawer" id="MenuDrawer" aria-label="{{ 'sections.header.menu' | t }}">
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <span class="wordmark">{{ shop.name | escape }}</span>
+        <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+      <nav class="drawer__body menu-drawer__nav" aria-label="{{ 'sections.header.navigation' | t }}">
+        <ul role="list">
+          {%- for link in menu.links -%}
+            <li><a href="{{ link.url }}" class="menu-drawer__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+        {%- if settings.featured_product != blank -%}
+          <a href="{{ settings.featured_product.url }}" class="button button--primary button--full menu-drawer__cta">{{ 'general.shop_now' | t }}</a>
+        {%- endif -%}
+      </nav>
+    </div>
+  </dialog>
+</menu-drawer>
+
+{% style %}
+  .header { --logo-width: {{ settings.logo_width }}px; }
+{% endstyle %}
+
+{% schema %}
+{
+  "name": "Nagłówek",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu",
+      "info": "Zalecane pozycje: Sklep (produkt), O piłce (strona), FAQ (/#faq)."
+    }
+  ]
+}
+{% endschema %}

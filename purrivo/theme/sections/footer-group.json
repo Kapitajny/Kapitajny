@@ -1,0 +1,23 @@
+{
+  "type": "footer",
+  "name": "Stopka",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {
+        "brand_text": "<p>PURRIVO tworzy nowoczesne zabawki dla kotów, które traktujesz jak członka rodziny. Smart play. Happy cats.</p>",
+        "menu_heading": "Sklep",
+        "menu": "footer",
+        "policies_heading": "Informacje",
+        "contact_heading": "Kontakt",
+        "email": "",
+        "contact_page_link": "/pages/kontakt",
+        "phone": "",
+        "seller_info": ""
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

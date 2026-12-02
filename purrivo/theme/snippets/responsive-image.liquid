@@ -1,0 +1,69 @@
+{%- doc -%}
+  Responsive image. Uses an uploaded image (Shopify CDN serves WebP/AVIF automatically);
+  otherwise a bundled product photo from assets (AVIF + WebP, 1x/2x); otherwise a placeholder.
+
+  @param {image} [image] - Image chosen in the theme editor or product media
+  @param {string} [fallback] - Asset base name, e.g. 'purrivo-ball-hero' (expects .avif/.webp and @2x variants)
+  @param {number} [fallback_width] - Intrinsic width of the 1x fallback
+  @param {number} [fallback_height] - Intrinsic height of the 1x fallback
+  @param {string} [alt] - Alt text (falls back to the image's own alt)
+  @param {string} [sizes] - sizes attribute
+  @param {string} [widths] - Comma-separated widths for uploaded images
+  @param {boolean} [priority] - Above-the-fold image: eager + fetchpriority high
+  @param {string} [class] - CSS class for the img element
+  @param {string} [placeholder] - placeholder_svg_tag name
+{%- enddoc -%}
+{%- liquid
+  assign img_sizes = sizes | default: '100vw'
+  assign img_widths = widths | default: '360, 540, 720, 960, 1200, 1600, 2000'
+  assign img_loading = 'lazy'
+  assign img_fetch = 'auto'
+  if priority
+    assign img_loading = 'eager'
+    assign img_fetch = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {%- assign alt_text = alt | default: image.alt | escape -%}
+  {{
+    image
+    | image_url: width: 2000
+    | image_tag:
+      widths: img_widths,
+      sizes: img_sizes,
+      loading: img_loading,
+      fetchpriority: img_fetch,
+      decoding: 'async',
+      alt: alt_text,
+      class: class
+  }}
+{%- elsif fallback != blank -%}
+  {%- liquid
+    assign w1 = fallback_width | default: 600
+    assign h1 = fallback_height | default: w1
+    assign w2 = w1 | times: 2
+    assign avif1 = fallback | append: '.avif' | asset_url
+    assign avif2 = fallback | append: '@2x.avif' | asset_url
+    assign webp1 = fallback | append: '.webp' | asset_url
+    assign webp2 = fallback | append: '@2x.webp' | asset_url
+  -%}
+  <picture>
+    <source type="image/avif" srcset="{{ avif1 }} {{ w1 }}w, {{ avif2 }} {{ w2 }}w" sizes="{{ img_sizes }}">
+    <img
+      src="{{ webp1 }}"
+      srcset="{{ webp1 }} {{ w1 }}w, {{ webp2 }} {{ w2 }}w"
+      sizes="{{ img_sizes }}"
+      width="{{ w1 }}"
+      height="{{ h1 }}"
+      alt="{{ alt | escape }}"
+      loading="{{ img_loading }}"
+      fetchpriority="{{ img_fetch }}"
+      decoding="async"
+      {% if class != blank %}
+        class="{{ class }}"
+      {% endif %}
+    >
+  </picture>
+{%- else -%}
+  {{ placeholder | default: 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+{%- endif -%}

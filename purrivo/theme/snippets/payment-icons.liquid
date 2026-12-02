@@ -1,0 +1,45 @@
+{%- doc -%}
+  Payment logos. Shows ONLY methods Shopify reports as enabled for the store
+  (shop.enabled_payment_types, depends on the configured payment provider, region and currency),
+  plus methods the merchant explicitly confirmed in Theme settings > Payment logos
+  (for providers that Shopify does not report, e.g. BLIK through a third-party gateway).
+  Renders nothing when no method is confirmed.
+  @param {string} [class] - Extra CSS class
+{%- enddoc -%}
+{%- liquid
+  assign confirmed = ''
+  if settings.payment_confirmed_blik
+    assign confirmed = confirmed | append: 'blik,'
+  endif
+  if settings.payment_confirmed_visa
+    assign confirmed = confirmed | append: 'visa,'
+  endif
+  if settings.payment_confirmed_master
+    assign confirmed = confirmed | append: 'master,'
+  endif
+  if settings.payment_confirmed_paypal
+    assign confirmed = confirmed | append: 'paypal,'
+  endif
+  if settings.payment_confirmed_apple_pay
+    assign confirmed = confirmed | append: 'apple_pay,'
+  endif
+  if settings.payment_confirmed_google_pay
+    assign confirmed = confirmed | append: 'google_pay,'
+  endif
+  assign confirmed_list = confirmed | split: ','
+-%}
+{%- capture payment_items -%}
+  {%- for type in shop.enabled_payment_types -%}
+    <li class="payment-icons__item">{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+  {%- endfor -%}
+  {%- for type in confirmed_list -%}
+    {%- unless shop.enabled_payment_types contains type -%}
+      <li class="payment-icons__item">{{ type | payment_type_svg_tag: class: 'payment-icon' }}</li>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{%- if payment_items != blank -%}
+  <ul class="payment-icons {{ class }}" role="list" aria-label="{{ 'general.payment.methods' | t }}">
+    {{- payment_items -}}
+  </ul>
+{%- endif -%}

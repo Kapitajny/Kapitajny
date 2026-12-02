@@ -1,0 +1,8 @@
+{%- doc -%}
+  A note visible ONLY in the theme editor, used where the merchant must supply real data
+  (specifications, seller details, lifestyle photo). Customers never see it.
+  @param {string} text - Hint text
+{%- enddoc -%}
+{%- if request.design_mode -%}
+  <p class="editor-hint">{{ text }}</p>
+{%- endif -%}

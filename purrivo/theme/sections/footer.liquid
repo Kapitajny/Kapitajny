@@ -1,0 +1,133 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign has_contact = false
+  if section.settings.email != blank or section.settings.phone != blank or section.settings.contact_text != blank
+    assign has_contact = true
+  endif
+-%}
+<footer class="footer" aria-labelledby="FooterTitle">
+  <h2 class="visually-hidden" id="FooterTitle">{{ 'sections.footer.title' | t }}</h2>
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a href="{{ routes.root_url }}" class="wordmark footer__wordmark">{{ shop.name | escape }}</a>
+        {%- if section.settings.brand_text != blank -%}
+          <div class="footer__text">{{ section.settings.brand_text }}</div>
+        {%- endif -%}
+        {%- liquid
+          assign socials = 'instagram,facebook,tiktok,youtube' | split: ','
+        -%}
+        <ul class="footer__social" role="list">
+          {%- for s in socials -%}
+            {%- assign key = 'social_' | append: s -%}
+            {%- if settings[key] != blank -%}
+              <li>
+                <a href="{{ settings[key] }}" class="icon-button" target="_blank" rel="noopener" aria-label="{{ s | capitalize }}">
+                  {%- render 'icon', name: s -%}
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+
+      {%- if menu.links.size > 0 -%}
+        <nav class="footer__col" aria-labelledby="FooterMenu-{{ section.id }}">
+          <h3 class="footer__heading" id="FooterMenu-{{ section.id }}">{{ section.settings.menu_heading | escape }}</h3>
+          <ul role="list">
+            {%- for link in menu.links -%}
+              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+
+      <nav class="footer__col" aria-labelledby="FooterPolicies-{{ section.id }}">
+        <h3 class="footer__heading" id="FooterPolicies-{{ section.id }}">{{ section.settings.policies_heading | escape }}</h3>
+        <ul role="list">
+          {%- for policy in shop.policies -%}
+            {%- if policy != blank -%}
+              <li><a href="{{ policy.url }}">{{ policy.title | escape }}</a></li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+        {%- if shop.policies.size == 0 -%}
+          {% render 'editor-hint', text: 'Dodaj regulamin, politykę prywatności, zwrotów, dostawy i dane kontaktowe w Ustawienia > Zasady. Szablony: purrivo/docs/legal.' %}
+        {%- endif -%}
+      </nav>
+
+      {%- if has_contact or section.settings.contact_page_link != blank or request.design_mode -%}
+      <div class="footer__col">
+        <h3 class="footer__heading">{{ section.settings.contact_heading | escape }}</h3>
+        {%- if has_contact -%}
+          <ul role="list" class="footer__contact">
+            {%- if section.settings.email != blank -%}
+              <li><a href="mailto:{{ section.settings.email }}">{%- render 'icon', name: 'mail' -%}{{ section.settings.email | escape }}</a></li>
+            {%- endif -%}
+            {%- if section.settings.phone != blank -%}
+              <li><a href="tel:{{ section.settings.phone | remove: ' ' }}">{%- render 'icon', name: 'phone' -%}{{ section.settings.phone | escape }}</a></li>
+            {%- endif -%}
+          </ul>
+          {%- if section.settings.contact_text != blank -%}
+            <div class="footer__text">{{ section.settings.contact_text }}</div>
+          {%- endif -%}
+        {%- else -%}
+          {% render 'editor-hint', text: 'Uzupełnij e-mail i/lub telefon kontaktowy sklepu.' %}
+        {%- endif -%}
+        {%- if section.settings.contact_page_link != blank -%}
+          <p><a href="{{ section.settings.contact_page_link }}" class="footer__link">{{ 'sections.footer.contact_form' | t }}</a></p>
+        {%- endif -%}
+      </div>
+      {%- endif -%}
+    </div>
+
+    <div class="footer__seller">
+      {%- if section.settings.seller_info != blank -%}
+        <div class="footer__seller-info">{{ section.settings.seller_info }}</div>
+      {%- else -%}
+        {% render 'editor-hint', text: 'Informacje o sprzedawcy są wymagane prawem: firma, adres, NIP, REGON/KRS, e-mail. Uzupełnij pole „Informacje o sprzedawcy”.' %}
+      {%- endif -%}
+    </div>
+
+    <div class="footer__bottom">
+      <p class="footer__copyright">© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+      {% render 'payment-icons', class: 'footer__payments' %}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Stopka",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "brand_text",
+      "label": "Opis marki",
+      "default": "<p>PURRIVO tworzy nowoczesne zabawki dla kotów, które traktujesz jak członka rodziny. Smart play. Happy cats.</p>"
+    },
+    { "type": "text", "id": "menu_heading", "label": "Nagłówek menu", "default": "Sklep" },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+    { "type": "text", "id": "policies_heading", "label": "Nagłówek dokumentów", "default": "Informacje" },
+    {
+      "type": "paragraph",
+      "content": "Linki do dokumentów (regulamin, prywatność, zwroty, dostawa, dane kontaktowe) pojawiają się automatycznie po ich uzupełnieniu w Ustawienia > Zasady."
+    },
+    { "type": "header", "content": "Kontakt" },
+    { "type": "text", "id": "contact_heading", "label": "Nagłówek", "default": "Kontakt" },
+    { "type": "text", "id": "email", "label": "E-mail" },
+    { "type": "text", "id": "phone", "label": "Telefon" },
+    { "type": "richtext", "id": "contact_text", "label": "Dodatkowe informacje", "info": "Np. godziny odpowiedzi na wiadomości." },
+    { "type": "url", "id": "contact_page_link", "label": "Link do formularza kontaktowego", "default": "/pages/kontakt" },
+    { "type": "header", "content": "Sprzedawca" },
+    {
+      "type": "richtext",
+      "id": "seller_info",
+      "label": "Informacje o sprzedawcy",
+      "info": "Wymagane: pełna nazwa firmy, adres, NIP, REGON lub KRS. Nie publikuj sklepu bez tych danych."
+    }
+  ]
+}
+{% endschema %}

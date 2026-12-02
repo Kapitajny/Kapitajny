@@ -1,0 +1,171 @@
+{
+  "sections": {
+    "intro": {
+      "type": "page-intro",
+      "settings": {
+        "heading": "O piłce",
+        "text": "<p>Wszystko, co warto wiedzieć o PURRIVO Smart Ball: jak działa, jak jej używać, co daje Twojemu kotu i jak o nią dbać.</p>",
+        "show_page_content": false,
+        "show_image": true,
+        "image_alt": "PURRIVO Smart Ball z ruchomym ogonkiem"
+      }
+    },
+    "how": {
+      "type": "media-text",
+      "settings": {
+        "fallback": "purrivo-ball-detail",
+        "image_alt": "Budowa piłki PURRIVO – korpus, obudowa z przyciskiem i mocowanie ogonka",
+        "image_position": "right",
+        "surface": "default",
+        "heading": "Jak działa piłka?",
+        "text": "<p>Po włączeniu piłka sama toczy się po podłodze. Przymocowany do niej ogonek porusza się razem z nią, przypominając uciekającą zdobycz – a to właśnie ruch uruchamia u kota chęć do pogoni.</p><p>Szczegółowe parametry (tryby pracy, czas działania) znajdziesz w specyfikacji na stronie produktu.</p>",
+        "anchor": "jak-dziala"
+      }
+    },
+    "use": {
+      "type": "media-text",
+      "blocks": {
+        "u-1": {
+          "type": "point",
+          "settings": {
+            "text": "Przed pierwszym użyciem naładuj piłkę kablem USB."
+          }
+        },
+        "u-2": {
+          "type": "point",
+          "settings": {
+            "text": "Włącz piłkę przyciskiem i postaw ją na płaskiej podłodze."
+          }
+        },
+        "u-3": {
+          "type": "point",
+          "settings": {
+            "text": "Pierwsze sesje prowadź przy kocie i obserwuj jego reakcję."
+          }
+        },
+        "u-4": {
+          "type": "point",
+          "settings": {
+            "text": "Po zabawie wyłącz piłkę i schowaj ją poza zasięgiem kota."
+          }
+        }
+      },
+      "block_order": [
+        "u-1",
+        "u-2",
+        "u-3",
+        "u-4"
+      ],
+      "settings": {
+        "fallback": "none",
+        "image_alt": "Niebieska piłka PURRIVO z limonkowym ogonkiem",
+        "image_position": "left",
+        "surface": "cream",
+        "heading": "Jak używać?",
+        "text": "<p>Krótkie, regularne sesje sprawdzają się lepiej niż jedna długa. Zakończ zabawę, gdy kot traci zainteresowanie – piłka znów będzie atrakcją następnym razem.</p>",
+        "anchor": "jak-uzywac",
+        "editor_hint": "Wybierz zdjęcie kota bawiącego się piłką. Bez zdjęcia sekcja wyświetla się klientom jako sam tekst."
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "blocks": {
+        "b-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "motion",
+            "title": "Ruch",
+            "text": "<p>Pogoń za piłką to naturalna okazja do aktywności dla kota mieszkającego w domu.</p>"
+          }
+        },
+        "b-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "paw",
+            "title": "Instynkt",
+            "text": "<p>Czajenie się, skok i łapanie – zabawa daje ujście zachowaniom łowieckim.</p>"
+          }
+        },
+        "b-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "title": "Zainteresowanie",
+            "text": "<p>Coś, co się porusza, przyciąga uwagę i przerywa nudę w ciągu dnia.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b-1",
+        "b-2",
+        "b-3"
+      ],
+      "settings": {
+        "heading": "Jakie korzyści daje kotu?",
+        "heading_visually_hidden": false
+      }
+    },
+    "care": {
+      "type": "media-text",
+      "blocks": {
+        "c-1": {
+          "type": "point",
+          "settings": {
+            "text": "Przecieraj obudowę suchą lub lekko wilgotną ściereczką."
+          }
+        },
+        "c-2": {
+          "type": "point",
+          "settings": {
+            "text": "Nie zanurzaj piłki w wodzie – to urządzenie elektroniczne."
+          }
+        },
+        "c-3": {
+          "type": "point",
+          "settings": {
+            "text": "Regularnie sprawdzaj ogonek i obudowę. Uszkodzone elementy wymień lub przestań używać piłki."
+          }
+        },
+        "c-4": {
+          "type": "point",
+          "settings": {
+            "text": "Ładuj piłkę zgodnie z instrukcją producenta i pod nadzorem."
+          }
+        }
+      },
+      "block_order": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4"
+      ],
+      "settings": {
+        "fallback": "purrivo-ball-cats",
+        "image_alt": "Kocięta z piłką PURRIVO i kablem do ładowania",
+        "editor_hint": "Dodaj zdjęcie lub grafikę: piłka podczas ładowania albo zestaw (piłka, ogonek, kabel).",
+        "image_position": "right",
+        "surface": "default",
+        "heading": "Jak dbać o produkt?",
+        "text": "<p>Kilka prostych nawyków pomoże zachować piłkę w dobrym stanie i bezpiecznie z niej korzystać.</p>",
+        "anchor": "pielegnacja"
+      }
+    },
+    "cta": {
+      "type": "final-cta",
+      "settings": {
+        "heading": "Gotowy na pierwszą pogoń?",
+        "text": "<p>PURRIVO Smart Ball. Smart play. Happy cats.</p>",
+        "button_label": "Kup teraz",
+        "show_price": true
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "how",
+    "use",
+    "benefits",
+    "care",
+    "cta"
+  ]
+}

@@ -1,0 +1,28 @@
+{%- doc -%}
+  Product card for collection and search results.
+  @param {product} product - Product
+  @param {boolean} [priority] - Above-the-fold
+{%- enddoc -%}
+<article class="product-card">
+  <a href="{{ product.url }}" class="product-card__link">
+    <div class="product-card__stage">
+      {%- if product.featured_media -%}
+        {%- assign card_alt = product.featured_media.alt | default: product.title -%}
+        {% render 'responsive-image',
+          image: product.featured_media.preview_image,
+          alt: card_alt,
+          sizes: '(min-width: 990px) 50vw, 92vw',
+          widths: '360, 540, 720, 960, 1200',
+          priority: priority,
+          class: 'stage-image'
+        %}
+      {%- else -%}
+        {% render 'responsive-image', fallback: 'purrivo-ball-hero', fallback_width: 446, fallback_height: 448, alt: product.title, sizes: '(min-width: 990px) 50vw, 92vw', class: 'stage-image' %}
+      {%- endif -%}
+    </div>
+    <div class="product-card__info">
+      <h2 class="h3 product-card__title">{{ product.title | escape }}</h2>
+      {% render 'price', product: product, show_from: true %}
+    </div>
+  </a>
+</article>

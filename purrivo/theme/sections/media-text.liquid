@@ -1,0 +1,127 @@
+{%- liquid
+  assign fb = section.settings.fallback
+  assign fb_w = 446
+  assign fb_h = 448
+  if fb == 'purrivo-ball-detail'
+    assign fb_w = 432
+    assign fb_h = 433
+  elsif fb == 'purrivo-ball-cats'
+    assign fb_w = 225
+    assign fb_h = 222
+  elsif fb == 'none'
+    assign fb = ''
+  endif
+  assign points = section.blocks | where: 'type', 'point'
+  assign anchor = section.settings.anchor | handle
+  assign text_only = false
+  if section.settings.image == blank and fb == ''
+    unless request.design_mode
+      assign text_only = true
+    endunless
+  endif
+-%}
+<section
+  class="section media-text media-text--{{ section.settings.image_position }}{% if section.settings.image == blank %} media-text--fallback{% endif %}{% if text_only %} media-text--text-only{% endif %}{% if section.settings.surface == 'cream' %} section--cream{% endif %}"
+  {% if anchor != blank %}id="{{ anchor }}"{% endif %}
+  aria-labelledby="MediaText-{{ section.id }}"
+>
+  <div class="container media-text__grid">
+    {%- unless text_only -%}
+    <div class="media-text__media">
+      <div class="media-text__stage">
+        {% render 'responsive-image',
+          image: section.settings.image,
+          fallback: fb,
+          fallback_width: fb_w,
+          fallback_height: fb_h,
+          alt: section.settings.image_alt,
+          sizes: '(min-width: 990px) 46vw, 92vw',
+          placeholder: 'lifestyle-1',
+          class: 'stage-image'
+        %}
+      </div>
+      {%- if section.settings.image == blank and section.settings.editor_hint != blank -%}
+        {% render 'editor-hint', text: section.settings.editor_hint %}
+      {%- endif -%}
+    </div>
+    {%- endunless -%}
+    <div class="media-text__copy">
+      <h2 class="h2" id="MediaText-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="rte media-text__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if points.size > 0 -%}
+        <ul class="checklist" role="list">
+          {%- for block in points -%}
+            <li {{ block.shopify_attributes }}>
+              {%- render 'icon', name: 'check' -%}
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+        <a href="{{ section.settings.button_link }}" class="button button--secondary">{{ section.settings.button_label | escape }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zdjęcie z tekstem",
+  "class": "section-media-text",
+  "max_blocks": 8,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Zdjęcie" },
+    { "type": "text", "id": "image_alt", "label": "Tekst alternatywny (ALT)" },
+    {
+      "type": "select",
+      "id": "fallback",
+      "label": "Zdjęcie zastępcze z motywu",
+      "info": "Używane, dopóki nie wybierzesz własnego zdjęcia.",
+      "default": "none",
+      "options": [
+        { "value": "none", "label": "Brak – sam tekst (dopóki nie wybierzesz zdjęcia)" },
+        { "value": "purrivo-ball-hero", "label": "Piłka z ogonkiem" },
+        { "value": "purrivo-ball-detail", "label": "Piłka z bliska i koty" },
+        { "value": "purrivo-ball-cats", "label": "Koty z piłką (małe zdjęcie)" }
+      ]
+    },
+    { "type": "text", "id": "editor_hint", "label": "Podpowiedź w edytorze", "info": "Widoczna tylko w edytorze motywu, gdy nie wybrano zdjęcia." },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Położenie zdjęcia",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Po lewej" },
+        { "value": "right", "label": "Po prawej" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "surface",
+      "label": "Tło sekcji",
+      "default": "default",
+      "options": [
+        { "value": "default", "label": "Warm White" },
+        { "value": "cream", "label": "Cream" }
+      ]
+    },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Nagłówek" },
+    { "type": "richtext", "id": "text", "label": "Tekst", "default": "<p>Opis.</p>" },
+    { "type": "text", "id": "button_label", "label": "Tekst przycisku" },
+    { "type": "url", "id": "button_link", "label": "Link przycisku" },
+    { "type": "text", "id": "anchor", "label": "Kotwica (ID sekcji)" }
+  ],
+  "blocks": [
+    {
+      "type": "point",
+      "name": "Punkt listy",
+      "settings": [{ "type": "text", "id": "text", "label": "Tekst", "default": "Punkt listy" }]
+    }
+  ],
+  "presets": [{ "name": "Zdjęcie z tekstem" }]
+}
+{% endschema %}

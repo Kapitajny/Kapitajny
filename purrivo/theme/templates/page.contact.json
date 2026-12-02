@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Kontakt",
+        "text": "<p>Masz pytanie o piłkę lub zamówienie? Napisz – odpowiemy najszybciej, jak to możliwe.</p>",
+        "privacy_note": "Wysyłając wiadomość, przekazujesz nam dane potrzebne do odpowiedzi. Szczegóły: <a href=\"/policies/privacy-policy\">polityka prywatności</a>."
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

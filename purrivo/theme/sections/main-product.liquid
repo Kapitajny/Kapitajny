@@ -1,0 +1,298 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign lowest = product.metafields.custom.lowest_price_30d.value
+  assign info_blocks = section.blocks | where: 'type', 'info'
+-%}
+
+<section class="product section--tight" aria-labelledby="ProductTitle-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="container product__grid">
+    {%- comment -%} Gallery {%- endcomment -%}
+    <product-gallery class="gallery" aria-label="{{ 'products.product.gallery' | t }}">
+      <ul class="gallery__slides" role="list" data-gallery-slides>
+        {%- for media in product.media -%}
+          <li
+            class="gallery__slide"
+            id="Slide-{{ section.id }}-{{ media.id }}"
+            data-media-id="{{ media.id }}"
+          >
+            <div class="gallery__stage">
+              {%- liquid
+                assign media_alt = media.alt | default: product.title
+                if forloop.first
+                  assign is_first = true
+                else
+                  assign is_first = false
+                endif
+              -%}
+              {% render 'responsive-image',
+                image: media.preview_image,
+                alt: media_alt,
+                sizes: '(min-width: 990px) 52vw, (min-width: 750px) 46vw, 100vw',
+                widths: '360, 540, 720, 960, 1200, 1600',
+                priority: is_first,
+                class: 'stage-image'
+              %}
+            </div>
+          </li>
+        {%- else -%}
+          <li class="gallery__slide">
+            <div class="gallery__stage">
+              {% render 'responsive-image',
+                fallback: 'purrivo-ball-hero',
+                fallback_width: 446,
+                fallback_height: 448,
+                alt: product.title,
+                sizes: '(min-width: 990px) 52vw, (min-width: 750px) 46vw, 100vw',
+                priority: true,
+                class: 'stage-image'
+              %}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if product.media.size > 1 -%}
+        <ul class="gallery__thumbs" role="list">
+          {%- for media in product.media -%}
+            <li>
+              <button
+                type="button"
+                class="gallery__thumb"
+                data-target="Slide-{{ section.id }}-{{ media.id }}"
+                data-media-id="{{ media.id }}"
+                {% if forloop.first %}
+                  aria-current="true"
+                {% endif %}
+                aria-label="{{ 'products.product.show_media' | t: index: forloop.index }}"
+              >
+                {{
+                  media.preview_image
+                  | image_url: width: 200
+                  | image_tag: widths: '100, 200', sizes: '88px', loading: 'lazy', alt: ''
+                }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </product-gallery>
+
+    {%- comment -%} Buy box {%- endcomment -%}
+    <div class="product__info">
+      <div class="product__sticky">
+        <h1 class="product__title" id="ProductTitle-{{ section.id }}">{{ product.title | escape }}</h1>
+        {%- if section.settings.subtitle != blank -%}
+          <p class="product__subtitle">{{ section.settings.subtitle | escape }}</p>
+        {%- endif -%}
+
+        <div class="product__price" id="Price-{{ section.id }}">
+          {% render 'price', product: product, variant: current_variant %}
+        </div>
+
+        {%- if current_variant.compare_at_price > current_variant.price -%}
+          {%- if lowest != blank -%}
+            {%- assign lowest_money = lowest | times: 100 | money -%}
+            <p class="product__omnibus">{{ 'products.product.price.lowest_30_days' | t: price: lowest_money }}</p>
+          {%- else -%}
+            {% render 'editor-hint', text: 'Promocja: uzupełnij metapole custom.lowest_price_30d (najniższa cena z 30 dni przed obniżką – wymóg dyrektywy Omnibus).' %}
+          {%- endif -%}
+        {%- endif -%}
+
+        {%- if cart.taxes_included or shop.taxes_included -%}
+          <p class="product__tax">{{ 'products.product.taxes_included' | t }}</p>
+        {%- endif -%}
+
+        {%- if product.description != blank -%}
+          <div class="product__description rte">{{ product.description }}</div>
+        {%- endif -%}
+
+        <variant-picker data-section="{{ section.id }}" data-form="{{ form_id }}" data-url="{{ product.url }}">
+          {%- unless product.has_only_default_variant -%}
+            {%- for option in product.options_with_values -%}
+              <fieldset class="option">
+                <legend class="option__legend">
+                  {{ option.name | escape }}: <span data-option-value="{{ forloop.index }}">{{ option.selected_value | escape }}</span>
+                </legend>
+                <div class="option__values">
+                  {%- for value in option.values -%}
+                    {%- assign opt_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index0 -%}
+                    <input
+                      type="radio"
+                      class="visually-hidden option__input"
+                      id="Option-{{ opt_id }}"
+                      name="Option-{{ section.id }}-{{ option.position }}"
+                      value="{{ value | escape }}"
+                      data-position="{{ option.position }}"
+                      {% if option.selected_value == value %}
+                        checked
+                      {% endif %}
+                    >
+                    <label class="option__pill" for="Option-{{ opt_id }}">{{ value | escape }}</label>
+                  {%- endfor -%}
+                </div>
+              </fieldset>
+            {%- endfor -%}
+          {%- endunless -%}
+          <script type="application/json" data-variants>
+            [
+              {%- for variant in product.variants -%}
+                {
+                  "id": {{ variant.id }},
+                  "options": {{ variant.options | json }},
+                  "available": {{ variant.available | json }},
+                  "price": {{ variant.price | money | json }},
+                  "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %},
+                  "media": {{ variant.featured_media.id | json }}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          </script>
+        </variant-picker>
+
+        <product-form class="product-form" data-section="{{ section.id }}">
+          {%- form 'product', product, id: form_id, class: 'product-form__form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+            <noscript>
+              {%- unless product.has_only_default_variant -%}
+                <label for="VariantSelect-{{ section.id }}">{{ 'products.product.variant' | t }}</label>
+                <select id="VariantSelect-{{ section.id }}" name="id">
+                  {%- for variant in product.variants -%}
+                    <option value="{{ variant.id }}" {% if variant == current_variant %}selected{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                      {{ variant.title | escape }} – {{ variant.price | money | strip_html }}
+                    </option>
+                  {%- endfor -%}
+                </select>
+              {%- endunless -%}
+            </noscript>
+
+            <div class="product-form__row">
+              <div class="product-form__quantity">
+                <label class="visually-hidden" for="Quantity-{{ section.id }}">{{ 'products.product.quantity.label' | t }}</label>
+                {%- liquid
+                  assign q_max = nil
+                  if current_variant.inventory_management == 'shopify' and current_variant.inventory_policy == 'deny' and current_variant.inventory_quantity > 0
+                    assign q_max = current_variant.inventory_quantity
+                  endif
+                  assign q_id = 'Quantity-' | append: section.id
+                -%}
+                {% render 'quantity-input', id: q_id, name: 'quantity', value: 1, min: 1, max: q_max, label: product.title %}
+              </div>
+              <button
+                type="submit"
+                name="add"
+                class="button button--primary button--large product-form__submit"
+                data-add-button
+                {% unless current_variant.available %}
+                  disabled
+                {% endunless %}
+              >
+                <span data-add-label>
+                  {%- if current_variant.available -%}
+                    {{ 'products.product.add_to_cart' | t }}
+                  {%- else -%}
+                    {{ 'products.product.sold_out' | t }}
+                  {%- endif -%}
+                </span>
+                <span class="spinner" aria-hidden="true"></span>
+              </button>
+            </div>
+            <p class="product-form__error" role="alert" hidden data-form-error></p>
+
+            {%- if section.settings.show_dynamic_checkout -%}
+              <div class="product-form__dynamic">{{ form | payment_button }}</div>
+            {%- endif -%}
+          {%- endform -%}
+        </product-form>
+
+        {%- if info_blocks.size > 0 -%}
+          <ul class="product__assurances" role="list">
+            {%- for block in info_blocks -%}
+              <li class="assurance" {{ block.shopify_attributes }}>
+                {%- render 'icon', name: block.settings.icon, class: 'assurance__icon' -%}
+                <div>
+                  <p class="assurance__title">{{ block.settings.title | escape }}</p>
+                  {%- if block.settings.text != blank -%}
+                    <div class="assurance__text">{{ block.settings.text }}</div>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {% render 'payment-icons', class: 'product__payments' %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.sticky_bar -%}
+  <sticky-buy-bar class="buy-bar" data-form="{{ form_id }}" hidden>
+    <div class="container buy-bar__inner">
+      <div class="buy-bar__product">
+        <p class="buy-bar__title">{{ product.title | escape }}</p>
+        <div class="buy-bar__price" data-buy-bar-price>{% render 'price', product: product, variant: current_variant %}</div>
+      </div>
+      <button type="submit" form="{{ form_id }}" name="add" class="button button--primary buy-bar__button" data-add-button {% unless current_variant.available %}disabled{% endunless %}>
+        <span data-add-label>
+          {%- if current_variant.available -%}
+            {{ 'products.product.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.product.sold_out' | t }}
+          {%- endif -%}
+        </span>
+      </button>
+    </div>
+  </sticky-buy-bar>
+{%- endif -%}
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Produkt",
+  "class": "section-main-product",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "subtitle", "label": "Podtytuł", "default": "Interaktywna piłka dla kota" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Pasek zakupu przy przewijaniu", "default": true },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Przyciski szybkiej płatności",
+      "info": "Np. Shop Pay, Apple Pay, Google Pay – pokazują się tylko, gdy są włączone w ustawieniach płatności Shopify.",
+      "default": false
+    },
+    {
+      "type": "paragraph",
+      "content": "Cena przed obniżką (Omnibus): utwórz metapole produktu custom.lowest_price_30d (liczba dziesiętna, w PLN). Wyświetla się, gdy ustawiona jest cena porównawcza."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "info",
+      "name": "Informacja (dostawa, zwroty…)",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikona",
+          "default": "truck",
+          "options": [
+            { "value": "truck", "label": "Dostawa" },
+            { "value": "return", "label": "Zwrot" },
+            { "value": "shield", "label": "Bezpieczna płatność" },
+            { "value": "clock", "label": "Czas" },
+            { "value": "heart", "label": "Serce" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Tytuł", "default": "Informacja" },
+        { "type": "richtext", "id": "text", "label": "Tekst" }
+      ]
+    }
+  ]
+}
+{% endschema %}

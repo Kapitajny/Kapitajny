@@ -1,0 +1,19 @@
+{%- doc -%}
+  Cart drawer shell (native <dialog>: focus trap, Esc, inert background).
+  Its contents are re-rendered through the Section Rendering API (section 'cart-drawer').
+{%- enddoc -%}
+<cart-drawer>
+  <dialog class="drawer cart-drawer" id="CartDrawer" aria-labelledby="CartDrawerTitle">
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h2 class="drawer__title" id="CartDrawerTitle">{{ 'cart.general.title' | t }}</h2>
+        <button type="button" class="icon-button" data-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+          {%- render 'icon', name: 'close' -%}
+        </button>
+      </div>
+      <div class="drawer__body" id="CartDrawerContents">
+        {% render 'cart-contents', context: 'drawer' %}
+      </div>
+    </div>
+  </dialog>
+</cart-drawer>

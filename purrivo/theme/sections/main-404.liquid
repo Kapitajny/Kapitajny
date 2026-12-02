@@ -1,0 +1,20 @@
+<section class="section--tight not-found" aria-labelledby="NotFound-{{ section.id }}">
+  <div class="container container--narrow not-found__inner">
+    <h1 class="page-intro__title" id="NotFound-{{ section.id }}">{{ 'templates.404.title' | t }}</h1>
+    <p class="lead">{{ 'templates.404.subtext' | t }}</p>
+    <div class="not-found__actions">
+      {%- if settings.featured_product != blank -%}
+        <a href="{{ settings.featured_product.url }}" class="button button--primary">{{ 'general.shop_now' | t }}</a>
+      {%- endif -%}
+      <a href="{{ routes.root_url }}" class="button button--secondary">{{ 'templates.404.home' | t }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Strona 404",
+  "class": "section-main-404",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,90 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "heading_line_1": "Play more.",
+        "heading_line_2": "Purr more.",
+        "text": "<p>PURRIVO Smart Ball to interaktywna piłka z ruchomym ogonkiem. Toczy się sama, więc Twój kot ma za czym gonić każdego dnia.</p>",
+        "button_label": "Kup teraz",
+        "button_link": "",
+        "show_price": true,
+        "image_alt": "PURRIVO Smart Ball – niebieska interaktywna piłka dla kota z limonkowym ogonkiem",
+        "animate": true
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "blocks": {
+        "benefit-1": { "type": "benefit", "settings": { "icon": "motion", "title": "Ruch, za którym chce się biec", "text": "<p>Piłka toczy się sama, więc kot ma za czym gonić – także wtedy, gdy nie masz czasu na wspólną zabawę.</p>" } },
+        "benefit-2": { "type": "benefit", "settings": { "icon": "tail", "title": "Ogonek, który kusi", "text": "<p>Ruchomy ogonek podąża za piłką i podsuwa kotu coś do złapania.</p>" } },
+        "benefit-3": { "type": "benefit", "settings": { "icon": "paw", "title": "Instynkt łowcy w domu", "text": "<p>Czajenie się, pogoń i skok to naturalne zachowania kota. Zabawa daje im bezpieczne ujście.</p>" } },
+        "benefit-4": { "type": "benefit", "settings": { "icon": "heart", "title": "Mniej nudy w ciągu dnia", "text": "<p>Krótkie sesje zabawy to prosty sposób na więcej aktywności kota, który mieszka w domu.</p>" } }
+      },
+      "block_order": ["benefit-1", "benefit-2", "benefit-3", "benefit-4"],
+      "settings": { "heading": "Dlaczego koty jej nie odpuszczają", "heading_visually_hidden": false }
+    },
+    "showcase": {
+      "type": "showcase",
+      "settings": {
+        "heading": "Smart play. Happy cats.",
+        "text": "<p>Jedna piłka, jeden ogonek i kot, który znów ma ochotę polować.</p>",
+        "image_alt": "PURRIVO Smart Ball z bliska – korpus piłki, mocowanie ogonka i dwa kocięta"
+      }
+    },
+    "how-it-works": {
+      "type": "how-it-works",
+      "blocks": {
+        "step-1": { "type": "step", "settings": { "title": "Naładuj", "text": "<p>Podłącz piłkę kablem USB i naładuj ją przed pierwszą zabawą.</p>" } },
+        "step-2": { "type": "step", "settings": { "title": "Włącz", "text": "<p>Uruchom piłkę przyciskiem na obudowie i postaw ją na podłodze.</p>" } },
+        "step-3": { "type": "step", "settings": { "title": "Obserwuj pogoń", "text": "<p>Piłka rusza, ogonek kusi, kot robi resztę. Po zabawie wyłącz piłkę i schowaj ją.</p>" } }
+      },
+      "block_order": ["step-1", "step-2", "step-3"],
+      "settings": { "heading": "Jak to działa", "text": "<p>Trzy kroki od pudełka do pierwszej pogoni.</p>", "anchor": "jak-to-dziala" }
+    },
+    "lifestyle": {
+      "type": "media-text",
+      "blocks": {
+        "point-1": { "type": "point", "settings": { "text": "Zabawa, którą kot może zacząć sam" } },
+        "point-2": { "type": "point", "settings": { "text": "Ruch, który przypomina uciekającą zdobycz" } },
+        "point-3": { "type": "point", "settings": { "text": "Chwila dla Ciebie, gdy kot poluje" } }
+      },
+      "block_order": ["point-1", "point-2", "point-3"],
+      "settings": {
+        "fallback": "purrivo-ball-cats",
+        "editor_hint": "Dodaj zdjęcie lifestyle: kot bawiący się PURRIVO Smart Ball w domu (min. 1600 px). Teraz wyświetla się małe zdjęcie produktowe.",
+        "image_alt": "Dwa kocięta bawiące się niebieską piłką PURRIVO z ogonkiem",
+        "image_position": "left",
+        "surface": "default",
+        "heading": "Codzienna dawka polowania",
+        "text": "<p>Koty potrzebują ruchu i wyzwań, także wtedy, gdy zostają w domu. PURRIVO Smart Ball daje im powód, by zejść z kanapy, a Tobie chwilę, by popatrzeć, jak polują.</p>",
+        "button_label": "Poznaj piłkę",
+        "button_link": "/pages/o-pilce",
+        "anchor": ""
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "q-1": { "type": "question", "settings": { "question": "Czy piłka będzie odpowiednia dla mojego kota?", "answer": "<p>Piłka jest dla kotów, które lubią gonić i łapać ruchome przedmioty. Pierwsze sesje prowadź przy kocie i obserwuj, jak reaguje.</p>" } },
+        "q-2": { "type": "question", "settings": { "question": "Jak długo piłka działa po naładowaniu?", "answer": "" } },
+        "q-3": { "type": "question", "settings": { "question": "Czy mogę zostawić kota samego z piłką?", "answer": "<p>Najlepiej bawić się pod nadzorem, zwłaszcza na początku. Po zabawie wyłącz piłkę i schowaj ją poza zasięgiem kota.</p>" } },
+        "q-4": { "type": "question", "settings": { "question": "Ile trwa dostawa?", "answer": "<p>Dostępne metody, czas i koszt dostawy zobaczysz przed płatnością. Szczegóły znajdziesz w <a href=\"/policies/shipping-policy\">warunkach dostawy</a>.</p>" } },
+        "q-5": { "type": "question", "settings": { "question": "Czy mogę zwrócić produkt?", "answer": "<p>Tak. Jako konsument masz 14 dni na odstąpienie od umowy bez podania przyczyny. Zasady opisuje <a href=\"/policies/refund-policy\">polityka zwrotów i reklamacji</a>.</p>" } },
+        "q-6": { "type": "question", "settings": { "question": "Jak mogę zapłacić?", "answer": "<p>Płatność odbywa się w bezpiecznym Shopify Checkout. Dostępne metody płatności zobaczysz na ostatnim kroku zamówienia.</p>" } }
+      },
+      "block_order": ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6"],
+      "settings": { "heading": "Najczęstsze pytania", "anchor": "faq", "structured_data": true }
+    },
+    "final-cta": {
+      "type": "final-cta",
+      "settings": {
+        "heading": "Daj kotu powód do zabawy.",
+        "text": "<p>PURRIVO Smart Ball. Smart play. Happy cats.</p>",
+        "button_label": "Kup teraz",
+        "show_price": true
+      }
+    }
+  },
+  "order": ["hero", "benefits", "showcase", "how-it-works", "lifestyle", "faq", "final-cta"]
+}

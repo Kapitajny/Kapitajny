@@ -1,0 +1,22 @@
+{
+  "name": "purrivo-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local preview, Theme Check, Playwright and Lighthouse tooling for the PURRIVO Shopify theme",
+  "type": "module",
+  "scripts": {
+    "preview": "node server/server.mjs",
+    "theme-check": "node scripts/theme-check.mjs",
+    "test": "playwright test --trace off",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "package": "node scripts/package-theme.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@shopify/theme-check-node": "^4.1.0",
+    "liquidjs": "^10.31.0"
+  }
+}

@@ -1,0 +1,85 @@
+{%- liquid
+  assign hero_product = section.settings.product | default: settings.featured_product
+  assign button_link = section.settings.button_link
+  if button_link == blank and hero_product != blank
+    assign button_link = hero_product.url
+  endif
+  assign img_alt = section.settings.image_alt | default: 'PURRIVO Smart Ball – interaktywna piłka dla kota z ruchomym ogonkiem'
+-%}
+<section class="hero{% if section.settings.animate %} hero--animate{% endif %}" aria-labelledby="Hero-{{ section.id }}">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 class="hero__title" id="Hero-{{ section.id }}">
+        <span class="hero__line"><span>{{ section.settings.heading_line_1 | escape }}</span></span>
+        {%- if section.settings.heading_line_2 != blank -%}
+          <span class="hero__line"><span>{{ section.settings.heading_line_2 | escape }}</span></span>
+        {%- endif -%}
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <div class="hero__text lead">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="hero__actions">
+        {%- if section.settings.button_label != blank and button_link != blank -%}
+          <a href="{{ button_link }}" class="button button--primary button--large">{{ section.settings.button_label | escape }}</a>
+        {%- endif -%}
+        {%- if section.settings.show_price and hero_product != blank -%}
+          {% render 'price', product: hero_product, show_from: true, class: 'hero__price' %}
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="hero__media">
+      <div class="hero__stage">
+        <div class="hero__ball">
+          {% render 'responsive-image',
+            image: section.settings.image,
+            fallback: 'purrivo-ball-hero',
+            fallback_width: 446,
+            fallback_height: 448,
+            alt: img_alt,
+            sizes: '(min-width: 990px) 46vw, 88vw',
+            priority: true,
+            class: 'stage-image'
+          %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "section-hero",
+  "settings": [
+    { "type": "text", "id": "heading_line_1", "label": "Nagłówek – wiersz 1", "default": "Play more." },
+    { "type": "text", "id": "heading_line_2", "label": "Nagłówek – wiersz 2", "default": "Purr more." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Opis",
+      "default": "<p>PURRIVO Smart Ball to interaktywna piłka z ruchomym ogonkiem. Toczy się sama, więc Twój kot ma za czym gonić każdego dnia.</p>"
+    },
+    { "type": "text", "id": "button_label", "label": "Tekst przycisku", "default": "Kup teraz" },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Link przycisku",
+      "info": "Puste = strona głównego produktu (Ustawienia motywu > Sklep)."
+    },
+    { "type": "product", "id": "product", "label": "Produkt", "info": "Puste = główny produkt z ustawień motywu." },
+    { "type": "checkbox", "id": "show_price", "label": "Pokaż cenę przy przycisku", "default": true },
+    { "type": "header", "content": "Zdjęcie" },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Zdjęcie produktu",
+      "info": "Najlepiej packshot na jasnym tle, min. 1600 × 1600 px. Bez zdjęcia używane jest zdjęcie dołączone do motywu."
+    },
+    { "type": "text", "id": "image_alt", "label": "Tekst alternatywny (ALT)" },
+    { "type": "checkbox", "id": "animate", "label": "Animacja wejścia piłki", "default": true }
+  ],
+  "presets": [{ "name": "Hero" }]
+}
+{% endschema %}

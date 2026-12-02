@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Shopify theme (Liquid) and its own dev tooling – not part of the Next.js app.
+    "purrivo/**",
   ]),
 ]);
 

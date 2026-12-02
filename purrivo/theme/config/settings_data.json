@@ -1,0 +1,21 @@
+{
+  "current": {
+    "logo_width": 120,
+    "cart_type": "drawer",
+    "free_shipping_threshold": 0,
+    "cart_shipping_note": "",
+    "payment_confirmed_blik": false,
+    "payment_confirmed_visa": false,
+    "payment_confirmed_master": false,
+    "payment_confirmed_paypal": false,
+    "payment_confirmed_apple_pay": false,
+    "payment_confirmed_google_pay": false
+  },
+  "presets": {
+    "Default": {
+      "logo_width": 120,
+      "cart_type": "drawer",
+      "free_shipping_threshold": 0
+    }
+  }
+}

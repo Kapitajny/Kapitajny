@@ -1,0 +1,134 @@
+{
+  "accessibility": {
+    "close": "Close",
+    "skip_to_content": "Skip to content"
+  },
+  "general": {
+    "shop_now": "Shop now",
+    "payment": {
+      "methods": "Payment methods"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "next": "Next page",
+      "previous": "Previous page",
+      "page": "Page {{ current }} of {{ total }}"
+    }
+  },
+  "sections": {
+    "announcement": {
+      "label": "Announcement"
+    },
+    "header": {
+      "menu": "Menu",
+      "navigation": "Main navigation",
+      "home": "home page"
+    },
+    "footer": {
+      "title": "Footer",
+      "contact_form": "Contact form"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to cart",
+      "sold_out": "Sold out",
+      "unavailable": "Unavailable",
+      "gallery": "Product gallery",
+      "show_media": "Show image {{ index }}",
+      "variant": "Variant",
+      "taxes_included": "Tax included.",
+      "price": {
+        "from_price_html": "From {{ price }}",
+        "regular_price": "Regular price",
+        "sale_price": "Sale price",
+        "lowest_30_days": "Lowest price in the 30 days before the discount: {{ price }}"
+      },
+      "quantity": {
+        "label": "Quantity",
+        "input_label": "Quantity for {{ product }}",
+        "increase": "Increase quantity for {{ product }}",
+        "decrease": "Decrease quantity for {{ product }}"
+      }
+    }
+  },
+  "cart": {
+    "general": {
+      "title": "Cart",
+      "checkout": "Check out",
+      "continue_shopping": "See PURRIVO Smart Ball",
+      "empty": "Your cart is empty",
+      "empty_text": "Add the ball to your cart and your order summary will appear here.",
+      "subtotal": "Subtotal",
+      "update": "Update cart",
+      "remove": "Remove",
+      "remove_title": "Remove {{ title }} from cart",
+      "each": "{{ price }} each",
+      "error": "The cart couldn't be updated. Refresh the page and try again.",
+      "added": "Added to cart",
+      "quantity_updated": "Quantity updated",
+      "item_removed": "Item removed from cart",
+      "taxes_included": "Tax included.",
+      "taxes_excluded": "Taxes are calculated at checkout.",
+      "shipping_at_checkout": "Shipping is calculated at the next step.",
+      "free_shipping_remaining_html": "<strong>{{ amount }}</strong> away from free shipping",
+      "free_shipping_reached": "You've unlocked free shipping",
+      "item_count": {
+        "one": "{{ count }} item in cart",
+        "other": "{{ count }} items in cart"
+      }
+    }
+  },
+  "collections": {
+    "general": {
+      "empty": "No products in this collection."
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "This page isn't here",
+      "subtext": "Maybe the cat hid it. Check the address or head back to the store.",
+      "home": "Home page"
+    },
+    "collections": {
+      "title": "Collections"
+    },
+    "search": {
+      "title": "Search",
+      "label": "Search the store",
+      "placeholder": "What are you looking for?",
+      "submit": "Search",
+      "results_count": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      }
+    },
+    "contact": {
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "order": "Order number (optional)",
+        "message": "Message",
+        "send": "Send message",
+        "post_success": "Thanks. Your message has been sent.",
+        "error_heading": "Please fix the following:"
+      }
+    },
+    "password": {
+      "owner_login": "Enter with password",
+      "label": "Password",
+      "enter": "Enter",
+      "error": "Incorrect password."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "{{ value }} gift card for {{ shop }}",
+      "heading": "Your gift card",
+      "disabled": "This gift card is disabled.",
+      "expires_on": "Expires on {{ expires_on }}",
+      "shop_link": "Visit the store",
+      "add_to_apple_wallet": "Add to Apple Wallet"
+    }
+  }
+}

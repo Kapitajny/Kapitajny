@@ -1,0 +1,62 @@
+{%- liquid
+  assign messages = section.blocks | where: 'type', 'message'
+-%}
+{%- if messages.size > 0 -%}
+  <announcement-bar class="announcement" role="region" aria-label="{{ 'sections.announcement.label' | t }}" data-interval="{{ section.settings.interval | times: 1000 }}">
+    <div class="announcement__track">
+      {%- for block in messages -%}
+        <p class="announcement__message{% if forloop.first %} is-active{% endif %}" {{ block.shopify_attributes }} {% unless forloop.first %}hidden{% endunless %}>
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+          {%- else -%}
+            {{ block.settings.text | escape }}
+          {%- endif -%}
+        </p>
+      {%- endfor -%}
+    </div>
+  </announcement-bar>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Pasek ogłoszeń",
+  "class": "section-announcement",
+  "max_blocks": 3,
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "range",
+      "id": "interval",
+      "label": "Zmiana komunikatu co",
+      "info": "Dotyczy tylko kilku komunikatów. Animacja jest wyłączana, gdy użytkownik ma włączone ograniczenie ruchu.",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Komunikat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Treść",
+          "default": "14 dni na zwrot bez podania przyczyny",
+          "info": "Nie obiecuj darmowej dostawy ani terminów, których nie masz skonfigurowanych w Shopify."
+        },
+        { "type": "url", "id": "link", "label": "Link (opcjonalnie)" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pasek ogłoszeń",
+      "blocks": [{ "type": "message" }]
+    }
+  ]
+}
+{% endschema %}

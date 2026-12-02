@@ -1,0 +1,99 @@
+{%- liquid
+  assign highlights = section.blocks | where: 'type', 'highlight'
+  assign specs = section.blocks | where: 'type', 'spec'
+  assign filled_specs = 0
+  for block in specs
+    if block.settings.value != blank
+      assign filled_specs = filled_specs | plus: 1
+    endif
+  endfor
+-%}
+<section class="section details" aria-labelledby="Details-{{ section.id }}">
+  <div class="container">
+    <h2 class="h2 details__heading" id="Details-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+
+    {%- if highlights.size > 0 -%}
+      <ul class="details__highlights" role="list">
+        {%- for block in highlights -%}
+          <li class="highlight" {{ block.shopify_attributes }}>
+            {%- render 'icon', name: block.settings.icon, class: 'highlight__icon' -%}
+            <h3 class="h3 highlight__title">{{ block.settings.title | escape }}</h3>
+            <div class="highlight__text">{{ block.settings.text }}</div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if filled_specs > 0 or request.design_mode and specs.size > 0 -%}
+      <div class="details__specs">
+        <h3 class="h3">{{ section.settings.specs_heading | escape }}</h3>
+        <dl class="specs">
+          {%- for block in specs -%}
+            {%- if block.settings.value != blank -%}
+              <div class="specs__row" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.label | escape }}</dt>
+                <dd>{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- elsif request.design_mode -%}
+              <div class="specs__row specs__row--empty" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.label | escape }}</dt>
+                <dd><span class="editor-hint">Uzupełnij według danych producenta – pole ukryte dla klientów</span></dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cechy i specyfikacja",
+  "class": "section-details",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Najważniejsze cechy" },
+    { "type": "text", "id": "specs_heading", "label": "Nagłówek specyfikacji", "default": "Specyfikacja" },
+    {
+      "type": "paragraph",
+      "content": "Wpisuj wyłącznie parametry potwierdzone przez producenta. Wiersze specyfikacji bez wartości są ukryte dla klientów."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Cecha",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikona",
+          "default": "motion",
+          "options": [
+            { "value": "motion", "label": "Ruch" },
+            { "value": "tail", "label": "Ogonek" },
+            { "value": "paw", "label": "Łapa" },
+            { "value": "heart", "label": "Serce" },
+            { "value": "bolt", "label": "Ładowanie" },
+            { "value": "home", "label": "Dom" },
+            { "value": "clock", "label": "Czas" },
+            { "value": "shield", "label": "Bezpieczeństwo" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Tytuł", "default": "Cecha" },
+        { "type": "richtext", "id": "text", "label": "Opis" }
+      ]
+    },
+    {
+      "type": "spec",
+      "name": "Parametr",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nazwa parametru", "default": "Parametr" },
+        { "type": "text", "id": "value", "label": "Wartość", "info": "Puste = wiersz ukryty dla klientów." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Cechy i specyfikacja" }]
+}
+{% endschema %}

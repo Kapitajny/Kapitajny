@@ -1,0 +1,32 @@
+<section class="section--tight collection" aria-labelledby="CollectionTitle-{{ section.id }}">
+  <div class="container">
+    <div class="collection__intro">
+      <h1 class="h2" id="CollectionTitle-{{ section.id }}">{{ collection.title | escape }}</h1>
+      {%- if collection.description != blank -%}
+        <div class="rte lead">{{ collection.description }}</div>
+      {%- endif -%}
+    </div>
+    {%- paginate collection.products by 12 -%}
+      {%- if collection.products.size > 0 -%}
+        <ul class="product-grid{% if collection.products.size == 1 %} product-grid--single{% endif %}" role="list">
+          {%- for product in collection.products -%}
+            <li>{% render 'product-card', product: product, priority: forloop.first %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <p class="lead">{{ 'collections.general.empty' | t }}</p>
+      {%- endif -%}
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kolekcja",
+  "class": "section-main-collection",
+  "settings": []
+}
+{% endschema %}

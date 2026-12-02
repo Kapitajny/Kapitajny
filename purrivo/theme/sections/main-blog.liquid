@@ -1,0 +1,27 @@
+<section class="section--tight blog" aria-labelledby="BlogTitle-{{ section.id }}">
+  <div class="container container--narrow">
+    <h1 class="h2" id="BlogTitle-{{ section.id }}">{{ blog.title | escape }}</h1>
+    {%- paginate blog.articles by 10 -%}
+      <ul class="article-list" role="list">
+        {%- for article in blog.articles -%}
+          <li class="article-item">
+            <h2 class="h3"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+            <p class="article-item__meta"><time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">{{ article.published_at | date: format: 'date' }}</time></p>
+            <p>{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "class": "section-main-blog",
+  "settings": []
+}
+{% endschema %}

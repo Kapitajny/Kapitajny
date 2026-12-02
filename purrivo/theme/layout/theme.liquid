@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#FAF9F6">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/svg+xml" href="{{ 'favicon.svg' | asset_url }}">
+    {%- endif -%}
+
+    {{ 'purrivo-sans.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+
+    {%- liquid
+      assign seo_title = page_title
+      if current_tags
+        assign seo_tags = current_tags | join: ', '
+        assign seo_title = seo_title | append: ' – ' | append: seo_tags
+      endif
+      if current_page != 1
+        assign seo_title = seo_title | append: ' – ' | append: current_page
+      endif
+      unless page_title contains shop.name
+        assign seo_title = seo_title | append: ' | ' | append: shop.name
+      endunless
+    -%}
+    <title>{{ seo_title | strip }}</title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+
+    {% render 'meta-tags' %}
+
+    {% style %}
+      @font-face {
+        font-family: 'Purrivo Sans';
+        src: url('{{ 'purrivo-sans.woff2' | asset_url }}') format('woff2');
+        font-weight: 400 700;
+        font-style: normal;
+        font-display: swap;
+      }
+    {% endstyle %}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+      window.Purrivo = {
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart: {{ routes.cart_url | json }},
+          cartAdd: {{ routes.cart_add_url | json }},
+          cartChange: {{ routes.cart_change_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        strings: {
+          error: {{ 'cart.general.error' | t | json }},
+          added: {{ 'cart.general.added' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          quantityUpdated: {{ 'cart.general.quantity_updated' | t | json }},
+          itemRemoved: {{ 'cart.general.item_removed' | t | json }},
+          salePrice: {{ 'products.product.price.sale_price' | t | json }},
+          regularPrice: {{ 'products.product.price.regular_price' | t | json }}
+        }
+      };
+    </script>
+    <script src="{{ 'theme.js' | asset_url }}" defer></script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {% render 'cart-drawer' %}
+    {%- endif -%}
+
+    <div class="visually-hidden" aria-live="polite" aria-atomic="true" id="LiveRegion"></div>
+
+    {%- if request.page_type == 'index' -%}
+      {% render 'structured-data-organization' %}
+    {%- endif -%}
+  </body>
+</html>

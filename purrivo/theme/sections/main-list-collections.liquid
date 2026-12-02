@@ -1,0 +1,18 @@
+<section class="section--tight collection" aria-labelledby="Collections-{{ section.id }}">
+  <div class="container">
+    <h1 class="h2 collection__intro" id="Collections-{{ section.id }}">{{ 'templates.collections.title' | t }}</h1>
+    <ul class="link-list" role="list">
+      {%- for collection in collections -%}
+        <li><a href="{{ collection.url }}" class="link-list__item">{{ collection.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Lista kolekcji",
+  "class": "section-main-list-collections",
+  "settings": []
+}
+{% endschema %}

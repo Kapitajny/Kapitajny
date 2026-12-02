@@ -1,0 +1,65 @@
+<section class="section benefits" aria-labelledby="Benefits-{{ section.id }}">
+  <div class="container">
+    <h2 class="h2 benefits__heading{% if section.settings.heading_visually_hidden %} visually-hidden{% endif %}" id="Benefits-{{ section.id }}">
+      {{- section.settings.heading | escape -}}
+    </h2>
+    <ul class="benefits__list" role="list" style="--count: {{ section.blocks.size | at_least: 1 }}">
+      {%- for block in section.blocks -%}
+        <li class="benefit" {{ block.shopify_attributes }}>
+          {%- render 'icon', name: block.settings.icon, class: 'benefit__icon' -%}
+          <h3 class="h3 benefit__title">{{ block.settings.title | escape }}</h3>
+          <div class="benefit__text">{{ block.settings.text }}</div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zalety produktu",
+  "class": "section-benefits",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Dlaczego koty jej nie odpuszczają" },
+    { "type": "checkbox", "id": "heading_visually_hidden", "label": "Ukryj nagłówek wizualnie (zostaje dla czytników ekranu)", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Zaleta",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikona",
+          "default": "motion",
+          "options": [
+            { "value": "motion", "label": "Ruch" },
+            { "value": "tail", "label": "Ogonek" },
+            { "value": "paw", "label": "Łapa" },
+            { "value": "heart", "label": "Serce" },
+            { "value": "bolt", "label": "Ładowanie" },
+            { "value": "home", "label": "Dom" },
+            { "value": "clock", "label": "Czas" },
+            { "value": "shield", "label": "Bezpieczeństwo" }
+          ]
+        },
+        { "type": "text", "id": "title", "label": "Tytuł", "default": "Zaleta" },
+        { "type": "richtext", "id": "text", "label": "Opis", "default": "<p>Opis zalety.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zalety produktu",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "motion", "title": "Ruch, za którym chce się biec", "text": "<p>Piłka toczy się sama, więc kot ma za czym gonić – także wtedy, gdy nie masz czasu na wspólną zabawę.</p>" } },
+        { "type": "benefit", "settings": { "icon": "tail", "title": "Ogonek, który kusi", "text": "<p>Ruchomy ogonek podąża za piłką i podsuwa kotu coś do złapania.</p>" } },
+        { "type": "benefit", "settings": { "icon": "paw", "title": "Instynkt łowcy w domu", "text": "<p>Czajenie się, pogoń i skok to naturalne zachowania kota. Zabawa daje im bezpieczne ujście.</p>" } },
+        { "type": "benefit", "settings": { "icon": "heart", "title": "Mniej nudy w ciągu dnia", "text": "<p>Krótkie sesje zabawy to prosty sposób na więcej aktywności kota, który mieszka w domu.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

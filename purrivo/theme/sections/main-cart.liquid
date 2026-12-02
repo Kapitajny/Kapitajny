@@ -1,0 +1,21 @@
+<section class="section--tight cart-page" aria-labelledby="CartTitle-{{ section.id }}" data-section-id="{{ section.id }}">
+  <div class="container cart-page__inner">
+    <h1 class="h2 cart-page__title" id="CartTitle-{{ section.id }}">{{ 'cart.general.title' | t }}</h1>
+    <div class="cart-page__contents" data-cart-section="{{ section.id }}">
+      {% render 'cart-contents', context: 'page' %}
+    </div>
+    {%- if section.settings.text != blank -%}
+      <div class="rte cart-page__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Koszyk",
+  "class": "section-main-cart",
+  "settings": [
+    { "type": "richtext", "id": "text", "label": "Tekst pod koszykiem", "info": "Np. informacja o czasie realizacji – tylko potwierdzone dane." }
+  ]
+}
+{% endschema %}

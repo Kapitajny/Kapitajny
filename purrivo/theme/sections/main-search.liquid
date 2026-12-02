@@ -1,0 +1,43 @@
+<section class="section--tight search-page" aria-labelledby="SearchTitle-{{ section.id }}">
+  <div class="container">
+    <h1 class="h2" id="SearchTitle-{{ section.id }}">{{ 'templates.search.title' | t }}</h1>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="search-form">
+      <label for="SearchInput-{{ section.id }}" class="visually-hidden">{{ 'templates.search.label' | t }}</label>
+      <input type="search" id="SearchInput-{{ section.id }}" name="q" value="{{ search.terms | escape }}" class="field" placeholder="{{ 'templates.search.placeholder' | t }}">
+      <input type="hidden" name="type" value="product,page">
+      <button type="submit" class="button button--primary">{%- render 'icon', name: 'search' -%}<span>{{ 'templates.search.submit' | t }}</span></button>
+    </form>
+    {%- if search.performed -%}
+      {%- paginate search.results by 12 -%}
+        <p class="search-page__count" role="status">{{ 'templates.search.results_count' | t: count: search.results_count, terms: search.terms }}</p>
+        {%- if search.results_count > 0 -%}
+          <ul class="product-grid" role="list">
+            {%- for item in search.results -%}
+              <li>
+                {%- if item.object_type == 'product' -%}
+                  {% render 'product-card', product: item %}
+                {%- else -%}
+                  <article class="search-result">
+                    <h2 class="h3"><a href="{{ item.url }}">{{ item.title | escape }}</a></h2>
+                    <p>{{ item.content | strip_html | truncatewords: 30 }}</p>
+                  </article>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+        {%- if paginate.pages > 1 -%}
+          {% render 'pagination', paginate: paginate %}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wyniki wyszukiwania",
+  "class": "section-main-search",
+  "settings": []
+}
+{% endschema %}

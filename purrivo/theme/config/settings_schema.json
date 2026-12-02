@@ -1,0 +1,87 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "PURRIVO",
+    "theme_version": "1.0.0",
+    "theme_author": "PURRIVO",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Logo i favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Puste = logotyp tekstowy z nazwy sklepu (PURRIVO) w kroju marki."
+      },
+      { "type": "range", "id": "logo_width", "label": "Szerokość logo", "min": 60, "max": 240, "step": 4, "unit": "px", "default": 120 },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Kwadrat, min. 64 × 64 px." },
+      { "type": "image_picker", "id": "share_image", "label": "Obraz do udostępniania (Open Graph)", "info": "1200 × 630 px. Puste = grafika dołączona do motywu." }
+    ]
+  },
+  {
+    "name": "Sklep",
+    "settings": [
+      {
+        "type": "product",
+        "id": "featured_product",
+        "label": "Główny produkt",
+        "info": "PURRIVO Smart Ball. Używany przez przyciski „Kup teraz”, menu mobilne i pusty koszyk."
+      }
+    ]
+  },
+  {
+    "name": "Koszyk",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Po dodaniu do koszyka",
+        "default": "drawer",
+        "options": [
+          { "value": "drawer", "label": "Otwórz szufladę koszyka" },
+          { "value": "page", "label": "Przejdź do strony koszyka" }
+        ]
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Próg darmowej dostawy (w walucie sklepu)",
+        "info": "0 = wyłączone. Ustaw tylko, jeśli taki próg jest skonfigurowany w Ustawienia > Wysyłka i dostawa.",
+        "default": 0
+      },
+      {
+        "type": "text",
+        "id": "cart_shipping_note",
+        "label": "Informacja o dostawie w koszyku",
+        "info": "Puste = „Koszt dostawy zobaczysz w następnym kroku.”"
+      }
+    ]
+  },
+  {
+    "name": "Logotypy płatności",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Motyw automatycznie pokazuje logotypy metod, które Shopify zgłasza jako włączone (shop.enabled_payment_types). Poniżej zaznacz wyłącznie metody, których obsługę POTWIERDZIŁEŚ u swojego operatora, a których Shopify nie wykrywa (np. BLIK przez zewnętrzną bramkę). Niezaznaczone i nieaktywne metody nie są wyświetlane."
+      },
+      { "type": "checkbox", "id": "payment_confirmed_blik", "label": "BLIK – obsługa potwierdzona", "default": false },
+      { "type": "checkbox", "id": "payment_confirmed_visa", "label": "Visa – obsługa potwierdzona", "default": false },
+      { "type": "checkbox", "id": "payment_confirmed_master", "label": "Mastercard – obsługa potwierdzona", "default": false },
+      { "type": "checkbox", "id": "payment_confirmed_paypal", "label": "PayPal – obsługa potwierdzona", "default": false },
+      { "type": "checkbox", "id": "payment_confirmed_apple_pay", "label": "Apple Pay – obsługa potwierdzona", "default": false },
+      { "type": "checkbox", "id": "payment_confirmed_google_pay", "label": "Google Pay – obsługa potwierdzona", "default": false }
+    ]
+  },
+  {
+    "name": "Media społecznościowe",
+    "settings": [
+      { "type": "url", "id": "social_instagram", "label": "Instagram" },
+      { "type": "url", "id": "social_facebook", "label": "Facebook" },
+      { "type": "url", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "url", "id": "social_youtube", "label": "YouTube" }
+    ]
+  }
+]
