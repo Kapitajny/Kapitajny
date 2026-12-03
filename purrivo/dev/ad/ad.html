@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>PURRIVO – reklama 9:16</title>
+<!--
+  15 s, 1080 × 1920, rendered frame by frame by render.mjs (window.render(t) sets the state for time t;
+  there are no CSS animations, so every frame is deterministic).
+  Text stays inside the Reels/TikTok/Shorts safe area: nothing important above 250 px or below 1540 px.
+  Only claims already used in the store theme appear; no price (not confirmed yet).
+-->
+<style>
+  @font-face {
+    font-family: 'Purrivo Sans';
+    src: url('../../theme/assets/purrivo-sans.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: block;
+  }
+  :root {
+    --white: #FAF9F6;
+    --cream: #F1EEE8;
+    --ink: #202020;
+    --grey: #E8E6E1;
+    --black: #111111;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--black); }
+  body { font-family: 'Purrivo Sans', system-ui, sans-serif; font-optical-sizing: auto; color: var(--ink); }
+  .scene { position: absolute; inset: 0; overflow: hidden; will-change: transform, clip-path; }
+  .h { font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+  .sub { font-size: 50px; line-height: 1.25; letter-spacing: -0.01em; color: #5b5955; font-weight: 420; }
+  .copy { position: absolute; left: 96px; right: 96px; top: 270px; }
+  .copy .h { font-size: 132px; }
+  .copy .sub { margin-top: 36px; max-width: 820px; }
+  .reveal { will-change: transform, opacity; }
+  .disc { position: absolute; border-radius: 50%; background: var(--cream); }
+  .stage { position: absolute; border-radius: 56px; overflow: hidden; display: grid; place-items: center; }
+  .photo { display: block; mix-blend-mode: multiply; will-change: transform; }
+
+  /* 1 – opening line */
+  #s1 { background: var(--black); color: var(--white); display: grid; align-content: center; padding: 0 96px; }
+  #s1 .h { font-size: 176px; }
+
+  /* 2 – the ball */
+  #s2 { background: var(--white); }
+  #s2 .disc { width: 960px; height: 960px; left: 60px; top: 760px; }
+  #s2 .photo { position: absolute; width: 820px; left: 130px; top: 830px; }
+
+  /* 3 – the tail */
+  #s3 { background: var(--cream); }
+  #s3 .stage { left: 96px; right: 96px; top: 760px; height: 888px; background: var(--white); }
+  #s3 .photo { width: 820px; }
+
+  /* 4 – play time */
+  #s4 { background: var(--white); }
+  #s4 .stage { left: 150px; right: 150px; top: 820px; height: 780px; background: var(--cream); }
+  #s4 .photo { width: 640px; }
+
+  /* 5 – end card */
+  #s5 { background: var(--black); color: var(--white); }
+  #s5 .disc { width: 560px; height: 560px; left: 260px; top: 380px; }
+  #s5 .photo { position: absolute; width: 470px; left: 305px; top: 425px; }
+  #s5 .brand { position: absolute; left: 0; right: 0; top: 1040px; text-align: center; }
+  .wordmark { font-weight: 700; font-size: 112px; letter-spacing: 0.18em; text-indent: 0.18em; line-height: 1; }
+  .slogan { margin-top: 34px; font-size: 52px; color: #bdbab3; letter-spacing: -0.01em; font-weight: 420; }
+  .cta { display: inline-block; margin-top: 76px; padding: 34px 76px; border-radius: 999px; background: var(--white); color: var(--black); font-size: 50px; font-weight: 600; letter-spacing: -0.01em; }
+  .fineprint { margin-top: 44px; font-size: 34px; color: #8d8a84; }
+</style>
+</head>
+<body>
+  <section class="scene" id="s1">
+    <p class="h reveal" id="s1a">Play more.</p>
+    <p class="h reveal" id="s1b">Purr more.</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="copy">
+      <p class="h reveal" id="s2h">Toczy się<br>sama.</p>
+      <p class="sub reveal" id="s2s">PURRIVO Smart Ball.<br>Ogonek podąża za nią.</p>
+    </div>
+    <div class="disc reveal" id="s2d"></div>
+    <img class="photo" id="s2p" src="../../theme/assets/purrivo-ball-hero@2x.webp" alt="">
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="copy">
+      <p class="h reveal" id="s3h">Ogonek,<br>który kusi.</p>
+      <p class="sub reveal" id="s3s">Kot ma za czym gonić.</p>
+    </div>
+    <div class="stage reveal" id="s3st"><img class="photo" id="s3p" src="../../theme/assets/purrivo-ball-detail@2x.webp" alt=""></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="copy">
+      <p class="h reveal" id="s4h">Codzienna<br>dawka polowania.</p>
+      <p class="sub reveal" id="s4s">Nawet gdy Ty masz chwilę dla siebie.</p>
+    </div>
+    <div class="stage reveal" id="s4st"><img class="photo" id="s4p" src="../../theme/assets/purrivo-ball-cats@2x.webp" alt=""></div>
+  </section>
+
+  <section class="scene" id="s5">
+    <div class="disc reveal" id="s5d"></div>
+    <img class="photo reveal" id="s5p" src="../../theme/assets/purrivo-ball-hero@2x.webp" alt="">
+    <div class="brand">
+      <p class="wordmark reveal" id="s5w">PURRIVO</p>
+      <p class="slogan reveal" id="s5s">Smart play. Happy cats.</p>
+      <p class="reveal" id="s5c"><span class="cta">Kup teraz</span></p>
+      <p class="fineprint reveal" id="s5f">14 dni na zwrot bez podania przyczyny</p>
+    </div>
+  </section>
+
+<script>
+{
+  const DURATION = 15;
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  const prog = (t, a, b) => clamp((t - a) / (b - a));
+  const outCubic = (x) => 1 - (1 - x) ** 3;
+  const inOutCubic = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+  const outBack = (x) => 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2;
+
+  // Text and panels: fade in while rising 48 px.
+  const rise = (el, t, start, dur = 0.55, dist = 48) => {
+    const p = outCubic(prog(t, start, start + dur));
+    el.style.opacity = p;
+    el.style.transform = `translateY(${(1 - p) * dist}px)`;
+  };
+  const pop = (el, t, start, dur = 0.7, from = 0.9) => {
+    const p = prog(t, start, start + dur);
+    el.style.opacity = outCubic(Math.min(1, p * 1.6));
+    el.style.transform = `scale(${from + (1 - from) * outBack(p)})`;
+  };
+  // Slow push-in for photos while their scene is on screen.
+  const drift = (el, t, a, b, extra = '') => {
+    el.style.transform = `${extra} scale(${1 + 0.06 * prog(t, a, b)})`;
+  };
+
+  const show = (scene, visible) => { scene.style.visibility = visible ? 'visible' : 'hidden'; };
+
+  window.DURATION = DURATION;
+  window.render = (t) => {
+    const s = [null, $('s1'), $('s2'), $('s3'), $('s4'), $('s5')];
+
+    // Scene 1 (0–2.9 s)
+    show(s[1], t < 2.95);
+    rise($('s1a'), t, 0.25, 0.6, 60);
+    rise($('s1b'), t, 0.85, 0.6, 60);
+
+    // 1 → 2: cream circle opens from the centre
+    const open = inOutCubic(prog(t, 2.2, 2.9));
+    show(s[2], t >= 2.2 && t < 6.7);
+    s[2].style.clipPath = `circle(${open * 1420}px at 540px 1200px)`;
+
+    // Scene 2 (2.2–6.7 s)
+    rise($('s2h'), t, 2.75);
+    rise($('s2s'), t, 3.15);
+    pop($('s2d'), t, 2.45, 0.8, 0.82);
+    // The ball arrives from the right and settles on the disc.
+    const roll = outCubic(prog(t, 2.55, 3.55));
+    $('s2p').style.opacity = clamp(roll * 2);
+    drift($('s2p'), t, 3.55, 6.7, `translateX(${(1 - roll) * 760}px)`);
+
+    // 2 → 3 and 3 → 4: horizontal push
+    const push23 = inOutCubic(prog(t, 6.0, 6.65));
+    s[2].style.transform = `translateX(${-push23 * 1080}px)`;
+    show(s[3], t >= 6.0 && t < 10.05);
+    const push34 = inOutCubic(prog(t, 9.4, 10.05));
+    s[3].style.transform = `translateX(${(1 - push23) * 1080 - push34 * 1080}px)`;
+
+    // Scene 3 (6.0–10.05 s)
+    rise($('s3h'), t, 6.45);
+    rise($('s3s'), t, 6.85);
+    rise($('s3st'), t, 6.3, 0.7, 90);
+    drift($('s3p'), t, 6.3, 10.05);
+
+    // Scene 4 (9.4–13.1 s)
+    show(s[4], t >= 9.4 && t < 13.1);
+    s[4].style.transform = `translateX(${(1 - push34) * 1080}px)`;
+    rise($('s4h'), t, 9.85);
+    rise($('s4s'), t, 10.25);
+    rise($('s4st'), t, 9.7, 0.7, 90);
+    drift($('s4p'), t, 9.7, 13.1);
+
+    // 4 → 5: the end card slides up
+    const up = inOutCubic(prog(t, 12.45, 13.1));
+    show(s[5], t >= 12.45);
+    s[5].style.transform = `translateY(${(1 - up) * 1920}px)`;
+
+    // Scene 5 (12.45–15 s)
+    pop($('s5d'), t, 12.85, 0.7, 0.8);
+    pop($('s5p'), t, 13.0, 0.7, 0.86);
+    rise($('s5w'), t, 13.2);
+    rise($('s5s'), t, 13.45);
+    rise($('s5c'), t, 13.7);
+    rise($('s5f'), t, 13.9);
+  };
+
+  window.render(0);
+}
+</script>
+</body>
+</html>
