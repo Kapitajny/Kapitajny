@@ -33,7 +33,16 @@
       </div>
     {%- endif -%}
 
+    {%- if context == 'page' -%}
+      <ol class="checkout-steps" aria-label="{{ 'cart.general.steps_label' | t }}">
+        <li class="checkout-steps__step" aria-current="step"><span class="checkout-steps__num" aria-hidden="true">1</span>{{ 'cart.general.step_cart' | t }}</li>
+        <li class="checkout-steps__step"><span class="checkout-steps__num" aria-hidden="true">2</span>{{ 'cart.general.step_details' | t }}</li>
+        <li class="checkout-steps__step"><span class="checkout-steps__num" aria-hidden="true">3</span>{{ 'cart.general.step_payment' | t }}</li>
+      </ol>
+    {%- endif -%}
+
     <form action="{{ routes.cart_url }}" method="post" id="{{ form_id }}" class="cart__form" novalidate>
+      <div class="cart__lines-col">
       <ul class="cart-lines" role="list">
         {%- for item in cart.items -%}
           <li class="cart-line" id="CartLine-{{ context }}-{{ forloop.index }}" data-line="{{ forloop.index }}">
@@ -106,16 +115,30 @@
       <noscript>
         <button type="submit" class="button button--secondary button--small">{{ 'cart.general.update' | t }}</button>
       </noscript>
+      </div>
 
       <div class="cart__summary">
+        {%- if context == 'page' -%}
+          <h2 class="cart__summary-title">{{ 'cart.general.summary' | t }}</h2>
+          <div class="cart__row">
+            <span>{{ 'cart.general.items_value' | t }}</span>
+            <span>{{ cart.items_subtotal_price | money }}</span>
+          </div>
+        {%- endif -%}
         {%- for discount in cart.cart_level_discount_applications -%}
           <div class="cart__row">
             <span>{{ discount.title | escape }}</span>
             <span>−{{ discount.total_allocated_amount | money }}</span>
           </div>
         {%- endfor -%}
+        {%- if context == 'page' -%}
+          <div class="cart__row cart__row--muted">
+            <span>{{ 'cart.general.shipping' | t }}</span>
+            <span>{{ 'cart.general.shipping_next_step' | t }}</span>
+          </div>
+        {%- endif -%}
         <div class="cart__row cart__row--total">
-          <span>{{ 'cart.general.subtotal' | t }}</span>
+          <span>{%- if context == 'page' -%}{{ 'cart.general.total' | t }}{%- else -%}{{ 'cart.general.subtotal' | t }}{%- endif -%}</span>
           <span data-cart-total>{{ cart.total_price | money_with_currency }}</span>
         </div>
         <p class="cart__note">
@@ -130,11 +153,48 @@
             {{ 'cart.general.shipping_at_checkout' | t }}
           {%- endif -%}
         </p>
+        {%- if context == 'page' -%}
+          <div class="cart__order-note">
+            <label for="CartNote" class="cart__order-note-label">{{ 'cart.general.order_note' | t }}</label>
+            <textarea id="CartNote" name="note" rows="3" maxlength="500" aria-describedby="CartNoteHint" data-cart-note>{{ cart.note | escape }}</textarea>
+            <p class="cart__order-note-hint" id="CartNoteHint">{{ 'cart.general.order_note_hint' | t }}</p>
+          </div>
+        {%- endif -%}
         <button type="submit" name="checkout" class="button button--primary button--full cart__checkout">
           {%- render 'icon', name: 'shield' -%}
           <span>{{ 'cart.general.checkout' | t }}</span>
         </button>
+        {%- if context == 'drawer' -%}
+          <a href="{{ routes.cart_url }}" class="cart__view-link">{{ 'cart.general.view_cart' | t }}</a>
+        {%- else -%}
+          <a href="{{ shop_url }}" class="cart__view-link">{{ 'cart.general.keep_shopping' | t }}</a>
+        {%- endif -%}
         {% render 'payment-icons', class: 'cart__payments' %}
+        {%- if context == 'page' -%}
+          <ul class="cart__assurances" role="list">
+            <li>{%- render 'icon', name: 'shield' -%}<span>{{ 'cart.general.assurance_payment' | t }}</span></li>
+            <li>
+              {%- render 'icon', name: 'return' -%}
+              <span>
+                {%- if shop.refund_policy != blank -%}
+                  <a href="{{ shop.refund_policy.url }}">{{ 'cart.general.assurance_returns' | t }}</a>
+                {%- else -%}
+                  {{ 'cart.general.assurance_returns' | t }}
+                {%- endif -%}
+              </span>
+            </li>
+            <li>
+              {%- render 'icon', name: 'truck' -%}
+              <span>
+                {%- if shop.shipping_policy != blank -%}
+                  <a href="{{ shop.shipping_policy.url }}">{{ 'cart.general.assurance_shipping' | t }}</a>
+                {%- else -%}
+                  {{ 'cart.general.assurance_shipping' | t }}
+                {%- endif -%}
+              </span>
+            </li>
+          </ul>
+        {%- endif -%}
       </div>
     </form>
   {%- else -%}

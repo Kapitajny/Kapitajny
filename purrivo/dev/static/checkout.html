@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kasa – PURRIVO</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script src="cart-data.js"></script>
+<script src="cart-shim.js"></script>
+<style>
+/* DEMO CHECKOUT for the static preview only. In the real store checkout is hosted by Shopify;
+   payment methods come from the payment provider configured in Shopify admin.
+   Nothing on this page is sent anywhere. Card and BLIK fields are locked test values,
+   and the crypto wallet address is deliberately not a real address. */
+@font-face { font-family: 'Purrivo Sans'; src: url('assets/purrivo-sans.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+:root { color-scheme: light; --bg: #FAF9F6; --cream: #F1EEE8; --ink: #202020; --black: #111111; --line: #E8E6E1; --field: #cfccc5; --muted: #5f5d59; --ok: #1f6b3a; --err: #a12b1c; --r: 14px; --gutter: max(16px, 4vw, env(safe-area-inset-left, 0px)); }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 'Purrivo Sans', system-ui, sans-serif; font-optical-sizing: auto; overflow-x: clip; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 2px solid var(--black); outline-offset: 2px; }
+
+.demo-bar { background: var(--line); font-size: 13px; text-align: center; padding: 8px var(--gutter); }
+.co-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.co-header__inner { padding: 18px var(--gutter); }
+.co-header__main { max-width: 620px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+@media (min-width: 1000px) {
+  .co-header__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); padding: 20px 0 20px var(--gutter); }
+  .co-header__main { width: 100%; margin: 0 0 0 auto; padding-right: 56px; }
+}
+.wordmark { font-weight: 700; font-size: 18px; letter-spacing: .18em; text-decoration: none; }
+.secure { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.secure svg { width: 18px; height: 18px; }
+
+.co { display: grid; grid-template-areas: "summary" "form"; }
+.co-form { grid-area: form; padding: 28px var(--gutter) 64px; }
+.co-summary { grid-area: summary; background: var(--cream); border-bottom: 1px solid var(--line); }
+.co-form__inner, .co-summary__inner { width: 100%; max-width: 620px; margin: 0 auto; }
+@media (min-width: 1000px) {
+  .co { grid-template-areas: "form summary"; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: calc(100vh - 110px); }
+  .co-form { padding: 40px 56px 80px var(--gutter); }
+  .co-form__inner { margin: 0 0 0 auto; }
+  .co-summary { border-bottom: 0; border-left: 1px solid var(--line); }
+  .co-summary__inner { position: sticky; top: 0; max-width: 460px; margin: 0; padding: 40px var(--gutter) 40px 48px; }
+  .summary-toggle { display: none !important; }
+  .summary-body { display: block !important; }
+}
+
+.crumbs { display: flex; flex-wrap: wrap; gap: 6px 10px; margin: 0 0 28px; padding: 0; list-style: none; font-size: 13px; color: var(--muted); }
+.crumbs li { display: flex; align-items: center; gap: 10px; }
+.crumbs li + li::before { content: '›'; }
+.crumbs [aria-current] { color: var(--black); font-weight: 600; }
+
+.block { margin: 0 0 32px; border: 0; padding: 0; }
+.block__title { margin: 0 0 4px; font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
+.block__lead { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+legend.block__title { padding: 0; }
+.grid { display: grid; gap: 12px; }
+.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid--postal { grid-template-columns: minmax(0, 8.5rem) minmax(0, 1fr); }
+@media (max-width: 480px) { .grid--2 { grid-template-columns: minmax(0, 1fr); } }
+
+.field { display: grid; gap: 4px; }
+.field label { font-size: 13px; color: var(--muted); }
+.field input, .field select { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--field); border-radius: 10px; background: #fff; font-size: 16px; }
+.field input[readonly] { background: var(--cream); color: var(--muted); cursor: not-allowed; }
+.field.is-invalid input, .field.is-invalid select { border-color: var(--err); box-shadow: 0 0 0 1px var(--err); }
+.field__error { font-size: 13px; color: var(--err); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; margin-top: 12px; }
+.check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--black); flex: none; }
+.check.is-invalid { color: var(--err); }
+
+.options { border: 1px solid var(--field); border-radius: var(--r); overflow: hidden; background: #fff; }
+.option + .option { border-top: 1px solid var(--line); }
+.option__head { display: flex; align-items: center; gap: 12px; padding: 16px; cursor: pointer; min-height: 60px; }
+.option__head input { width: 20px; height: 20px; margin: 0; accent-color: var(--black); flex: none; }
+.option__label { flex: 1; display: grid; }
+.option__label strong { font-weight: 600; }
+.option__label small { color: var(--muted); font-size: 13px; }
+.option__price { font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.option:has(> .option__head input:checked) { background: #fbfaf7; box-shadow: inset 3px 0 0 var(--black); }
+.option__panel { padding: 4px 16px 18px 48px; background: #fbfaf7; font-size: 14px; }
+.option__panel p { margin: 0 0 10px; color: var(--muted); }
+.tag { display: inline-flex; align-items: center; height: 26px; padding: 0 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 12px; font-weight: 700; letter-spacing: .02em; background: #fff; white-space: nowrap; }
+.tag--dark { background: var(--black); color: #fff; border-color: var(--black); }
+.tags { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+
+.banks { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 8px; }
+.bank { position: relative; }
+.bank input { position: absolute; opacity: 0; inset: 0; }
+.bank span { display: grid; place-items: center; min-height: 52px; padding: 8px; border: 1px solid var(--field); border-radius: 10px; background: #fff; text-align: center; font-size: 14px; font-weight: 560; line-height: 1.2; }
+.bank input:checked + span { border-color: var(--black); box-shadow: 0 0 0 1px var(--black); }
+.bank input:focus-visible + span { outline: 2px solid var(--black); outline-offset: 2px; }
+.coins { display: flex; gap: 8px; flex-wrap: wrap; }
+.coins .bank span { min-width: 6.5rem; }
+.lock { display: flex; gap: 6px; align-items: flex-start; font-size: 13px; color: var(--muted); margin-top: 10px; }
+.lock svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
+
+.pay { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; min-height: 58px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--black); color: #fff; font-size: 17px; font-weight: 600; cursor: pointer; }
+.pay:hover { background: #2b2b2b; }
+.pay svg { width: 18px; height: 18px; }
+.pay-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+.form-error { margin: 14px 0 0; padding: 12px 14px; border-radius: 10px; background: #fbe9e6; color: var(--err); font-size: 14px; }
+.policies { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 40px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; }
+
+/* Summary */
+.summary-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px var(--gutter); border: 0; background: transparent; cursor: pointer; font-size: 15px; }
+.summary-toggle span:first-child { display: flex; align-items: center; gap: 8px; text-decoration: underline; text-underline-offset: .2em; }
+.summary-toggle strong { font-size: 18px; font-variant-numeric: tabular-nums; }
+.summary-toggle svg { width: 14px; height: 14px; transition: transform .2s; }
+.summary-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.summary-body { padding: 4px var(--gutter) 24px; }
+@media (min-width: 1000px) { .summary-body { padding: 0; } }
+.line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 14px; align-items: center; }
+.line__media { position: relative; width: 64px; height: 64px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.line__media img { width: 100%; height: 100%; object-fit: contain; border-radius: 12px; mix-blend-mode: multiply; }
+.line__qty { position: absolute; top: -8px; right: -8px; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--muted); color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center; }
+.line__title { font-weight: 560; }
+.line__meta { font-size: 13px; color: var(--muted); }
+.money { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.discount { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; margin: 22px 0 6px; }
+.discount input { min-height: 48px; padding: 10px 14px; border: 1px solid var(--field); border-radius: 10px; background: #fff; font-size: 16px; text-transform: uppercase; }
+.discount input::placeholder { text-transform: none; }
+.discount button { min-height: 48px; padding: 0 18px; border: 1px solid var(--field); border-radius: 10px; background: var(--line); font-weight: 600; cursor: pointer; }
+.discount-msg { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+.discount-msg.is-error { color: var(--err); }
+.applied { display: inline-flex; align-items: center; gap: 8px; margin: 4px 0 6px; padding: 4px 6px 4px 10px; border-radius: 8px; background: var(--line); font-size: 13px; font-weight: 600; }
+.applied button { border: 0; background: none; cursor: pointer; font-size: 16px; line-height: 1; padding: 2px 6px; }
+.rows { display: grid; gap: 10px; margin-top: 16px; font-size: 15px; }
+.row { display: flex; justify-content: space-between; gap: 16px; }
+.row--muted { color: var(--muted); }
+.row--total { align-items: baseline; padding-top: 12px; margin-top: 4px; border-top: 1px solid #ddd9d1; font-size: 19px; font-weight: 600; }
+.row--total small { font-size: 12px; font-weight: 500; color: var(--muted); margin-right: 6px; }
+.vat { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
+.assure { display: grid; gap: 8px; margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid #ddd9d1; list-style: none; font-size: 13px; color: var(--muted); }
+
+/* Payment simulation */
+dialog.sim { width: min(440px, calc(100vw - 32px)); padding: 0; border: 0; border-radius: 20px; background: var(--bg); color: var(--ink); box-shadow: 0 24px 60px rgba(17,17,17,.25); }
+dialog.sim::backdrop { background: rgba(17,17,17,.55); }
+.sim__inner { padding: 28px 26px 24px; text-align: center; }
+.sim__badge { display: inline-block; margin-bottom: 14px; padding: 3px 10px; border-radius: 999px; background: var(--line); font-size: 12px; font-weight: 600; }
+.sim h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.015em; }
+.sim p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+.sim__art { display: grid; place-items: center; margin: 16px auto 18px; }
+.sim__steps { display: grid; gap: 10px; margin: 18px 0 6px; padding: 0; list-style: none; text-align: left; font-size: 15px; }
+.sim__steps li { display: flex; gap: 10px; align-items: center; color: var(--muted); }
+.sim__steps li::before { content: ''; flex: none; width: 20px; height: 20px; border: 2px solid var(--field); border-radius: 50%; }
+.sim__steps li.is-active { color: var(--ink); }
+.sim__steps li.is-active::before { border-color: var(--black); border-right-color: transparent; animation: spin .8s linear infinite; }
+.sim__steps li.is-done { color: var(--ink); }
+.sim__steps li.is-done::before { border-color: var(--ok); background: var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3 3 7-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat; }
+.bar { height: 6px; margin: 16px 0 8px; border-radius: 999px; background: var(--line); overflow: hidden; }
+.bar span { display: block; height: 100%; width: 0; background: var(--black); transition: width .2s linear; }
+.wallet { margin: 10px 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--cream); font-size: 13px; text-align: left; overflow-wrap: anywhere; }
+.sim__actions { display: grid; gap: 8px; margin-top: 18px; }
+.btn-secondary { min-height: 48px; border: 1px solid var(--field); border-radius: 999px; background: transparent; font-weight: 600; cursor: pointer; }
+.sim .pay { margin-top: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Confirmation */
+.done { max-width: 620px; margin: 0 auto; padding: 40px var(--gutter) 72px; }
+.done__icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 18px; border-radius: 50%; background: var(--ok); color: #fff; }
+.done h1 { margin: 0 0 6px; font-size: clamp(30px, 6vw, 42px); line-height: 1.05; letter-spacing: -.03em; }
+.done__lead { margin: 0 0 24px; color: var(--muted); font-size: 17px; }
+.card { border: 1px solid var(--line); border-radius: var(--r); background: #fff; padding: 20px; }
+.card dl { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: 10px 16px; margin: 0; font-size: 15px; }
+.card dt { color: var(--muted); }
+.card dd { margin: 0; }
+@media (max-width: 480px) { .card dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .card dd { margin-bottom: 10px; } }
+.done__note { margin: 18px 0 24px; padding: 12px 14px; border-radius: 10px; background: var(--cream); font-size: 14px; }
+.btn-link { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 999px; background: var(--black); color: #fff; font-weight: 600; text-decoration: none; }
+.empty { max-width: 620px; margin: 0 auto; padding: 72px var(--gutter); text-align: center; }
+.empty h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: -.02em; }
+.empty p { margin: 0 0 24px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .sim__steps li.is-active::before { animation: none; } .bar span { transition: none; } }
+</style>
+</head>
+<body>
+<div class="demo-bar" role="note">Kasa demonstracyjna. Dane nie są nigdzie wysyłane i żadna płatność nie zostanie pobrana.</div>
+<header class="co-header">
+  <div class="co-header__inner"><div class="co-header__main">
+    <a class="wordmark" href="home.html">PURRIVO</a>
+    <span class="secure"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l6 2.5v4.6c0 4-2.6 7-6 8.4-3.4-1.4-6-4.4-6-8.4V4.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 10l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Bezpieczna kasa</span>
+  </div></div>
+</header>
+
+<div id="EmptyView" class="empty" hidden>
+  <h1>Twój koszyk jest pusty</h1>
+  <p>Dodaj piłkę do koszyka, żeby przejść do kasy.</p>
+  <a class="btn-link" href="produkt.html">Zobacz PURRIVO Smart Ball</a>
+</div>
+
+<main id="CheckoutView" class="co" hidden>
+  <aside class="co-summary" aria-labelledby="SummaryTitle">
+    <button type="button" class="summary-toggle" aria-expanded="false" aria-controls="SummaryBody">
+      <span>Pokaż podsumowanie zamówienia <svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+      <strong class="money" data-total></strong>
+    </button>
+    <div class="co-summary__inner">
+      <div class="summary-body" id="SummaryBody" hidden>
+        <h2 class="vh" id="SummaryTitle">Podsumowanie zamówienia</h2>
+        <div class="line">
+          <div class="line__media"><img src="assets/purrivo-ball-hero.webp" alt="" width="64" height="64"><span class="line__qty" data-qty></span></div>
+          <div><div class="line__title">PURRIVO Smart Ball</div><div class="line__meta"><span data-unit></span> / szt.</div></div>
+          <div class="money" data-subtotal></div>
+        </div>
+        <form class="discount" id="DiscountForm" novalidate>
+          <label class="vh" for="DiscountCode">Kod rabatowy</label>
+          <input id="DiscountCode" autocomplete="off" placeholder="Kod rabatowy" maxlength="20">
+          <button type="submit">Zastosuj</button>
+        </form>
+        <p class="discount-msg" id="DiscountMsg" aria-live="polite">Kod demo: DEMO10 (−10%).</p>
+        <div id="Applied" hidden><span class="applied">DEMO10 <button type="button" id="RemoveDiscount" aria-label="Usuń kod rabatowy DEMO10">×</button></span></div>
+        <div class="rows">
+          <div class="row"><span>Wartość produktów</span><span class="money" data-subtotal></span></div>
+          <div class="row" id="DiscountRow" hidden><span>Rabat DEMO10</span><span class="money" data-discount></span></div>
+          <div class="row"><span>Dostawa</span><span class="money" data-shipping></span></div>
+          <div class="row row--total"><span>Razem</span><span><small>PLN</small><span class="money" data-total></span></span></div>
+        </div>
+        <p class="vat">Cena zawiera VAT. Ceny dostawy w demo są przykładowe.</p>
+        <ul class="assure">
+          <li>14 dni na zwrot bez podania przyczyny</li>
+          <li>W sklepie płatność obsługuje Shopify Checkout i operator płatności</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+
+  <div class="co-form">
+    <div class="co-form__inner">
+      <ol class="crumbs" aria-label="Etapy zamówienia">
+        <li><a href="koszyk.html">Koszyk</a></li>
+        <li aria-current="step">Dane, dostawa i płatność</li>
+        <li>Potwierdzenie</li>
+      </ol>
+
+      <form id="CheckoutForm" novalidate>
+        <section class="block" aria-labelledby="ContactTitle">
+          <h2 class="block__title" id="ContactTitle">Kontakt</h2>
+          <p class="block__lead">Formularz wypełniono przykładowymi danymi. Możesz je zmienić.</p>
+          <div class="grid grid--2">
+            <div class="field"><label for="Email">E-mail</label><input id="Email" name="email" type="email" autocomplete="email" value="anna.kowalska@example.com" required data-msg="Podaj poprawny adres e-mail."></div>
+            <div class="field"><label for="Phone">Telefon (dla kuriera)</label><input id="Phone" name="phone" type="tel" autocomplete="tel" value="+48 123 456 789" required pattern="[+0-9 ()-]{9,}" data-msg="Podaj numer telefonu."></div>
+          </div>
+          <label class="check"><input type="checkbox" name="newsletter"> Chcę otrzymywać informacje o nowościach PURRIVO</label>
+        </section>
+
+        <section class="block" aria-labelledby="AddressTitle">
+          <h2 class="block__title" id="AddressTitle">Adres dostawy</h2>
+          <div class="grid">
+            <div class="field"><label for="Country">Kraj</label><select id="Country" name="country" autocomplete="country-name"><option>Polska</option></select></div>
+            <div class="grid grid--2">
+              <div class="field"><label for="FirstName">Imię</label><input id="FirstName" name="first" autocomplete="given-name" value="Anna" required data-msg="Podaj imię."></div>
+              <div class="field"><label for="LastName">Nazwisko</label><input id="LastName" name="last" autocomplete="family-name" value="Kowalska" required data-msg="Podaj nazwisko."></div>
+            </div>
+            <div class="field"><label for="Street">Ulica i numer</label><input id="Street" name="street" autocomplete="street-address" value="ul. Przykładowa 12/4" required data-msg="Podaj ulicę i numer."></div>
+            <div class="grid grid--postal">
+              <div class="field"><label for="Postal">Kod pocztowy</label><input id="Postal" name="postal" autocomplete="postal-code" inputmode="numeric" value="00-950" required pattern="\d{2}-\d{3}" data-msg="Wpisz kod w formacie 00-000."></div>
+              <div class="field"><label for="City">Miejscowość</label><input id="City" name="city" autocomplete="address-level2" value="Warszawa" required data-msg="Podaj miejscowość."></div>
+            </div>
+          </div>
+          <label class="check"><input type="checkbox" id="WantInvoice" name="invoice"> Chcę fakturę na firmę</label>
+          <div class="grid grid--2" id="InvoiceFields" hidden style="margin-top:12px">
+            <div class="field"><label for="Company">Nazwa firmy</label><input id="Company" name="company" autocomplete="organization" data-msg="Podaj nazwę firmy."></div>
+            <div class="field"><label for="Nip">NIP</label><input id="Nip" name="nip" inputmode="numeric" pattern="[0-9 -]{10,13}" data-msg="NIP ma 10 cyfr."></div>
+          </div>
+        </section>
+
+        <fieldset class="block">
+          <legend class="block__title">Dostawa</legend>
+          <p class="block__lead">Czas i ceny dostawy w demo są przykładowe. W sklepie pochodzą z ustawień wysyłki Shopify.</p>
+          <div class="options">
+            <div class="option">
+              <label class="option__head"><input type="radio" name="shipping" value="courier" data-price="1499" data-label="Kurier, 1–2 dni robocze" checked><span class="option__label"><strong>Kurier</strong><small>1–2 dni robocze</small></span><span class="option__price">14,99 zł</span></label>
+            </div>
+            <div class="option">
+              <label class="option__head"><input type="radio" name="shipping" value="locker" data-price="1199" data-label="Automat paczkowy lub punkt odbioru"><span class="option__label"><strong>Automat paczkowy lub punkt odbioru</strong><small>1–2 dni robocze</small></span><span class="option__price">11,99 zł</span></label>
+              <div class="option__panel" data-panel="locker" hidden>
+                <div class="field"><label for="Locker">Kod punktu odbioru</label><input id="Locker" name="locker" value="WAW01M" data-msg="Podaj kod punktu odbioru."></div>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset class="block">
+          <legend class="block__title">Płatność</legend>
+          <p class="block__lead">W sklepie zobaczysz tylko metody włączone u operatora płatności.</p>
+          <div class="options">
+            <div class="option">
+              <label class="option__head"><input type="radio" name="payment" value="blik" checked><span class="option__label"><strong>BLIK</strong><small>Kod z aplikacji banku</small></span><span class="tags"><span class="tag tag--dark">BLIK</span></span></label>
+              <div class="option__panel" data-panel="blik">
+                <div class="field" style="max-width:14rem"><label for="Blik">Kod BLIK</label><input id="Blik" value="777 123" readonly inputmode="numeric" aria-describedby="BlikHint"></div>
+                <p class="lock" id="BlikHint"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Kod demo jest stały. W sklepie wpiszesz 6 cyfr z aplikacji banku.</p>
+              </div>
+            </div>
+            <div class="option">
+              <label class="option__head"><input type="radio" name="payment" value="transfer"><span class="option__label"><strong>Szybki przelew</strong><small>Płatność online z Twojego banku</small></span></label>
+              <div class="option__panel" data-panel="transfer" hidden>
+                <p id="BankLabel">Wybierz swój bank:</p>
+                <div class="banks" role="radiogroup" aria-labelledby="BankLabel" id="Banks"></div>
+                <p class="field__error" id="BankError" hidden>Wybierz bank, żeby zapłacić przelewem.</p>
+              </div>
+            </div>
+            <div class="option">
+              <label class="option__head"><input type="radio" name="payment" value="card"><span class="option__label"><strong>Karta płatnicza</strong><small>Visa, Mastercard</small></span><span class="tags"><span class="tag">VISA</span><span class="tag">Mastercard</span></span></label>
+              <div class="option__panel" data-panel="card" hidden>
+                <div class="grid">
+                  <div class="field"><label for="CardNumber">Numer karty</label><input id="CardNumber" value="4242 4242 4242 4242" readonly></div>
+                  <div class="grid grid--2">
+                    <div class="field"><label for="CardExp">Data ważności</label><input id="CardExp" value="12 / 34" readonly></div>
+                    <div class="field"><label for="CardCvc">Kod CVC</label><input id="CardCvc" value="123" readonly></div>
+                  </div>
+                  <div class="field"><label for="CardName">Imię i nazwisko na karcie</label><input id="CardName" value="ANNA KOWALSKA" readonly></div>
+                </div>
+                <p class="lock"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Karta testowa: pola są zablokowane, bo to demo. W sklepie dane karty przyjmuje operator płatności.</p>
+              </div>
+            </div>
+            <div class="option">
+              <label class="option__head"><input type="radio" name="payment" value="crypto"><span class="option__label"><strong>Kryptowaluty</strong><small>Bitcoin, Ethereum, USDC</small></span></label>
+              <div class="option__panel" data-panel="crypto" hidden>
+                <p id="CoinLabel">Wybierz walutę:</p>
+                <div class="coins" role="radiogroup" aria-labelledby="CoinLabel">
+                  <label class="bank"><input type="radio" name="coin" value="Bitcoin (BTC)" checked><span>Bitcoin<br><small>BTC</small></span></label>
+                  <label class="bank"><input type="radio" name="coin" value="Ethereum (ETH)"><span>Ethereum<br><small>ETH</small></span></label>
+                  <label class="bank"><input type="radio" name="coin" value="USD Coin (USDC)"><span>USD Coin<br><small>USDC</small></span></label>
+                </div>
+                <p style="margin-top:10px">Kwotę w kryptowalucie wylicza operator płatności po kursie z chwili zamówienia. Adres portfela zobaczysz w następnym kroku.</p>
+              </div>
+            </div>
+          </div>
+        </fieldset>
+
+        <label class="check" id="TermsRow"><input type="checkbox" id="Terms" required> <span>Akceptuję <a href="regulamin.html">Regulamin sklepu</a> i zapoznałam/em się z <a href="polityka-prywatnosci.html">Polityką prywatności</a>. Wiem, że mam 14 dni na odstąpienie od umowy.</span></label>
+
+        <p class="form-error" id="FormError" role="alert" hidden></p>
+        <button type="submit" class="pay" id="PayButton"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Kupuję i płacę <span class="money" data-total></span></span></button>
+        <p class="pay-note">Klikając, składasz zamówienie z obowiązkiem zapłaty. W demo nic nie zostanie pobrane.</p>
+      </form>
+
+      <nav class="policies" aria-label="Zasady sklepu">
+        <a href="zwroty-i-reklamacje.html">Zwroty i reklamacje</a>
+        <a href="warunki-dostawy.html">Warunki dostawy</a>
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+        <a href="regulamin.html">Regulamin</a>
+      </nav>
+    </div>
+  </div>
+</main>
+
+<main id="DoneView" class="done" hidden tabindex="-1">
+  <div class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1 id="DoneTitle">Dziękujemy!</h1>
+  <p class="done__lead" id="DoneLead"></p>
+  <div class="card"><dl id="DoneDetails"></dl></div>
+  <p class="done__note">To była symulacja: nie pobrano żadnych środków, a dane z formularza nie opuściły tej strony.</p>
+  <a class="btn-link" href="home.html">Wróć do sklepu</a>
+</main>
+
+<dialog class="sim" id="Sim" aria-labelledby="SimTitle">
+  <div class="sim__inner" id="SimBody"></div>
+</dialog>
+
+<script>
+{
+  const cart = window.PURRIVO_CART;
+  const store = window.PURRIVO_STORE;
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const fmt = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN' });
+  const money = (grosze) => fmt.format(grosze / 100);
+  const esc = (text) => String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+  const qty = store ? store.read() : 0;
+  const state = { discount: false };
+  const BANKS = ['PKO Bank Polski', 'Bank Pekao', 'mBank', 'Santander', 'ING', 'Millennium', 'Alior Bank', 'Credit Agricole', 'BNP Paribas', 'Inny bank'];
+  const METHOD_LABEL = { blik: 'BLIK', transfer: 'Szybki przelew', card: 'Karta płatnicza', crypto: 'Kryptowaluty' };
+
+  const totals = () => {
+    const subtotal = qty * cart.unitPrice;
+    const discount = state.discount ? Math.round(subtotal * 0.1) : 0;
+    const shipping = Number($('[name="shipping"]:checked').dataset.price);
+    return { subtotal, discount, shipping, total: subtotal - discount + shipping };
+  };
+
+  const paintTotals = () => {
+    const t = totals();
+    $$('[data-subtotal]').forEach((el) => (el.textContent = money(t.subtotal)));
+    $$('[data-shipping]').forEach((el) => (el.textContent = money(t.shipping)));
+    $$('[data-discount]').forEach((el) => (el.textContent = '−' + money(t.discount)));
+    $$('[data-total]').forEach((el) => (el.textContent = money(t.total)));
+    $('#DiscountRow').hidden = !state.discount;
+  };
+
+  if (!cart || qty === 0) {
+    $('#EmptyView').hidden = false;
+  } else {
+    $('#CheckoutView').hidden = false;
+    $('[data-qty]').textContent = qty;
+    $('[data-unit]').textContent = money(cart.unitPrice);
+    $('#Banks').innerHTML = BANKS.map((name) => `<label class="bank"><input type="radio" name="bank" value="${esc(name)}"><span>${esc(name)}</span></label>`).join('');
+    paintTotals();
+  }
+
+  // Mobile summary toggle (always open on wide screens via CSS)
+  const toggle = $('.summary-toggle');
+  toggle.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    toggle.setAttribute('aria-expanded', String(open));
+    $('#SummaryBody').hidden = !open;
+    toggle.firstElementChild.firstChild.textContent = open ? 'Ukryj podsumowanie zamówienia ' : 'Pokaż podsumowanie zamówienia ';
+  });
+
+  // Radio accordions: show the panel of the chosen option
+  const syncPanels = (name) => {
+    $$(`[name="${name}"]`).forEach((input) => {
+      const panel = $(`[data-panel="${input.value}"]`);
+      if (panel) panel.hidden = !input.checked;
+    });
+  };
+  document.addEventListener('change', (event) => {
+    const { name } = event.target;
+    if (name === 'shipping' || name === 'payment') syncPanels(name);
+    if (name === 'shipping') paintTotals();
+    if (name === 'bank') $('#BankError').hidden = true;
+    if (event.target.id === 'WantInvoice') {
+      $('#InvoiceFields').hidden = !event.target.checked;
+      ['Company', 'Nip'].forEach((id) => ($('#' + id).required = event.target.checked));
+    }
+    if (event.target.closest('.field')) clearError(event.target);
+    if (event.target.id === 'Terms') $('#TermsRow').classList.remove('is-invalid');
+  });
+  syncPanels('shipping');
+  syncPanels('payment');
+
+  // Discount code (demo)
+  $('#DiscountForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const code = $('#DiscountCode').value.trim().toUpperCase();
+    const msg = $('#DiscountMsg');
+    if (code === 'DEMO10') {
+      state.discount = true;
+      $('#DiscountCode').value = '';
+      $('#Applied').hidden = false;
+      msg.classList.remove('is-error');
+      msg.textContent = 'Kod DEMO10 został zastosowany.';
+    } else {
+      msg.classList.add('is-error');
+      msg.textContent = code ? `Kod ${code} nie jest aktywny. W demo działa kod DEMO10.` : 'Wpisz kod rabatowy.';
+    }
+    paintTotals();
+  });
+  $('#RemoveDiscount').addEventListener('click', () => {
+    state.discount = false;
+    $('#Applied').hidden = true;
+    $('#DiscountMsg').classList.remove('is-error');
+    $('#DiscountMsg').textContent = 'Kod demo: DEMO10 (−10%).';
+    paintTotals();
+    $('#DiscountCode').focus();
+  });
+
+  // Validation
+  const clearError = (input) => {
+    const field = input.closest('.field');
+    if (!field) return;
+    field.classList.remove('is-invalid');
+    field.querySelector('.field__error')?.remove();
+    input.removeAttribute('aria-invalid');
+  };
+  const showError = (input, message) => {
+    const field = input.closest('.field');
+    field.classList.add('is-invalid');
+    input.setAttribute('aria-invalid', 'true');
+    const error = document.createElement('span');
+    error.className = 'field__error';
+    error.id = input.id + 'Error';
+    error.textContent = message;
+    field.append(error);
+    input.setAttribute('aria-describedby', error.id);
+  };
+  const validate = () => {
+    const problems = [];
+    $$('#CheckoutForm .field input, #CheckoutForm .field select').forEach((input) => {
+      clearError(input);
+      if (input.readOnly || input.closest('[hidden]')) return;
+      const value = input.value.trim();
+      let bad = input.required && !value;
+      if (!bad && value && input.type === 'email') bad = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      if (!bad && value && input.pattern) bad = !new RegExp(`^(?:${input.pattern})$`).test(value);
+      if (!bad && input.id === 'Nip' && value) bad = value.replace(/\D/g, '').length !== 10;
+      if (bad) {
+        showError(input, input.dataset.msg || 'Uzupełnij to pole.');
+        problems.push(input);
+      }
+    });
+    const method = $('[name="payment"]:checked').value;
+    if (method === 'transfer' && !$('[name="bank"]:checked')) {
+      $('#BankError').hidden = false;
+      problems.push($('[name="bank"]'));
+    }
+    if (!$('#Terms').checked) {
+      $('#TermsRow').classList.add('is-invalid');
+      problems.push($('#Terms'));
+    }
+    return problems;
+  };
+
+  // Payment simulation
+  const sim = $('#Sim');
+  const simBody = $('#SimBody');
+  let timers = [];
+  const later = (ms, fn) => timers.push(window.setTimeout(fn, ms));
+  const stopTimers = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+  };
+  const closeSim = () => {
+    stopTimers();
+    if (sim.open) sim.close();
+    $('#PayButton').focus();
+  };
+  sim.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    closeSim();
+  });
+
+  const stepsSim = (title, lead, steps, onDone) => {
+    simBody.innerHTML = `<span class="sim__badge">Symulacja płatności</span><h2 id="SimTitle">${esc(title)}</h2><p>${esc(lead)}</p>
+      <ol class="sim__steps">${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+      <div class="sim__actions"><button type="button" class="btn-secondary" data-cancel>Anuluj</button></div>`;
+    const items = $$('.sim__steps li', simBody);
+    items.forEach((li, i) => {
+      later(250 + i * 1100, () => {
+        li.classList.add('is-active');
+        items[i - 1]?.classList.replace('is-active', 'is-done');
+      });
+    });
+    later(250 + items.length * 1100, () => {
+      items[items.length - 1].classList.replace('is-active', 'is-done');
+      later(500, onDone);
+    });
+  };
+
+  const blikSim = (onDone) => {
+    simBody.innerHTML = `<span class="sim__badge">Symulacja płatności</span><h2 id="SimTitle">Potwierdź płatność w aplikacji banku</h2>
+      <p>Otwórz aplikację banku i zatwierdź płatność ${esc(money(totals().total))}.</p>
+      <div class="sim__art"><svg width="84" height="132" viewBox="0 0 84 132" aria-hidden="true"><rect x="3" y="3" width="78" height="126" rx="14" fill="#fff" stroke="#202020" stroke-width="3"/><rect x="14" y="40" width="56" height="30" rx="6" fill="#111"/><text x="42" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Purrivo Sans, sans-serif">BLIK</text><rect x="14" y="80" width="56" height="16" rx="8" fill="#1f6b3a"/><rect x="30" y="12" width="24" height="5" rx="2.5" fill="#E8E6E1"/></svg></div>
+      <div class="bar"><span id="SimBar"></span></div><p id="SimStatus" aria-live="polite">Czekamy na potwierdzenie…</p>
+      <div class="sim__actions"><button type="button" class="btn-secondary" data-cancel>Anuluj</button></div>`;
+    let p = 0;
+    const tick = () => {
+      p += 5;
+      const bar = $('#SimBar');
+      if (bar) bar.style.width = p + '%';
+      if (p < 100) later(200, tick);
+      else {
+        $('#SimStatus').textContent = 'Płatność potwierdzona.';
+        later(500, onDone);
+      }
+    };
+    later(200, tick);
+  };
+
+  const qrSvg = () => {
+    let seed = 20261203;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const n = 25;
+    let cells = '';
+    const finder = (x, y) => (x < 7 && y < 7) || (x >= n - 7 && y < 7) || (x < 7 && y >= n - 7);
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!finder(x, y) && rnd() > 0.52) cells += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    const eye = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7"/><rect x="${x + 1}" y="${y + 1}" width="5" height="5" fill="#fff"/><rect x="${x + 2}" y="${y + 2}" width="3" height="3"/>`;
+    return `<svg width="150" height="150" viewBox="-2 -2 29 29" role="img" aria-label="Kod QR demo, nie do skanowania"><rect x="-2" y="-2" width="29" height="29" fill="#fff"/><g fill="#111">${cells}${eye(0, 0)}${eye(n - 7, 0)}${eye(0, n - 7)}</g></svg>`;
+  };
+
+  const cryptoSim = (coin, onDone) => {
+    simBody.innerHTML = `<span class="sim__badge">Symulacja płatności</span><h2 id="SimTitle">Zapłać: ${esc(coin)}</h2>
+      <p>Kwota do zapłaty: ${esc(money(totals().total))}. W sklepie operator przeliczy ją na ${esc(coin)} i poda dokładną wartość.</p>
+      <div class="sim__art">${qrSvg()}</div>
+      <div class="wallet"><strong>Adres portfela:</strong> DEMO – to nie jest prawdziwy adres. Nie wysyłaj na niego środków.</div>
+      <p id="SimStatus" aria-live="polite">Oczekiwanie na transakcję w sieci…</p>
+      <div class="sim__actions"><button type="button" class="pay" data-confirm>Symuluj potwierdzenie transakcji</button><button type="button" class="btn-secondary" data-cancel>Anuluj</button></div>`;
+    $('[data-confirm]', simBody).addEventListener('click', () => {
+      $('#SimStatus').textContent = 'Transakcja potwierdzona.';
+      later(500, onDone);
+    });
+  };
+
+  simBody.addEventListener('click', (event) => {
+    if (event.target.closest('[data-cancel]')) closeSim();
+  });
+
+  const finish = (method) => {
+    stopTimers();
+    if (sim.open) sim.close();
+    const t = totals();
+    const f = (name) => $(`[name="${name}"]`).value.trim();
+    const shipping = $('[name="shipping"]:checked');
+    const number = 'PUR-' + String(10000 + Math.floor(Math.random() * 89999));
+    let payment = METHOD_LABEL[method];
+    if (method === 'transfer') payment += ` (${$('[name="bank"]:checked').value})`;
+    if (method === 'crypto') payment += ` (${$('[name="coin"]:checked').value})`;
+    const rows = [
+      ['Numer zamówienia', number],
+      ['E-mail', f('email')],
+      ['Adres dostawy', `${f('first')} ${f('last')}, ${f('street')}, ${f('postal')} ${f('city')}`],
+      ['Dostawa', shipping.dataset.label + (shipping.value === 'locker' ? ` (${f('locker')})` : '')],
+      ['Płatność', payment],
+      ['Produkty', `${qty} × PURRIVO Smart Ball`],
+      ['Razem', money(t.total)],
+    ];
+    $('#DoneTitle').textContent = `Dziękujemy, ${f('first') || 'za zamówienie'}!`;
+    $('#DoneLead').textContent = `Zamówienie demo ${number} zostało złożone. W sklepie potwierdzenie przyszłoby na ${f('email')}.`;
+    $('#DoneDetails').innerHTML = rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+    $('#CheckoutView').hidden = true;
+    $('#DoneView').hidden = false;
+    document.title = 'Zamówienie złożone – PURRIVO';
+    store?.save({ q: 0, note: '' });
+    window.scrollTo(0, 0);
+    $('#DoneView').focus();
+  };
+
+  $('#CheckoutForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    const problems = validate();
+    const formError = $('#FormError');
+    if (problems.length) {
+      const n = problems.length;
+      const few = n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
+      formError.textContent = n === 1 ? 'Popraw jedno pole, żeby złożyć zamówienie.' : `Popraw ${n} ${few ? 'pola' : 'pól'}, żeby złożyć zamówienie.`;
+      formError.hidden = false;
+      problems[0].focus();
+      return;
+    }
+    formError.hidden = true;
+    const method = $('[name="payment"]:checked').value;
+    const done = () => finish(method);
+    if (method === 'blik') blikSim(done);
+    if (method === 'transfer') {
+      const bank = $('[name="bank"]:checked').value;
+      stepsSim(`Płatność przelewem: ${bank}`, 'W sklepie w tym miejscu otworzy się strona banku lub operatora płatności.', ['Przekierowanie do banku', 'Logowanie i autoryzacja przelewu', 'Potwierdzenie płatności'], done);
+    }
+    if (method === 'card') stepsSim('Płatność kartą', 'W sklepie bank może poprosić o potwierdzenie 3-D Secure w aplikacji.', ['Szyfrowanie danych karty', 'Weryfikacja 3-D Secure', 'Autoryzacja płatności'], done);
+    if (method === 'crypto') cryptoSim($('[name="coin"]:checked').value, done);
+    sim.showModal();
+  });
+}
+</script>
+</body>
+</html>

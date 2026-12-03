@@ -163,6 +163,20 @@ test('7b. strona koszyka: zmiana ilości, suma, checkout', async ({ page }) => {
   await expect(page.locator('[data-checkout-count]')).toHaveText('2');
 });
 
+test('7d. strona koszyka: kroki zamówienia i uwagi do zamówienia zapisywane w Shopify', async ({ page }) => {
+  await addToCart(page);
+  await expect(page.locator('#CartDrawer .cart__view-link')).toBeVisible();
+  await page.locator('#CartDrawer .cart__view-link').click();
+  await expect(page).toHaveURL(/\/cart$/);
+  await expect(page.locator('.checkout-steps [aria-current="step"]')).toContainText('Koszyk');
+  const saved = page.waitForResponse((r) => r.url().includes('/cart/update.js') && r.ok());
+  await page.locator('#CartNote').fill('Proszę bez dzwonienia domofonem');
+  await page.locator('#CartNote').blur();
+  await saved;
+  await page.reload();
+  await expect(page.locator('#CartNote')).toHaveValue('Proszę bez dzwonienia domofonem');
+});
+
 test('7c. pusty koszyk na stronie /cart', async ({ page }) => {
   await page.goto('/cart');
   await expect(page.locator('.cart-page .cart__empty-title')).toHaveText('Twój koszyk jest pusty');

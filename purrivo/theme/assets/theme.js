@@ -231,8 +231,27 @@
       fallback?.focus({ preventScroll: true });
     },
 
+    // Order note (cart.note): saved on change so a quantity re-render keeps it,
+    // and sent again with the form when the customer goes to checkout.
+    async saveNote(textarea) {
+      try {
+        const response = await fetch(`${P.routes.cartUpdate}.js`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ note: textarea.value }),
+        });
+        if (!response.ok) throw new Error();
+        announce(P.strings.noteSaved);
+      } catch {
+        announce(P.strings.error);
+      }
+    },
+
     init() {
       let timer;
+      document.addEventListener('change', (event) => {
+        if (event.target.matches('[data-cart-note]')) Cart.saveNote(event.target);
+      });
       document.addEventListener('change', (event) => {
         const input = event.target.closest('[data-cart-contents] .quantity__input');
         if (!input) return;

@@ -4,7 +4,8 @@
 //
 // Pages are the theme's own Liquid output. The cart keeps working through static/cart-shim.js,
 // which answers the theme's Cart API calls from cart sections pre-rendered for every quantity.
-// Payment logos are rendered off (no operator configured) and checkout leads to an explanation page.
+// Payment logos are rendered off (no operator configured). Checkout opens static/checkout.html, a clearly
+// marked demo (locked test card/BLIK values, fake wallet address, nothing is sent anywhere).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -106,26 +107,9 @@ for (const [route, file] of Object.entries(PAGES)) {
 }
 fs.writeFileSync(path.join(out, '404.html'), decorate(rewrite(await fetch(`${BASE}/nie-ma-takiej-strony?${QUERY}`).then((r) => r.text()))));
 
-// 2. Checkout explanation page, built on the cart page's layout
-const cartPage = fs.readFileSync(path.join(out, 'koszyk.html'), 'utf8');
-const checkoutMain = `<section class="section--tight not-found" aria-labelledby="CheckoutTitle">
-  <div class="container container--narrow not-found__inner">
-    <h1 class="page-intro__title" id="CheckoutTitle">Tu otwiera się Shopify Checkout</h1>
-    <p class="lead">W sklepie klient podaje w tym miejscu adres, wybiera dostawę i płaci przez operatora skonfigurowanego w Shopify. Ten podgląd nie przyjmuje płatności.</p>
-    <p data-checkout-filled hidden>W koszyku: <strong data-checkout-count>0</strong> szt. ${product.title}, razem <strong data-checkout-total></strong>.</p>
-    <p data-checkout-empty>Koszyk jest pusty.</p>
-    <div class="not-found__actions">
-      <a href="koszyk.html" class="button button--primary">Wróć do koszyka</a>
-      <a href="home.html" class="button button--secondary">Strona główna</a>
-    </div>
-  </div>
-</section>`;
-fs.writeFileSync(
-  path.join(out, 'checkout.html'),
-  cartPage
-    .replace(/(<main\b[^>]*>)[\s\S]*<\/main>/, `$1\n${checkoutMain}\n</main>`)
-    .replace(/<title>[^<]*<\/title>/, '<title>Kasa – PURRIVO</title>')
-);
+// 2. Demo checkout (static preview only – in the store this is Shopify Checkout)
+fs.copyFileSync(path.join(dev, 'static', 'checkout.html'), path.join(out, 'checkout.html'));
+['favicon.svg', 'purrivo-sans.woff2', 'purrivo-ball-hero.webp'].forEach(copyAsset);
 
 // 3. Cart sections for every quantity, rendered by the theme's Liquid
 const variant = product.variants[0];

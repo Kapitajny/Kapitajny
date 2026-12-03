@@ -78,7 +78,24 @@
         "few": "{{ count }} produkty w koszyku",
         "many": "{{ count }} produktów w koszyku",
         "other": "{{ count }} produktu w koszyku"
-      }
+      },
+      "summary": "Podsumowanie zamówienia",
+      "items_value": "Wartość produktów",
+      "shipping": "Dostawa",
+      "shipping_next_step": "w następnym kroku",
+      "total": "Razem",
+      "order_note": "Uwagi do zamówienia",
+      "order_note_hint": "Opcjonalnie, np. wskazówki dla kuriera.",
+      "view_cart": "Zobacz koszyk i dodaj uwagi",
+      "keep_shopping": "Kontynuuj zakupy",
+      "steps_label": "Etapy zamówienia",
+      "step_cart": "Koszyk",
+      "step_details": "Dane i dostawa",
+      "step_payment": "Płatność",
+      "assurance_payment": "Płatność w bezpiecznej kasie Shopify",
+      "assurance_returns": "14 dni na zwrot bez podania przyczyny",
+      "assurance_shipping": "Koszt i czas dostawy poznasz przed zapłatą",
+      "note_saved": "Zapisano uwagi do zamówienia"
     }
   },
   "collections": {

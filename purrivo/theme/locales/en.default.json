@@ -76,7 +76,24 @@
       "item_count": {
         "one": "{{ count }} item in cart",
         "other": "{{ count }} items in cart"
-      }
+      },
+      "summary": "Order summary",
+      "items_value": "Items",
+      "shipping": "Shipping",
+      "shipping_next_step": "at the next step",
+      "total": "Total",
+      "order_note": "Order notes",
+      "order_note_hint": "Optional, e.g. directions for the courier.",
+      "view_cart": "View cart and add notes",
+      "keep_shopping": "Continue shopping",
+      "steps_label": "Order steps",
+      "step_cart": "Cart",
+      "step_details": "Details and delivery",
+      "step_payment": "Payment",
+      "assurance_payment": "Payment in Shopify's secure checkout",
+      "assurance_returns": "14 days to return, no reason needed",
+      "assurance_shipping": "See delivery cost and time before you pay",
+      "note_saved": "Order notes saved"
     }
   },
   "collections": {

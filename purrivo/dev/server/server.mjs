@@ -654,10 +654,16 @@ const buildContext = ({ url, cartState, pageType, templateName, extra = {} }) =>
   if (url.searchParams.get('__payments_confirmed') === 'blik') settings.payment_confirmed_blik = true;
   if (url.searchParams.get('__cart') === 'page') settings.cart_type = 'page';
 
+  const shopPolicies = policies();
+  const policy = (handle) => shopPolicies.find((p) => p.handle === handle) || null;
   const shop = {
     ...data.shopBase,
     url: origin,
-    policies: policies(),
+    policies: shopPolicies,
+    refund_policy: policy('refund-policy'),
+    shipping_policy: policy('shipping-policy'),
+    privacy_policy: policy('privacy-policy'),
+    terms_of_service: policy('terms-of-service'),
     enabled_payment_types: url.searchParams.get('__payments') === 'none' ? [] : data.shopBase.enabled_payment_types,
   };
   const [tplName, tplSuffix] = templateName.split('.');
@@ -913,6 +919,7 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === 'POST' && url.pathname === '/cart/update.js') {
       const body = await readBody(req);
+      if (typeof body.note === 'string') cartState.note = body.note.slice(0, 5000);
       for (const [id, q] of Object.entries(body.updates || {})) changeLine(cartState, { id, quantity: q });
       const sections = await bundledSections(body.sections, body.sections_url, cartState);
       return sendJSON(res, 200, { ...cartJSON(cartState), sections });
@@ -921,6 +928,7 @@ const server = http.createServer(async (req, res) => {
     // Classic (no-JS) cart form: updates[] + optional checkout
     if (req.method === 'POST' && url.pathname === '/cart') {
       const body = await readBody(req);
+      if (typeof body.note === 'string') cartState.note = body.note.slice(0, 5000);
       const updates = body['updates[]'] || [];
       [...updates].reverse().forEach((q, i) => {
         const line = updates.length - i;

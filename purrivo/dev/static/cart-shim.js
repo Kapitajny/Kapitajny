@@ -9,24 +9,53 @@
   const data = window.PURRIVO_CART;
   if (!data) return;
 
+  // Cart state { q, note }: localStorage when the page may use it, otherwise window.name,
+  // which survives same-tab navigation between the preview's pages.
   const KEY = 'purrivo-preview-cart';
-  let memory = 0;
-  const read = () => {
+  const parse = (raw) => {
     try {
-      const value = Number(window.localStorage.getItem(KEY));
-      return Number.isInteger(value) && value >= 0 && value <= data.max ? value : 0;
+      const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      if (typeof value === 'number') return { q: value, note: '' };
+      if (value && typeof value === 'object') return { q: Number(value.q) || 0, note: String(value.note || '') };
     } catch {
-      return memory;
+      /* ignore malformed state */
     }
+    return null;
   };
-  const write = (quantity) => {
-    memory = quantity;
+  const load = () => {
+    let state = null;
     try {
-      window.localStorage.setItem(KEY, String(quantity));
+      state = parse(window.localStorage.getItem(KEY));
     } catch {
-      /* storage unavailable: the cart lasts for this page only */
+      /* storage blocked */
     }
+    if (!state) {
+      try {
+        state = parse((JSON.parse(window.name || '{}') || {})[KEY]);
+      } catch {
+        state = null;
+      }
+    }
+    state = state || { q: 0, note: '' };
+    if (!Number.isInteger(state.q) || state.q < 0 || state.q > data.max) state.q = 0;
+    return state;
   };
+  const save = (state) => {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify(state));
+    } catch {
+      /* storage blocked: window.name below still carries it */
+    }
+    window.name = JSON.stringify({ [KEY]: state });
+  };
+  const read = () => load().q;
+  const write = (q) => save({ ...load(), q });
+  window.PURRIVO_STORE = { load, save, read, write };
+
+  const escapeHTML = (text) =>
+    text.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  // The pre-rendered cart page has an empty order note; put the saved one back in.
+  const withNote = (html) => html.replace(/(data-cart-note[^>]*>)[\s\S]*?(<\/textarea>)/, (_, open, close) => open + escapeHTML(load().note) + close);
 
   const sectionsFor = (quantity, ids) => {
     const state = data.states[quantity];
@@ -34,7 +63,7 @@
     ids.forEach((id) => {
       if (id === 'cart-count') out[id] = state.count;
       else if (id === 'cart-drawer') out[id] = state.drawer;
-      else out[id] = state.main;
+      else out[id] = withNote(state.main);
     });
     return out;
   };
@@ -77,6 +106,12 @@
       return json({ ...cartJSON(quantity), sections: sectionsFor(quantity, body.sections || []) });
     }
 
+    if (route === '/cart/update.js') {
+      const body = JSON.parse(init.body || '{}');
+      if (typeof body.note === 'string') save({ ...load(), note: body.note.slice(0, 500) });
+      return json({ ...cartJSON(read()), note: load().note });
+    }
+
     if (route === '/cart.js') return json(cartJSON(read()));
     return nativeFetch(input, init);
   };
@@ -95,7 +130,7 @@
     const drawer = document.getElementById('CartDrawerContents');
     if (drawer) drawer.innerHTML = fragment(state.drawer, '[data-cart-contents]');
     document.querySelectorAll('[data-cart-section]').forEach((el) => {
-      el.innerHTML = fragment(state.main, '[data-cart-contents]');
+      el.innerHTML = fragment(withNote(state.main), '[data-cart-contents]');
     });
     document.querySelectorAll('[data-checkout-count]').forEach((el) => {
       el.textContent = String(quantity);

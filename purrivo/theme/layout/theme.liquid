@@ -54,7 +54,8 @@
           root: {{ routes.root_url | json }},
           cart: {{ routes.cart_url | json }},
           cartAdd: {{ routes.cart_add_url | json }},
-          cartChange: {{ routes.cart_change_url | json }}
+          cartChange: {{ routes.cart_change_url | json }},
+          cartUpdate: {{ routes.cart_update_url | json }}
         },
         cartType: {{ settings.cart_type | json }},
         strings: {
@@ -65,6 +66,7 @@
           addToCart: {{ 'products.product.add_to_cart' | t | json }},
           quantityUpdated: {{ 'cart.general.quantity_updated' | t | json }},
           itemRemoved: {{ 'cart.general.item_removed' | t | json }},
+          noteSaved: {{ 'cart.general.note_saved' | t | json }},
           salePrice: {{ 'products.product.price.sale_price' | t | json }},
           regularPrice: {{ 'products.product.price.regular_price' | t | json }}
         }
