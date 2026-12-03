@@ -9,7 +9,8 @@
     "theme-check": "node scripts/theme-check.mjs",
     "test": "playwright test --trace off",
     "lighthouse": "node scripts/lighthouse.mjs",
-    "package": "node scripts/package-theme.mjs"
+    "package": "node scripts/package-theme.mjs",
+    "export-static": "node scripts/export-static.mjs"
   },
   "engines": {
     "node": ">=20"
