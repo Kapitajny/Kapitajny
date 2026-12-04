@@ -8,6 +8,8 @@ odbioru, płatności Stripe Checkout potwierdzane webhookiem oraz projekty dokum
 
 > **Sklep Kadr** (okulary AI i rzutnik wideo) to osobny projekt w folderze [`sklep/`](sklep/README.md),
 > z własnymi zależnościami i instrukcją uruchomienia.
+> Drugi koncept sklepu, przygotowany pod Shopify, wraz z dokumentami prawnymi do wklejenia
+> w ustawieniach Shopify jest w folderze [`sklep-shopify/`](sklep-shopify/README.md).
 
 ## Stack
 

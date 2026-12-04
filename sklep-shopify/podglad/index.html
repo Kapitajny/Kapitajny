@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Kadr – sklep</title>
+<meta name="description" content="Kadr – okulary AI i rzutnik wideo, oba 50 zł taniej. Bezpieczna płatność online, wysyłka na terenie Polski, 14 dni na zwrot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: spokojny, handlowy, premium – sklep, któremu się ufa
+   IDEA: motyw sklepu Shopify – pasek ogłoszeń, baner, polecane produkty z kupnem, szuflada koszyka
+   PICTURE: dwudzielny baner – okulary na piaskowym polu i rzutnik w ciemnym pokoju rzucający obraz na ścianę
+   COLOUR and TYPE: papier #F8F7F3, piasek #EEECE5, noc #202522, szałwia #718B76; Geist 400/500/600
+   LAYOUT: sekcje do 1240 px; na telefonie jedna kolumna, przyciski na całą szerokość */
+:root{--paper:#F8F7F3;--sand:#EEECE5;--sand2:#E4E1D8;--line:#DEDBD2;--ink:#252525;--muted:#666;--sage:#718B76;--sage-ink:#4B6550;--tint:#E2E8E1;--night:#202522;--danger:#A3362B;--r:6px;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[tabindex="-1"]:focus{outline:none}
+.wrap{width:min(1240px,100% - 2*max(5vw,16px));margin-inline:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;letter-spacing:-.025em;line-height:1.08;text-wrap:balance}
+.h1{font-size:clamp(34px,4.6vw,54px)}
+.h2{font-size:clamp(26px,3vw,38px)}
+.h3{font-size:20px;letter-spacing:-.01em;line-height:1.25}
+.lead{font-size:17px;color:var(--muted);max-width:56ch}
+.small{font-size:14px}
+.muted{color:var(--muted)}
+.tnum{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sec{padding:clamp(56px,7vw,104px) 0}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:var(--r)}
+.skip:focus{top:12px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 26px;border-radius:var(--r);border:1px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:500;font-size:15px;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
+.btn:hover{background:#000}
+.btn-line{background:transparent;color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--paper)}
+.btn-light{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.btn-light:hover{background:#fff}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.4;cursor:not-allowed;background:var(--ink);color:var(--paper)}
+.btn-line[disabled]{background:transparent;color:var(--ink)}
+.link{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;background:none;border:0;padding:0;cursor:pointer}
+.link:hover{text-decoration-thickness:2px}
+
+/* Pasek ogłoszeń i nagłówek */
+.ann{background:var(--night);color:var(--paper);font-size:13px}
+.ann .wrap{display:flex;justify-content:center;gap:40px;min-height:40px;align-items:center;text-align:center}
+.ann span+span{display:none}
+@media(min-width:760px){.ann span+span{display:inline}}
+.hdr{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--line)}
+.hdr .wrap{display:grid;grid-template-areas:"menu logo icons";grid-template-columns:1fr auto 1fr;align-items:center;min-height:72px}
+.logo{grid-area:logo;display:block;padding:6px 0}
+.logo svg{height:26px;width:auto;display:block}
+.nav{grid-area:nav;display:none;gap:36px;font-size:15px}
+.nav a{text-decoration:none;padding:8px 0;border-bottom:1px solid transparent}
+.nav a:hover,.nav a[aria-current]{border-color:currentColor}
+.menu-btn{grid-area:menu;justify-self:start;margin-left:-10px}
+.icons{grid-area:icons;justify-self:end;display:flex;margin-right:-10px}
+.ibtn{width:44px;height:44px;display:inline-grid;place-items:center;border:0;background:none;border-radius:50%;cursor:pointer;position:relative;text-decoration:none}
+.ibtn:hover{background:var(--sand)}
+.count{position:absolute;top:3px;right:1px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--sage-ink);color:#fff;font-size:11px;font-weight:600;line-height:18px;text-align:center}
+@media(min-width:900px){.hdr .wrap{grid-template-areas:"logo nav icons"}.logo{justify-self:start}.nav{display:flex}.menu-btn{display:none}}
+
+/* Baner */
+.hero-top{display:grid;gap:16px 56px;padding:clamp(36px,5vw,64px) 0 clamp(24px,3vw,36px);align-items:end}
+@media(min-width:900px){.hero-top{grid-template-columns:1.15fr 1fr}}
+.panels{display:grid;gap:12px}
+@media(min-width:760px){.panels{grid-template-columns:1fr 1fr}}
+.panel{border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.panel-a{background:var(--sand)}
+.panel-b{background:var(--night);color:var(--paper)}
+.scene{position:relative;aspect-ratio:4/3;overflow:hidden}
+.panel-a .scene{background:radial-gradient(70% 60% at 50% 30%,#f6f4ee,transparent 70%)}
+.panel-a .glasses{position:absolute;inset:24% 9% 28%;width:82%;height:48%;object-fit:contain;filter:drop-shadow(0 24px 22px rgba(32,37,34,.16))}
+.panel-a .floor{position:absolute;left:20%;right:20%;bottom:18%;height:9%;background:radial-gradient(closest-side,rgba(32,37,34,.14),transparent)}
+.panel-b .scene{background:radial-gradient(80% 70% at 30% 28%,#2c342f,var(--night) 72%)}
+.screen{position:absolute;left:6%;top:8%;width:50%;height:38%;border-radius:2px;background:radial-gradient(circle at 70% 46%,#f7f1e2 0 6%,transparent 7%),linear-gradient(180deg,#ebe5d5 0%,#ddd2b8 54%,#a9bba9 55%,#7d957f 78%,#6b8370 100%);box-shadow:0 0 80px rgba(235,229,213,.22);opacity:.92}
+.beam{position:absolute;inset:0;clip-path:polygon(68.4% 57.4%,6% 46%,6% 8%,56% 8%);background:linear-gradient(to left top,rgba(248,247,243,.2),rgba(248,247,243,.03))}
+.proj{position:absolute;right:3%;bottom:2%;width:38%;aspect-ratio:1}
+.proj img{width:100%;height:100%;object-fit:contain;transform:scaleX(-1);filter:brightness(.8)}
+.scene .badge{position:absolute;left:clamp(16px,2.4vw,28px);top:clamp(16px,2.4vw,28px)}
+.panel-b .scene .badge{left:auto;right:clamp(16px,2.4vw,28px)}
+.pt{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;padding:4px clamp(20px,2.6vw,32px) clamp(20px,2.6vw,32px)}
+.pt .h2{font-size:clamp(24px,2.4vw,30px)}
+.pt p.small{margin-top:6px}
+.panel-b .muted,.panel-b .price s{color:#bdbab1}
+.panel-b .price .now{color:var(--paper)}
+
+/* Ceny i znaczki */
+.price{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:10px}
+.price .now{font-weight:600;font-size:18px}
+.price s{color:var(--muted)}
+.price.big .now{font-size:28px;letter-spacing:-.02em}
+.price.big s{font-size:18px}
+.badge{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:var(--tint);color:var(--sage-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.badge.dark{background:var(--sage-ink);color:#fff}
+
+/* Atuty */
+.usp{border-bottom:1px solid var(--line)}
+.usp ul{list-style:none;margin:0;padding:28px 0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.usp li{display:grid;grid-template-columns:28px 1fr;gap:4px 14px}
+.usp svg{grid-row:span 2;color:var(--sage-ink);margin-top:2px}
+.usp b{font-weight:600;font-size:15px}
+.usp span{font-size:14px;color:var(--muted)}
+
+/* Moduł produktu */
+.pm{display:grid;gap:32px}
+@media(min-width:900px){.pm{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:start}.pm.rev>.gal{order:2}.buy-sticky{position:sticky;top:104px}}
+.main{position:relative;aspect-ratio:4/3;background:var(--sand);border-radius:var(--r);overflow:hidden}
+.thumbs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.thumb{display:block;width:100%;aspect-ratio:4/3;background:var(--sand);border:0;border-radius:var(--r);padding:0;cursor:pointer;position:relative;overflow:hidden;opacity:.65;transition:opacity .2s}
+.thumb:hover{opacity:1}
+.thumb[aria-current]{opacity:1;box-shadow:inset 0 0 0 2px var(--ink)}
+.ph{position:absolute;inset:0;overflow:hidden}
+.ph img{position:absolute;left:var(--pad,10%);top:var(--pad,10%);width:calc(100% - 2*var(--pad,10%));height:calc(100% - 2*var(--pad,10%));object-fit:contain}
+.ph.z img{left:0;top:0;width:100%;height:100%;transform:scale(var(--s));transform-origin:var(--o)}
+.main .ph{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0}}
+.vendor{font-size:14px;color:var(--muted);margin-bottom:8px}
+.omni{font-size:13px;color:var(--muted);margin-top:8px}
+.tag{margin-top:18px;max-width:52ch}
+.qty{margin-top:24px}
+.qlabel{display:block;font-size:14px;color:var(--muted);margin-bottom:8px}
+.stepper{display:inline-flex;height:50px;border:1px solid #cfcbc0;border-radius:var(--r);background:#fffefb}
+.stepper button{width:46px;border:0;background:none;display:grid;place-items:center;cursor:pointer}
+.stepper button:hover{background:var(--sand)}
+.stepper button[disabled]{color:#b5b2a9;cursor:not-allowed;background:none}
+.stepper input{width:44px;border:0;background:none;text-align:center;font-weight:500;font-variant-numeric:tabular-nums;-moz-appearance:textfield;appearance:textfield;font-size:16px}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none}
+.stepper.sm{height:40px}.stepper.sm button{width:38px}.stepper.sm input{width:36px;font-size:15px}
+.buy-actions{display:grid;gap:10px;margin-top:16px;max-width:460px}
+.incart{margin-top:12px;min-height:1.4em}
+.acc{margin-top:28px;border-bottom:1px solid var(--line);max-width:560px}
+.acc details{border-top:1px solid var(--line)}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;cursor:pointer;font-weight:500}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary svg{transition:transform .2s;flex:none}
+.acc details[open] summary svg{transform:rotate(180deg)}
+.acc .in{padding:0 0 20px;color:#3d3d3d;display:grid;gap:12px}
+.acc dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 24px}
+.acc dt{color:var(--muted)}.acc dd{margin:0}
+.crumbs{font-size:14px;color:var(--muted);padding:24px 0}
+.crumbs a{text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.crumbs span[aria-hidden]{margin:0 8px}
+
+/* Karta produktu i kolekcja */
+.grid{display:grid;gap:40px 20px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.card-media{position:relative;aspect-ratio:1;background:var(--sand);border-radius:var(--r);overflow:hidden}
+.card-media>a{position:absolute;inset:0}
+.card-media .alt{position:absolute;inset:0;opacity:0;transition:opacity .4s}
+@media(hover:hover){.card:hover .card-media .alt{opacity:1}}
+.card-media .badge{position:absolute;left:14px;top:14px}
+.card-t{font-size:18px;font-weight:500;letter-spacing:-.01em;margin-top:16px}
+.card-t a{text-decoration:none}.card-t a:hover{text-decoration:underline;text-underline-offset:3px}
+.card .small{margin-top:4px}
+.card .btn{margin-top:16px}
+.coll-head{background:var(--sand);padding:clamp(40px,5vw,72px) 0}
+.coll-head .lead{margin-top:12px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:32px;font-size:14px}
+.toolbar label{display:flex;align-items:center;gap:10px}
+select,.field{min-height:46px;border:1px solid #cfcbc0;border-radius:var(--r);background:#fffefb;padding:0 14px;font-size:16px}
+select{padding-right:36px;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23252525' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+
+/* Kroki, FAQ */
+.band{background:var(--sand)}
+.steps{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:28px;counter-reset:s}
+@media(min-width:800px){.steps{grid-template-columns:repeat(3,1fr);gap:40px}}
+.steps li{counter-increment:s;border-top:1px solid #cfcbc0;padding-top:20px}
+.steps li::before{content:counter(s);display:block;font-size:34px;font-weight:600;color:var(--sage-ink);line-height:1;margin-bottom:16px}
+.steps b{display:block;font-size:18px;font-weight:600;margin-bottom:6px}
+.steps p{color:var(--muted)}
+.faq{display:grid;gap:32px}
+@media(min-width:900px){.faq{grid-template-columns:1fr 1.4fr;gap:64px}}
+.faq .acc{max-width:none;margin-top:0}
+
+/* Koszyk */
+.lines{list-style:none;margin:0;padding:0}
+.line{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+.lthumb{position:relative;aspect-ratio:1;background:var(--sand);border-radius:var(--r);overflow:hidden;display:block}
+.lname{font-size:16px;font-weight:500;letter-spacing:0}
+.lname a{text-decoration:none}.lname a:hover{text-decoration:underline}
+.lctl{display:flex;align-items:center;gap:16px;margin-top:12px;flex-wrap:wrap}
+.ltotal{font-weight:500;white-space:nowrap}
+.sum{display:grid;gap:8px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;gap:16px}
+.sum .save{color:var(--sage-ink)}
+.sum .tot{font-size:18px;font-weight:600;padding-top:10px;border-top:1px solid var(--line);margin-top:4px}
+.co-msg{font-size:14px;margin-top:12px}
+.co-msg:not(:empty){background:var(--tint);color:var(--sage-ink);padding:12px 14px;border-radius:var(--r)}
+.cartpage{display:grid;gap:40px;margin-top:32px}
+@media(min-width:900px){.cartpage{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:64px;align-items:start}.cartpage .box{position:sticky;top:104px}}
+.box{background:var(--sand);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.box .btn{margin-top:20px}
+.notice{background:var(--tint);color:var(--sage-ink);padding:12px 14px;border-radius:var(--r);font-size:14px;margin-bottom:8px}
+
+/* Szuflady */
+dialog.drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(440px,100vw);height:100dvh;max-height:none;max-width:none;border:0;padding:0;background:var(--paper);color:var(--ink);box-shadow:-20px 0 60px rgba(32,37,34,.18)}
+dialog.drawer.left{inset:0 auto 0 0}
+dialog.drawer[open]{display:flex;flex-direction:column;transform:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+@starting-style{dialog.drawer[open]{transform:translateX(100%)}dialog.drawer.left[open]{transform:translateX(-100%)}}
+dialog.drawer::backdrop{background:rgba(32,37,34,.45)}
+.dr-head{display:flex;justify-content:space-between;align-items:center;min-height:72px;padding:0 20px 0 24px;border-bottom:1px solid var(--line);flex:none}
+.dr-body{flex:1;overflow-y:auto;padding:8px 24px 24px;display:flex;flex-direction:column}
+.dr-body .lines{flex:1}
+.dr-foot{padding-top:20px}
+.dr-foot .btn{margin-top:16px}
+.dr-foot .link{display:block;text-align:center;margin-top:14px;font-size:14px}
+.empty{padding:40px 0;display:grid;gap:16px;justify-items:start}
+.mnav{list-style:none;margin:0;padding:8px 24px}
+.mnav a{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:22px;font-weight:500;text-decoration:none;letter-spacing:-.015em}
+.mnav a[aria-current]{color:var(--sage-ink)}
+.msub{padding:16px 24px;display:grid;gap:10px;font-size:15px}
+.msub a{text-decoration:none;color:var(--muted)}
+
+/* Formularze, kontakt */
+.field{width:100%;padding:12px 14px}
+textarea.field{min-height:160px;resize:vertical}
+.fl{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.err{color:var(--danger);font-size:14px;margin-top:6px}
+.field[aria-invalid=true]{border-color:var(--danger)}
+.form{display:grid;gap:20px;margin-top:32px;max-width:640px}
+@media(min-width:640px){.form .two{display:grid;grid-template-columns:1fr 1fr;gap:20px}}
+.form .two{display:grid;gap:20px}
+.contact{display:grid;gap:48px}
+@media(min-width:960px){.contact{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:80px;align-items:start}}
+.help{list-style:none;margin:16px 0 0;padding:0}
+.help a{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #d6d2c7;text-decoration:none}
+.help a:hover{text-decoration:underline}
+
+/* Dokumenty */
+.doc-head{padding:8px 0 clamp(28px,4vw,44px);border-bottom:1px solid var(--line)}
+.doc-head .lead{margin-top:14px}
+.doc-grid{display:grid;gap:32px;padding:clamp(28px,4vw,48px) 0 clamp(64px,8vw,120px)}
+@media(min-width:1000px){.doc-grid{grid-template-columns:250px minmax(0,1fr);gap:72px}.toc{position:sticky;top:104px;align-self:start;max-height:calc(100vh - 128px);overflow:auto}}
+.toc{font-size:14px;background:var(--sand);border-radius:var(--r);padding:20px}
+@media(min-width:1000px){.toc{background:none;padding:0}}
+.toc p{font-weight:600;margin-bottom:10px}
+.toc ol{margin:0;padding-left:0;list-style:none;display:grid;gap:6px}
+.toc a{text-decoration:none;color:var(--muted)}
+.toc a:hover{color:var(--ink);text-decoration:underline}
+.doc{max-width:74ch;line-height:1.72}
+.doc h2{font-size:22px;letter-spacing:-.015em;margin:52px 0 14px;scroll-margin-top:110px}
+.doc h2:first-child{margin-top:0}
+.doc h3{font-size:17px;margin:28px 0 8px;letter-spacing:-.005em}
+.doc p,.doc ol,.doc ul{margin:0 0 14px}
+.doc ol,.doc ul{padding-left:1.4em}
+.doc li{margin-bottom:8px}
+.doc li>ol,.doc li>ul{margin-top:8px}
+.doc ol.alpha{list-style:lower-alpha}
+.doc .def li{list-style:none;margin-left:-1.4em}
+.doc table{width:100%;border-collapse:collapse;font-size:15px;margin:8px 0 18px}
+.doc th,.doc td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.doc th{font-weight:600}
+.doc .form-box{background:var(--sand);border-radius:var(--r);padding:24px;margin-top:12px}
+.doc .form-box p{margin-bottom:10px}
+.doc .note{font-size:13px;color:var(--muted);margin-top:56px;padding-top:16px;border-top:1px solid var(--line)}
+
+/* Stopka */
+.ftr{background:var(--night);color:#cfccc4;margin-top:0}
+.ftr .top{display:grid;gap:40px;padding:clamp(48px,6vw,80px) 0 48px}
+@media(min-width:800px){.ftr .top{grid-template-columns:1.4fr 1fr 1fr 1fr}}
+.ftr h2{font-size:15px;font-weight:600;color:var(--paper);letter-spacing:0;margin-bottom:14px}
+.ftr ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
+.ftr a{text-decoration:none;color:#cfccc4}
+.ftr a:hover{color:var(--paper);text-decoration:underline;text-underline-offset:3px}
+.ftr .about{max-width:34ch;font-size:15px;margin-top:16px}
+.ftr .bot{border-top:1px solid rgba(248,247,243,.14);padding:20px 0 28px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:#a9a69e}
+
+@media(max-width:600px){.btn{width:100%}.pt .btn{width:auto}.line{grid-template-columns:72px minmax(0,1fr) auto;gap:12px}.doc table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 157.16 37.76"><path fill="currentColor" d="M0 0H8.5V37.16H0Z"/><path fill="var(--fan,#718B76)" d="M10.5 18.58L27.23 0A25 25 0 0 1 27.23 37.16Z"/><path fill="currentColor" d="M60.97 37.16L54.53 37.16L54.53 0L60.97 0L60.97 21.980L70.99 11.09L78.76 11.09L66.80 23.46L79.27 37.16L71.35 37.16L60.97 25.30 M105.13 37.16L98.69 37.16Q98.43 36.14 98.33 34.91Q98.23 34.09 98.18 33.07Q97.16 35.06 95.37 36.19Q93.02 37.67 89.64 37.67Q85.71 37.67 83.38 35.70Q81.06 33.73 81.06 30.41Q81.06 26.83 83.66 24.74Q86.27 22.64 91.02 21.93L97.97 20.85L97.97 19.58Q97.97 17.53 96.82 16.48Q95.67 15.44 93.32 15.44Q91.02 15.44 89.67 16.28Q88.31 17.12 88.01 18.71L81.82 18.71Q82.23 15.08 85.30 12.83Q88.37 10.58 93.53 10.58Q98.89 10.58 101.65 13.01Q104.41 15.44 104.41 20.14L104.41 31.94Q104.41 33.17 104.59 34.45Q104.77 35.73 105.13 37.16M97.97 28.01L97.97 24.94L92.10 25.86Q89.80 26.22 88.65 27.14Q87.50 28.06 87.50 29.70Q87.50 31.18 88.57 31.970Q89.64 32.76 91.53 32.76Q94.29 32.76 96.13 31.38Q97.97 30 97.97 28.01 M135.23 37.16L128.95 37.16L128.95 32.86Q128.08 34.70 126.24 35.93Q123.68 37.67 120.16 37.67Q116.58 37.67 113.95 36.01Q111.31 34.35 109.88 31.33Q108.45 28.32 108.45 24.23Q108.45 20.09 109.93 17.02Q111.42 13.95 114.10 12.27Q116.78 10.58 120.36 10.58Q124.04 10.58 126.44 12.32Q127.98 13.44 128.74 15.13L128.74 0.36L135.23 0.36L135.23 37.16M122.05 32.40Q125.16 32.40 127.03 30.23Q128.90 28.06 128.90 24.12Q128.90 20.19 127 18.04Q125.11 15.90 122 15.90Q118.93 15.90 117.04 18.07Q115.15 20.24 115.15 24.18Q115.15 28.11 117.04 30.26Q118.93 32.40 122.05 32.40 M147.91 37.16L141.47 37.16L141.47 11.09L147.76 11.09L147.76 15.90Q148.68 13.65 150.36 12.32Q152.56 10.58 155.63 10.58Q156.70 10.58 157.16 10.78L157.16 16.87Q156.90 16.76 156.44 16.74Q155.98 16.71 155.32 16.71Q151.59 16.71 149.75 18.35Q147.91 19.98 147.91 23.56"/></symbol>
+</svg>
+<a class="skip" href="#tresc">Przejdź do treści</a>
+
+<div class="ann"><div class="wrap"><span>Promocja: okulary AI i rzutnik wideo 50 zł taniej. <a href="#sklep">Zobacz produkty</a></span><span>14 dni na zwrot bez podawania przyczyny</span></div></div>
+
+<header class="hdr">
+  <div class="wrap">
+    <button type="button" class="ibtn menu-btn" data-act="menu" aria-label="Otwórz menu" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <a class="logo" href="#start" aria-label="Kadr – strona główna"><svg viewBox="0 0 157.16 37.76" aria-hidden="true"><use href="#logo"/></svg></a>
+    <nav class="nav" aria-label="Główna nawigacja"><a href="#start">Strona główna</a><a href="#sklep">Sklep</a><a href="#kontakt">Kontakt</a></nav>
+    <div class="icons"><button type="button" class="ibtn" data-act="open-cart" aria-haspopup="dialog" aria-label="Koszyk – pusty"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.1 11.5H6.1L5 8.5Z"/><path d="M9 10.5V7a3 3 0 0 1 6 0v3.5"/></svg><span class="count" data-count hidden></span></button></div>
+  </div>
+</header>
+
+<main id="tresc">
+
+<!-- STRONA GŁÓWNA -->
+<section data-view="start" data-title="Kadr – okulary AI i rzutnik wideo" hidden>
+  <div class="wrap">
+    <div class="hero-top">
+      <h1 class="h1">Dwa urządzenia. Każde 50&nbsp;zł taniej.</h1>
+      <p class="lead">Okulary z asystentem AI i rzutnik wideo na ścianę lub ekran. Ceny są już po obniżce, a koszt dostawy zobaczysz w kasie przed zapłatą.</p>
+    </div>
+    <div class="panels">
+      <div class="panel panel-a">
+        <div class="scene"><span class="badge">−50 zł</span><div class="floor"></div><img class="glasses" src="img/okulary-ai.webp" alt="Okulary AI w czarnej oprawce" width="955" height="342"></div>
+        <div class="pt"><div><h2 class="h2">Okulary AI</h2><p class="small muted">Klasyczna oprawka z asystentem AI.</p><p class="price"><span class="sr">Cena promocyjna 349 zł, cena regularna 399 zł.</span><span class="now" aria-hidden="true">349 zł</span><s aria-hidden="true">399 zł</s></p></div><a class="btn" href="#okulary-ai">Zobacz okulary</a></div>
+      </div>
+      <div class="panel panel-b">
+        <div class="scene"><span class="badge dark">−50 zł</span><div class="beam"></div><div class="screen"></div><div class="proj"><img src="img/rzutnik-wideo.webp" alt="Biały rzutnik wideo wyświetlający obraz na ścianie" width="509" height="523"></div></div>
+        <div class="pt"><div><h2 class="h2">Rzutnik wideo</h2><p class="small muted">Duży obraz w salonie, sypialni lub na działce.</p><p class="price"><span class="sr">Cena promocyjna 249 zł, cena regularna 299 zł.</span><span class="now" aria-hidden="true">249 zł</span><s aria-hidden="true">299 zł</s></p></div><a class="btn btn-light" href="#rzutnik-wideo">Zobacz rzutnik</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="usp"><div class="wrap"><ul>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 12.5V4h8.5L20 12.5 12.5 20 3 12.5Z"/><circle cx="7.5" cy="8.5" r="1.2"/></svg><b>Promocja −50 zł</b><span>Na oba produkty. Cenę sprzed obniżki zawsze widzisz obok.</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9"/><path d="M8 5 4 9l4 4"/></svg><b>14 dni na zwrot</b><span>Odstąpisz od umowy bez podawania przyczyny.</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><b>Bezpieczna płatność</b><span>Płacisz online w zabezpieczonej kasie operatora.</span></li>
+    <li><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6.5h11v10h-11zM13.5 10h4l3 3.5v3h-7z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><b>Wysyłka w Polsce</b><span>Koszt i termin dostawy poznasz przed zapłatą.</span></li>
+  </ul></div></div>
+
+  <div class="sec"><div class="wrap" data-featured="okulary-ai"></div></div>
+  <div class="sec" style="padding-top:0"><div class="wrap" data-featured="rzutnik-wideo" data-rev></div></div>
+
+  <div class="band sec"><div class="wrap">
+    <h2 class="h2">Zakupy w trzech krokach</h2>
+    <ol class="steps">
+      <li><b>Wybierz produkt</b><p>Dodaj okulary, rzutnik albo oba urządzenia do koszyka. Ilość zmienisz w każdej chwili.</p></li>
+      <li><b>Zapłać online</b><p>W kasie podasz adres, wybierzesz dostawę i zobaczysz łączną kwotę przed zapłatą.</p></li>
+      <li><b>Odbierz paczkę</b><p>Po nadaniu przesyłki dostaniesz e-mail. Od odbioru masz 14 dni na zwrot.</p></li>
+    </ol>
+  </div></div>
+
+  <div class="sec" id="pytania"><div class="wrap faq">
+    <div><h2 class="h2">Najczęstsze pytania</h2><p class="lead" style="margin-top:14px">Nie ma tu Twojego pytania? <a class="link" href="#kontakt">Napisz do nas</a>.</p></div>
+    <div class="acc">
+      <details><summary>Czy podane ceny zawierają już rabat?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Tak. Okulary AI kosztują 349 zł zamiast 399 zł, a rzutnik wideo 249 zł zamiast 299 zł. Przy każdym produkcie pokazujemy cenę sprzed obniżki i najniższą cenę z 30 dni przed jej wprowadzeniem.</p></div></details>
+      <details><summary>Ile kosztuje i jak długo trwa dostawa?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Wysyłamy na terenie Polski. Dostępne sposoby dostawy, ich ceny i przewidywany czas doręczenia zobaczysz w kasie po wpisaniu adresu – jeszcze przed zapłatą. Więcej na stronie <a class="link" href="#dostawa">Dostawa i płatności</a>.</p></div></details>
+      <details><summary>Jak mogę zapłacić?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Płacisz online przy składaniu zamówienia. Dostępne metody płatności zobaczysz w kasie. Dane karty i logowania do banku podajesz bezpośrednio operatorowi płatności – nie trafiają one do sklepu.</p></div></details>
+      <details><summary>Czy mogę zwrócić produkt?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Tak. Masz 14 dni od otrzymania paczki na odstąpienie od umowy bez podawania przyczyny. Zwracamy pieniądze za produkt i za dostawę w najtańszej oferowanej opcji. Szczegóły i formularz znajdziesz na stronie <a class="link" href="#zwroty-i-reklamacje">Zwroty i reklamacje</a>.</p></div></details>
+      <details><summary>Co zrobić, gdy produkt nie działa prawidłowo?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Złóż reklamację przez <a class="link" href="#kontakt">formularz kontaktowy</a> – podaj numer zamówienia i opisz problem. Odpowiadamy w ciągu 14 dni. Za zgodność produktu z umową odpowiadamy przez 2 lata od dostarczenia.</p></div></details>
+      <details><summary>Czy muszę zakładać konto?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="in"><p>Nie. Zamówienie złożysz bez rejestracji – wystarczy adres e-mail, na który wyślemy potwierdzenie i informacje o wysyłce.</p></div></details>
+    </div>
+  </div></div>
+</section>
+
+<!-- SKLEP -->
+<section data-view="sklep" data-title="Wszystkie produkty | Kadr" hidden>
+  <div class="coll-head"><div class="wrap"><h1 class="h1">Wszystkie produkty</h1><p class="lead">Okulary AI i rzutnik wideo – oba 50 zł taniej.</p></div></div>
+  <div class="wrap" style="padding-bottom:clamp(64px,8vw,120px)">
+    <div class="toolbar"><label>Sortuj według <select data-sort><option value="polecane">Polecane</option><option value="rosnaco">Cena: od najniższej</option><option value="malejaco">Cena: od najwyższej</option></select></label><span class="muted">2 produkty</span></div>
+    <div class="grid" data-grid></div>
+  </div>
+</section>
+
+<!-- PRODUKTY -->
+<section data-view="okulary-ai" data-title="Okulary AI | Kadr" hidden><div class="wrap" data-page="okulary-ai"></div></section>
+<section data-view="rzutnik-wideo" data-title="Rzutnik wideo | Kadr" hidden><div class="wrap" data-page="rzutnik-wideo"></div></section>
+
+<!-- KOSZYK -->
+<section data-view="koszyk" data-title="Koszyk | Kadr" hidden>
+  <div class="wrap" style="padding:clamp(40px,5vw,64px) 0 clamp(64px,8vw,120px)">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 class="h1">Koszyk</h1><a class="link" href="#sklep">Kontynuuj zakupy</a></div>
+    <div data-cartpage></div>
+  </div>
+</section>
+
+<!-- KONTAKT -->
+<section data-view="kontakt" data-title="Kontakt | Kadr" hidden>
+  <div class="wrap sec contact">
+    <div>
+      <h1 class="h1">Kontakt</h1>
+      <p class="lead" style="margin-top:14px">Masz pytanie o produkt, zamówienie albo zwrot? Napisz – odpowiemy na adres e-mail podany w formularzu. W sprawie zamówienia podaj jego numer z wiadomości potwierdzającej.</p>
+      <form class="form" novalidate data-contact>
+        <div class="two">
+          <div><label class="fl" for="f-name">Imię</label><input class="field" id="f-name" name="name" autocomplete="given-name" maxlength="100"></div>
+          <div><label class="fl" for="f-email">E-mail</label><input class="field" id="f-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254"></div>
+        </div>
+        <div><label class="fl" for="f-phone">Numer telefonu <span class="muted" style="font-weight:400">(opcjonalnie)</span></label><input class="field" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="30"></div>
+        <div><label class="fl" for="f-msg">Wiadomość</label><textarea class="field" id="f-msg" name="message" maxlength="3000"></textarea></div>
+        <p class="small muted">Dane z formularza wykorzystamy tylko do odpowiedzi na wiadomość. Więcej w <a class="link" href="#polityka-prywatnosci">polityce prywatności</a>.</p>
+        <div><button class="btn" type="submit">Wyślij wiadomość</button></div>
+        <p class="co-msg" role="status" data-form-msg></p>
+      </form>
+    </div>
+    <aside class="box">
+      <h2 class="h3">Zanim napiszesz</h2>
+      <p class="small muted" style="margin-top:8px">Odpowiedzi na najczęstsze sprawy znajdziesz od razu tutaj:</p>
+      <ul class="help">
+        <li><a href="#zwroty-i-reklamacje">Jak zwrócić produkt<span aria-hidden="true">→</span></a></li>
+        <li><a href="#zwroty-i-reklamacje--reklamacja">Jak złożyć reklamację<span aria-hidden="true">→</span></a></li>
+        <li><a href="#dostawa">Dostawa i płatności<span aria-hidden="true">→</span></a></li>
+        <li><a href="#pytania">Najczęstsze pytania<span aria-hidden="true">→</span></a></li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- REGULAMIN -->
+<section data-view="regulamin" data-title="Regulamin sklepu | Kadr" hidden>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="#start">Strona główna</a><span aria-hidden="true">/</span>Regulamin</nav>
+    <div class="doc-head"><h1 class="h1">Regulamin sklepu internetowego Kadr</h1><p class="lead">Zasady zakupów w sklepie Kadr: składanie zamówień, płatności, dostawa, zwroty i reklamacje.</p></div>
+    <div class="doc-grid">
+      <nav class="toc" aria-label="Spis treści regulaminu"><p>Spis treści</p><ol>
+        <li><a href="#regulamin--s1">§ 1. Postanowienia ogólne</a></li>
+        <li><a href="#regulamin--s2">§ 2. Definicje</a></li>
+        <li><a href="#regulamin--s3">§ 3. Wymagania techniczne</a></li>
+        <li><a href="#regulamin--s4">§ 4. Usługi elektroniczne</a></li>
+        <li><a href="#regulamin--s5">§ 5. Produkty i ceny</a></li>
+        <li><a href="#regulamin--s6">§ 6. Zamówienia i zawarcie umowy</a></li>
+        <li><a href="#regulamin--s7">§ 7. Płatności</a></li>
+        <li><a href="#regulamin--s8">§ 8. Dostawa</a></li>
+        <li><a href="#regulamin--s9">§ 9. Odstąpienie od umowy</a></li>
+        <li><a href="#regulamin--s10">§ 10. Reklamacje produktów</a></li>
+        <li><a href="#regulamin--s11">§ 11. Reklamacje usług elektronicznych</a></li>
+        <li><a href="#regulamin--s12">§ 12. Pozasądowe rozwiązywanie sporów</a></li>
+        <li><a href="#regulamin--s13">§ 13. Dane osobowe</a></li>
+        <li><a href="#regulamin--s14">§ 14. Klienci niebędący konsumentami</a></li>
+        <li><a href="#regulamin--s15">§ 15. Postanowienia końcowe</a></li>
+        <li><a href="#regulamin--zal1">Załącznik nr 1. Formularz odstąpienia</a></li>
+      </ol></nav>
+      <article class="doc">
+        <h2 id="regulamin--s1">§ 1. Postanowienia ogólne</h2>
+        <ol>
+          <li>Niniejszy regulamin („Regulamin”) określa zasady korzystania ze sklepu internetowego Kadr („Sklep”), składania zamówień, zawierania i wykonywania umów sprzedaży, świadczenia usług drogą elektroniczną, a także zasady odstąpienia od umowy i postępowania reklamacyjnego.</li>
+          <li>Sklep prowadzi Sprzedawca – właściciel sklepu internetowego Kadr. W każdej sprawie dotyczącej Sklepu i zamówień skontaktujesz się ze Sprzedawcą przez formularz kontaktowy dostępny na stronie Kontakt. Dane Sprzedawcy, w tym adres do korespondencji, przekazujemy również w wiadomości e-mail potwierdzającej zamówienie.</li>
+          <li>Regulamin jest udostępniany nieodpłatnie na stronie Sklepu przed zawarciem umowy, w sposób umożliwiający jego pobranie, utrwalenie i wydrukowanie. Treść Regulaminu przekazujemy także na trwałym nośniku – w wiadomości e-mail wysyłanej po złożeniu zamówienia.</li>
+          <li>Sklep prowadzi sprzedaż na terytorium Rzeczypospolitej Polskiej. Umowy zawierane są w języku polskim.</li>
+          <li>Korzystając ze Sklepu, Klient zobowiązuje się przestrzegać Regulaminu, przepisów prawa i dobrych obyczajów, a w szczególności nie dostarczać treści o charakterze bezprawnym ani nie podejmować działań zakłócających działanie Sklepu.</li>
+        </ol>
+
+        <h2 id="regulamin--s2">§ 2. Definicje</h2>
+        <p>Użyte w Regulaminie pojęcia oznaczają:</p>
+        <ol>
+          <li><strong>Dzień roboczy</strong> – dzień od poniedziałku do piątku, z wyłączeniem dni ustawowo wolnych od pracy.</li>
+          <li><strong>Kasa</strong> – strona Sklepu, na której Klient podaje dane potrzebne do realizacji zamówienia, wybiera sposób dostawy i płatności oraz składa zamówienie.</li>
+          <li><strong>Klient</strong> – osoba fizyczna mająca pełną zdolność do czynności prawnych, osoba prawna albo jednostka organizacyjna nieposiadająca osobowości prawnej, której ustawa przyznaje zdolność prawną, korzystająca ze Sklepu. Osoba fizyczna o ograniczonej zdolności do czynności prawnych może korzystać ze Sklepu za zgodą przedstawiciela ustawowego.</li>
+          <li><strong>Kodeks cywilny</strong> – ustawa z dnia 23 kwietnia 1964 r. – Kodeks cywilny.</li>
+          <li><strong>Konsument</strong> – osoba fizyczna dokonująca ze Sprzedawcą czynności prawnej niezwiązanej bezpośrednio z jej działalnością gospodarczą lub zawodową.</li>
+          <li><strong>Koszyk</strong> – funkcja Sklepu, w której Klient gromadzi wybrane Produkty przed przejściem do Kasy.</li>
+          <li><strong>Produkt</strong> – rzecz ruchoma prezentowana w Sklepie i będąca przedmiotem Umowy sprzedaży: Okulary AI lub Rzutnik wideo.</li>
+          <li><strong>Przedsiębiorca na prawach konsumenta</strong> – osoba fizyczna zawierająca umowę bezpośrednio związaną z jej działalnością gospodarczą, gdy z treści tej umowy wynika, że nie posiada ona dla niej charakteru zawodowego, wynikającego w szczególności z przedmiotu wykonywanej działalności gospodarczej, udostępnionego na podstawie przepisów o Centralnej Ewidencji i Informacji o Działalności Gospodarczej.</li>
+          <li><strong>Trwały nośnik</strong> – materiał lub narzędzie umożliwiające przechowywanie informacji w sposób pozwalający na dostęp do nich w przyszłości przez czas odpowiedni do celów, którym służą, i na ich odtworzenie w niezmienionej postaci, w szczególności wiadomość e-mail.</li>
+          <li><strong>Umowa sprzedaży</strong> – umowa sprzedaży Produktu zawierana na odległość między Klientem a Sprzedawcą za pośrednictwem Sklepu.</li>
+          <li><strong>Ustawa o prawach konsumenta</strong> – ustawa z dnia 30 maja 2014 r. o prawach konsumenta.</li>
+          <li><strong>Zamówienie</strong> – oświadczenie woli Klienta zmierzające bezpośrednio do zawarcia Umowy sprzedaży, określające w szczególności rodzaj i liczbę Produktów, sposób dostawy i dane Klienta.</li>
+        </ol>
+
+        <h2 id="regulamin--s3">§ 3. Wymagania techniczne</h2>
+        <ol>
+          <li>Do korzystania ze Sklepu potrzebne są: urządzenie z dostępem do internetu, aktualna wersja przeglądarki internetowej z włączoną obsługą JavaScript i plików cookies oraz aktywne konto poczty e-mail.</li>
+          <li>Korzystanie z internetu wiąże się z typowymi zagrożeniami, takimi jak złośliwe oprogramowanie czy próby wyłudzenia danych (phishing). Zalecamy korzystanie z aktualnego oprogramowania i zachowanie ostrożności przy otwieraniu linków w wiadomościach.</li>
+          <li>Sprzedawca nigdy nie prosi o podanie hasła, kodu BLIK ani danych karty płatniczej w wiadomości e-mail, SMS-ie czy rozmowie telefonicznej.</li>
+          <li>Zakupy w Sklepie można zrobić bez zakładania konta.</li>
+        </ol>
+
+        <h2 id="regulamin--s4">§ 4. Usługi świadczone drogą elektroniczną</h2>
+        <ol>
+          <li>Sprzedawca świadczy nieodpłatnie następujące usługi elektroniczne:
+            <ol class="alpha"><li>umożliwienie przeglądania treści Sklepu,</li><li>Koszyk,</li><li>formularz Zamówienia w Kasie,</li><li>formularz kontaktowy.</li></ol></li>
+          <li>Usługi wskazane w ust. 1 lit. a i b świadczone są przez czas korzystania ze Sklepu. Usługi wskazane w lit. c i d mają charakter jednorazowy i kończą się z chwilą złożenia Zamówienia lub wysłania wiadomości albo wcześniejszego zaprzestania korzystania z formularza.</li>
+          <li>Klient może w każdej chwili zakończyć korzystanie z usług elektronicznych, zamykając stronę Sklepu.</li>
+          <li>Zawartość Koszyka zapisywana jest w pamięci przeglądarki Klienta, dzięki czemu wybrane Produkty pozostają w Koszyku po ponownym otwarciu Sklepu na tym samym urządzeniu.</li>
+        </ol>
+
+        <h2 id="regulamin--s5">§ 5. Produkty i ceny</h2>
+        <ol>
+          <li>Informacje o Produktach zamieszczone w Sklepie stanowią zaproszenie do zawarcia umowy w rozumieniu art. 71 Kodeksu cywilnego.</li>
+          <li>Ceny Produktów podane są w złotych polskich i są cenami końcowymi, które Klient płaci za Produkt. Cena nie obejmuje kosztu dostawy.</li>
+          <li>Koszt dostawy zależy od wybranego sposobu dostawy. Jego wysokość Klient widzi w Kasie przed złożeniem Zamówienia, a łączna kwota do zapłaty – obejmująca cenę Produktów i koszt dostawy – jest prezentowana w podsumowaniu Zamówienia.</li>
+          <li>Przy Produkcie objętym obniżką ceny Sklep podaje cenę sprzed obniżki oraz najniższą cenę Produktu obowiązującą w okresie 30 dni przed wprowadzeniem obniżki.</li>
+          <li>Cena promocyjna obowiązuje do daty wskazanej przy promocji, a jeżeli data nie została wskazana – do odwołania promocji. Zmiana ceny nie dotyczy Zamówień złożonych przed jej wprowadzeniem.</li>
+          <li>Sprzedawca może określić maksymalną liczbę sztuk Produktu w jednym Zamówieniu. Informacja o limicie jest widoczna przy dodawaniu Produktu do Koszyka.</li>
+          <li>Zdjęcia Produktów przedstawiają ich rzeczywisty wygląd. Odcień koloru może nieznacznie różnić się w zależności od ustawień ekranu.</li>
+        </ol>
+
+        <h2 id="regulamin--s6">§ 6. Składanie zamówień i zawarcie umowy</h2>
+        <ol>
+          <li>Zamówienia można składać przez całą dobę, siedem dni w tygodniu.</li>
+          <li>Aby złożyć Zamówienie, należy:
+            <ol class="alpha"><li>dodać wybrane Produkty do Koszyka i przejść do Kasy,</li><li>podać imię i nazwisko, adres dostawy, adres e-mail oraz – jeżeli wymaga tego przewoźnik – numer telefonu,</li><li>wybrać sposób dostawy i metodę płatności,</li><li>sprawdzić podsumowanie Zamówienia, w tym łączną kwotę do zapłaty,</li><li>kliknąć przycisk potwierdzający złożenie Zamówienia z obowiązkiem zapłaty.</li></ol></li>
+          <li>Do chwili kliknięcia przycisku potwierdzającego Zamówienie Klient może sprawdzić i poprawić wprowadzone dane oraz zmienić zawartość Koszyka.</li>
+          <li>Złożenie Zamówienia stanowi ofertę zawarcia Umowy sprzedaży. Niezwłocznie po złożeniu Zamówienia Klient otrzymuje wiadomość e-mail potwierdzającą jego przyjęcie. Z chwilą otrzymania tej wiadomości Umowa sprzedaży zostaje zawarta.</li>
+          <li>Potwierdzenie Zamówienia zawiera jego istotne postanowienia: zamówione Produkty, ich ceny, koszt dostawy, łączną kwotę oraz dane Sprzedawcy. Wraz z potwierdzeniem Klient otrzymuje na Trwałym nośniku treść Regulaminu i wzór formularza odstąpienia od umowy.</li>
+          <li>Zamówienie, którego płatność nie zostanie zrealizowana, nie jest przekazywane do realizacji. Klient zostanie o tym poinformowany e-mailem.</li>
+        </ol>
+
+        <h2 id="regulamin--s7">§ 7. Płatności</h2>
+        <ol>
+          <li>Płatność za Zamówienie następuje z góry, w trakcie jego składania. Dostępne metody płatności Klient widzi w Kasie.</li>
+          <li>Płatności obsługuje zewnętrzny operator płatności. Dane karty płatniczej i dane logowania do bankowości Klient podaje bezpośrednio operatorowi – Sprzedawca nie ma do nich dostępu.</li>
+          <li>Zamówienie przekazywane jest do realizacji po otrzymaniu przez Sprzedawcę potwierdzenia płatności od operatora.</li>
+          <li>Dowód zakupu przekazywany jest Klientowi wraz z Produktem albo w formie elektronicznej na adres e-mail podany w Zamówieniu.</li>
+          <li>Zwrot płatności – w przypadku odstąpienia od umowy lub uznania reklamacji – następuje przy użyciu tej samej metody płatności, której użył Klient, chyba że Klient wyraźnie zgodzi się na inne rozwiązanie, które nie wiąże się dla niego z żadnymi kosztami.</li>
+        </ol>
+
+        <h2 id="regulamin--s8">§ 8. Dostawa</h2>
+        <ol>
+          <li>Dostawa Produktów odbywa się wyłącznie na terytorium Rzeczypospolitej Polskiej.</li>
+          <li>Dostępne sposoby dostawy, ich koszt i przewidywany czas doręczenia prezentowane są w Kasie oraz na stronie Dostawa i płatności.</li>
+          <li>Na termin dostawy składa się czas przygotowania Zamówienia do wysyłki oraz czas doręczenia przesyłki przez przewoźnika. Bieg terminu rozpoczyna się od dnia zaksięgowania płatności.</li>
+          <li>Po nadaniu przesyłki Klient otrzymuje wiadomość e-mail z informacją o wysyłce, a jeżeli przewoźnik to umożliwia – z numerem pozwalającym śledzić przesyłkę.</li>
+          <li>Zalecamy sprawdzenie stanu przesyłki przy odbiorze. Jeżeli opakowanie jest uszkodzone, warto sporządzić z przewoźnikiem protokół szkody. Nie jest to warunek złożenia reklamacji.</li>
+          <li>Niebezpieczeństwo przypadkowej utraty lub uszkodzenia Produktu przechodzi na Konsumenta z chwilą wydania mu Produktu albo wydania go wskazanej przez niego osobie innej niż przewoźnik.</li>
+        </ol>
+
+        <h2 id="regulamin--s9">§ 9. Prawo odstąpienia od umowy</h2>
+        <ol>
+          <li>Konsument może odstąpić od Umowy sprzedaży w terminie 14 dni bez podawania przyczyny i bez ponoszenia kosztów, z wyjątkiem kosztów wskazanych w ust. 7 i 9.</li>
+          <li>Termin na odstąpienie biegnie od dnia, w którym Konsument lub wskazana przez niego osoba inna niż przewoźnik objęła Produkt w posiadanie. Jeżeli Zamówienie obejmuje kilka Produktów dostarczanych osobno – od objęcia w posiadanie ostatniego z nich.</li>
+          <li>Aby odstąpić od umowy, Konsument składa Sprzedawcy jednoznaczne oświadczenie, np. przez formularz kontaktowy lub pisemnie. Może skorzystać ze wzoru formularza stanowiącego Załącznik nr 1, ale nie jest to obowiązkowe. Do zachowania terminu wystarczy wysłanie oświadczenia przed jego upływem.</li>
+          <li>Sprzedawca niezwłocznie potwierdza otrzymanie oświadczenia o odstąpieniu od umowy wiadomością e-mail, w której wskazuje adres do zwrotu Produktu.</li>
+          <li>W przypadku odstąpienia od umowy umowę uważa się za niezawartą.</li>
+          <li>Sprzedawca zwraca Konsumentowi wszystkie otrzymane płatności, w tym koszt dostarczenia Produktu, niezwłocznie, nie później niż w terminie 14 dni od dnia otrzymania oświadczenia o odstąpieniu od umowy.</li>
+          <li>Jeżeli Konsument wybrał sposób dostarczenia inny niż najtańszy zwykły sposób dostawy oferowany przez Sklep, Sprzedawca nie zwraca dodatkowych kosztów poniesionych przez Konsumenta.</li>
+          <li>Sprzedawca może wstrzymać się ze zwrotem płatności do chwili otrzymania Produktu z powrotem lub dostarczenia przez Konsumenta dowodu jego odesłania, w zależności od tego, które zdarzenie nastąpi wcześniej.</li>
+          <li>Konsument odsyła Produkt niezwłocznie, nie później niż w terminie 14 dni od dnia odstąpienia od umowy. Do zachowania terminu wystarczy odesłanie Produktu przed jego upływem. Konsument ponosi bezpośrednie koszty zwrotu Produktu.</li>
+          <li>Konsument odpowiada za zmniejszenie wartości Produktu będące wynikiem korzystania z niego w sposób wykraczający poza konieczny do stwierdzenia charakteru, cech i funkcjonowania Produktu – czyli poza to, co można zrobić z Produktem w sklepie stacjonarnym.</li>
+          <li>Produkt należy odesłać w sposób zabezpieczający go przed uszkodzeniem w transporcie, wraz z elementami, które były dołączone do przesyłki.</li>
+          <li>Prawo odstąpienia od umowy nie przysługuje w przypadkach wskazanych w art. 38 Ustawy o prawach konsumenta.</li>
+          <li>Prawo odstąpienia od umowy na zasadach opisanych w tym paragrafie przysługuje także Przedsiębiorcy na prawach konsumenta.</li>
+        </ol>
+
+        <h2 id="regulamin--s10">§ 10. Reklamacje – niezgodność Produktu z umową</h2>
+        <ol>
+          <li>Sprzedawca ma obowiązek dostarczyć Produkt zgodny z umową. Odpowiada wobec Konsumenta za brak zgodności Produktu z umową istniejący w chwili jego dostarczenia i ujawniony w ciągu dwóch lat od tej chwili, na zasadach określonych w rozdziale 5a Ustawy o prawach konsumenta.</li>
+          <li>Domniemywa się, że brak zgodności Produktu z umową, który ujawnił się przed upływem dwóch lat od dostarczenia, istniał w chwili dostarczenia, chyba że zostanie udowodnione inaczej lub domniemania tego nie da się pogodzić ze specyfiką Produktu lub charakterem braku zgodności.</li>
+          <li>Jeżeli Produkt jest niezgodny z umową, Konsument może żądać jego naprawy lub wymiany. Sprzedawca może dokonać wymiany, gdy Konsument żąda naprawy, albo naprawy, gdy Konsument żąda wymiany, jeżeli doprowadzenie do zgodności w sposób wybrany przez Konsumenta jest niemożliwe albo wymagałoby nadmiernych kosztów.</li>
+          <li>Konsument może złożyć oświadczenie o obniżeniu ceny albo o odstąpieniu od umowy, gdy:
+            <ol class="alpha"><li>Sprzedawca odmówił doprowadzenia Produktu do zgodności z umową albo go nie naprawił lub nie wymienił,</li><li>brak zgodności występuje nadal, mimo że Sprzedawca próbował doprowadzić Produkt do zgodności z umową,</li><li>brak zgodności jest na tyle istotny, że uzasadnia obniżenie ceny albo odstąpienie od umowy bez wcześniejszego żądania naprawy lub wymiany,</li><li>z oświadczenia Sprzedawcy lub okoliczności wyraźnie wynika, że nie doprowadzi on Produktu do zgodności z umową w rozsądnym czasie lub bez nadmiernych niedogodności dla Konsumenta.</li></ol></li>
+          <li>Konsument nie może odstąpić od umowy, jeżeli brak zgodności Produktu z umową jest nieistotny. Domniemywa się, że brak zgodności jest istotny.</li>
+          <li>Koszty naprawy lub wymiany, w tym koszty przesyłki, ponosi Sprzedawca. Konsument udostępnia Sprzedawcy Produkt podlegający naprawie lub wymianie, a Sprzedawca odbiera go na swój koszt.</li>
+          <li>Reklamację można złożyć przez formularz kontaktowy lub pisemnie. Aby przyspieszyć jej rozpatrzenie, prosimy o podanie: imienia i nazwiska, adresu e-mail, numeru Zamówienia, opisu niezgodności i daty jej stwierdzenia oraz żądania Konsumenta. Pomocne są także zdjęcia lub nagranie pokazujące problem. Podanie tych informacji nie jest warunkiem rozpatrzenia reklamacji.</li>
+          <li>Sprzedawca odpowiada na reklamację w terminie 14 dni od dnia jej otrzymania. Jeżeli Sprzedawca nie odpowie w tym terminie, uważa się, że uznał reklamację.</li>
+          <li>Jeżeli producent udzielił na Produkt gwarancji, jej warunki określa dokument gwarancyjny. Gwarancja nie wyłącza, nie ogranicza ani nie zawiesza uprawnień Konsumenta wynikających z niezgodności Produktu z umową.</li>
+          <li>Postanowienia tego paragrafu dotyczące Konsumenta stosuje się także do Przedsiębiorcy na prawach konsumenta.</li>
+        </ol>
+
+        <h2 id="regulamin--s11">§ 11. Reklamacje usług elektronicznych</h2>
+        <ol>
+          <li>Reklamacje dotyczące działania Sklepu i usług elektronicznych można zgłaszać przez formularz kontaktowy.</li>
+          <li>W reklamacji warto opisać problem, wskazać datę i godzinę jego wystąpienia oraz rodzaj urządzenia i przeglądarki.</li>
+          <li>Sprzedawca rozpatruje reklamację w terminie 14 dni od jej otrzymania i informuje Klienta o wyniku na podany adres e-mail.</li>
+        </ol>
+
+        <h2 id="regulamin--s12">§ 12. Pozasądowe sposoby rozpatrywania reklamacji i dochodzenia roszczeń</h2>
+        <ol>
+          <li>Konsument może skorzystać z pozasądowych sposobów rozpatrywania reklamacji i dochodzenia roszczeń, w szczególności:
+            <ol class="alpha"><li>zwrócić się o bezpłatną pomoc do miejskiego lub powiatowego rzecznika konsumentów,</li><li>zwrócić się do stałego polubownego sądu konsumenckiego działającego przy wojewódzkim inspektoracie Inspekcji Handlowej,</li><li>zwrócić się do wojewódzkiego inspektora Inspekcji Handlowej o wszczęcie postępowania mediacyjnego,</li><li>skorzystać z pomocy organizacji społecznych zajmujących się ochroną konsumentów, takich jak Federacja Konsumentów czy Stowarzyszenie Konsumentów Polskich.</li></ol></li>
+          <li>Informacje o sposobach i procedurach pozasądowego rozwiązywania sporów są dostępne na stronie internetowej Urzędu Ochrony Konkurencji i Konsumentów (uokik.gov.pl) oraz w siedzibach wskazanych instytucji.</li>
+          <li>Skorzystanie z pozasądowych sposobów rozwiązywania sporów jest dobrowolne i wymaga zgody obu stron.</li>
+        </ol>
+
+        <h2 id="regulamin--s13">§ 13. Dane osobowe</h2>
+        <ol>
+          <li>Administratorem danych osobowych Klientów jest Sprzedawca. Dane przetwarzane są w celu zawarcia i wykonania Umowy sprzedaży, obsługi zapytań, reklamacji i zwrotów oraz wypełnienia obowiązków prawnych.</li>
+          <li>Szczegółowe informacje o przetwarzaniu danych osobowych, w tym o prawach Klienta i odbiorcach danych, zawiera Polityka prywatności dostępna w Sklepie.</li>
+        </ol>
+
+        <h2 id="regulamin--s14">§ 14. Klienci niebędący konsumentami</h2>
+        <ol>
+          <li>Postanowienia tego paragrafu stosuje się wyłącznie do Klientów, którzy nie są Konsumentami ani Przedsiębiorcami na prawach konsumenta.</li>
+          <li>Niebezpieczeństwo przypadkowej utraty lub uszkodzenia Produktu przechodzi na Klienta z chwilą wydania Produktu przewoźnikowi.</li>
+          <li>Odpowiedzialność Sprzedawcy z tytułu rękojmi za wady Produktu jest wyłączona.</li>
+          <li>Spory wynikające z Umowy sprzedaży rozstrzyga sąd właściwy dla siedziby Sprzedawcy.</li>
+        </ol>
+
+        <h2 id="regulamin--s15">§ 15. Postanowienia końcowe</h2>
+        <ol>
+          <li>Sprzedawca może zmienić Regulamin z ważnych przyczyn, takich jak zmiana przepisów prawa, zmiana sposobów płatności lub dostawy albo zmiany techniczne Sklepu. Zmieniony Regulamin publikujemy w Sklepie.</li>
+          <li>Zamówienia złożone przed zmianą Regulaminu realizowane są na podstawie wersji obowiązującej w dniu złożenia Zamówienia.</li>
+          <li>W sprawach nieuregulowanych Regulaminem zastosowanie mają przepisy prawa polskiego, w szczególności Kodeksu cywilnego, Ustawy o prawach konsumenta oraz ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną.</li>
+          <li>Wybór prawa polskiego nie pozbawia Konsumenta ochrony przysługującej mu na podstawie przepisów, których nie można wyłączyć w drodze umowy, obowiązujących w państwie jego zwykłego pobytu.</li>
+          <li>Spory z Konsumentami rozstrzygają sądy właściwe zgodnie z przepisami Kodeksu postępowania cywilnego.</li>
+          <li>Regulamin obowiązuje od dnia jego opublikowania w Sklepie.</li>
+        </ol>
+
+        <h2 id="regulamin--zal1">Załącznik nr 1. Wzór formularza odstąpienia od umowy</h2>
+        <p>Formularz należy wypełnić i odesłać tylko w przypadku chęci odstąpienia od umowy.</p>
+        <div class="form-box">
+          <p>Adresat: sklep internetowy Kadr – Sprzedawca, adres podany w wiadomości potwierdzającej zamówienie</p>
+          <p>Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym odstąpieniu od umowy sprzedaży następujących rzeczy(*):<br>…………………………………………</p>
+          <p>Data zawarcia umowy(*) / odbioru(*): ……………………</p>
+          <p>Numer zamówienia: ……………………</p>
+          <p>Imię i nazwisko konsumenta(-ów): ……………………</p>
+          <p>Adres konsumenta(-ów): ……………………</p>
+          <p>Podpis konsumenta(-ów) (tylko jeżeli formularz jest przesyłany w wersji papierowej): ……………………</p>
+          <p>Data: ……………………</p>
+          <p class="small muted">(*) Niepotrzebne skreślić.</p>
+        </div>
+        <p class="note">Wzór regulaminu przygotowany dla sklepu Kadr. Przed publikacją w sklepie warto skonsultować treść z prawnikiem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- POLITYKA PRYWATNOŚCI -->
+<section data-view="polityka-prywatnosci" data-title="Polityka prywatności | Kadr" hidden>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="#start">Strona główna</a><span aria-hidden="true">/</span>Polityka prywatności</nav>
+    <div class="doc-head"><h1 class="h1">Polityka prywatności</h1><p class="lead">Jakie dane przetwarzamy, w jakim celu, komu je przekazujemy i jakie masz prawa.</p></div>
+    <div class="doc-grid">
+      <nav class="toc" aria-label="Spis treści polityki prywatności"><p>Spis treści</p><ol>
+        <li><a href="#polityka-prywatnosci--p1">1. Administrator danych</a></li>
+        <li><a href="#polityka-prywatnosci--p2">2. Jakie dane przetwarzamy</a></li>
+        <li><a href="#polityka-prywatnosci--p3">3. Cele i podstawy prawne</a></li>
+        <li><a href="#polityka-prywatnosci--p4">4. Odbiorcy danych</a></li>
+        <li><a href="#polityka-prywatnosci--p5">5. Przekazywanie poza EOG</a></li>
+        <li><a href="#polityka-prywatnosci--p6">6. Okres przechowywania</a></li>
+        <li><a href="#polityka-prywatnosci--p7">7. Twoje prawa</a></li>
+        <li><a href="#polityka-prywatnosci--p8">8. Pliki cookies</a></li>
+        <li><a href="#polityka-prywatnosci--p9">9. Postanowienia końcowe</a></li>
+      </ol></nav>
+      <article class="doc">
+        <h2 id="polityka-prywatnosci--p1">1. Administrator danych</h2>
+        <p>Administratorem Twoich danych osobowych jest Sprzedawca – właściciel sklepu internetowego Kadr. We wszystkich sprawach dotyczących danych osobowych skontaktujesz się z nami przez formularz kontaktowy.</p>
+        <h2 id="polityka-prywatnosci--p2">2. Jakie dane przetwarzamy</h2>
+        <ul>
+          <li><strong>Zamówienia:</strong> imię i nazwisko, adres dostawy, adres e-mail, numer telefonu, zamówione produkty oraz informacje o płatności (bez danych karty, które otrzymuje wyłącznie operator płatności).</li>
+          <li><strong>Formularz kontaktowy:</strong> imię, adres e-mail, numer telefonu – jeżeli go podasz – oraz treść wiadomości.</li>
+          <li><strong>Dane techniczne:</strong> adres IP, informacje o przeglądarce i urządzeniu oraz dane zapisywane w plikach cookies, opisane w punkcie 8.</li>
+        </ul>
+        <h2 id="polityka-prywatnosci--p3">3. Cele i podstawy prawne</h2>
+        <table>
+          <thead><tr><th scope="col">Cel</th><th scope="col">Podstawa prawna (RODO)</th></tr></thead>
+          <tbody>
+            <tr><td>Zawarcie i wykonanie umowy sprzedaży, w tym dostawa</td><td>art. 6 ust. 1 lit. b</td></tr>
+            <tr><td>Obsługa zwrotów i reklamacji, obowiązki podatkowe i rachunkowe</td><td>art. 6 ust. 1 lit. c</td></tr>
+            <tr><td>Odpowiedź na wiadomość z formularza kontaktowego</td><td>art. 6 ust. 1 lit. f – prawnie uzasadniony interes, czyli komunikacja z klientami</td></tr>
+            <tr><td>Ustalenie, dochodzenie i obrona roszczeń, zapewnienie bezpieczeństwa sklepu</td><td>art. 6 ust. 1 lit. f</td></tr>
+            <tr><td>Statystyki i marketing z użyciem plików cookies</td><td>art. 6 ust. 1 lit. a – Twoja zgoda</td></tr>
+          </tbody>
+        </table>
+        <h2 id="polityka-prywatnosci--p4">4. Odbiorcy danych</h2>
+        <p>Przekazujemy dane tylko w zakresie potrzebnym do realizacji wskazanych celów:</p>
+        <ul>
+          <li>dostawcy platformy sklepu internetowego, na której działa sklep,</li>
+          <li>operatorom płatności – w celu obsługi płatności i zwrotów,</li>
+          <li>firmom kurierskim i operatorom pocztowym – w celu dostarczenia zamówienia,</li>
+          <li>dostawcom usług informatycznych i poczty e-mail oraz podmiotom prowadzącym księgowość,</li>
+          <li>organom publicznym – wyłącznie gdy wymagają tego przepisy prawa.</li>
+        </ul>
+        <h2 id="polityka-prywatnosci--p5">5. Przekazywanie danych poza Europejski Obszar Gospodarczy</h2>
+        <p>Część naszych dostawców może przetwarzać dane poza Europejskim Obszarem Gospodarczym. W takim przypadku dane są chronione na podstawie decyzji Komisji Europejskiej stwierdzającej odpowiedni stopień ochrony lub standardowych klauzul umownych zatwierdzonych przez Komisję. Możesz poprosić o kopię zastosowanych zabezpieczeń.</p>
+        <h2 id="polityka-prywatnosci--p6">6. Jak długo przechowujemy dane</h2>
+        <ul>
+          <li>Dane zamówień – przez czas realizacji umowy, a następnie do upływu terminów przedawnienia roszczeń oraz przez okres wymagany przepisami podatkowymi i rachunkowymi.</li>
+          <li>Wiadomości z formularza – przez czas potrzebny do załatwienia sprawy, a następnie do upływu terminu przedawnienia ewentualnych roszczeń.</li>
+          <li>Dane zbierane na podstawie zgody – do jej wycofania.</li>
+        </ul>
+        <h2 id="polityka-prywatnosci--p7">7. Twoje prawa</h2>
+        <p>Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i przenoszenia, a także prawo sprzeciwu wobec przetwarzania opartego na prawnie uzasadnionym interesie. Zgodę możesz wycofać w dowolnym momencie – nie wpływa to na zgodność z prawem przetwarzania przed jej wycofaniem.</p>
+        <p>Masz również prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa).</p>
+        <p>Podanie danych jest dobrowolne, ale bez nich nie zrealizujemy zamówienia ani nie odpowiemy na wiadomość. Nie podejmujemy wobec Ciebie decyzji opartych wyłącznie na zautomatyzowanym przetwarzaniu, które wywoływałyby skutki prawne. Operator płatności może stosować automatyczne mechanizmy zapobiegania nadużyciom.</p>
+        <h2 id="polityka-prywatnosci--p8">8. Pliki cookies</h2>
+        <p>Sklep korzysta z plików cookies i podobnych technologii. Niezbędne pliki cookies pozwalają zapamiętać zawartość koszyka, przeprowadzić zamówienie i zapewnić bezpieczeństwo – są używane bez zgody, bo bez nich sklep nie działa.</p>
+        <p>Pliki cookies statystyczne i marketingowe zapisujemy tylko za Twoją zgodą, wyrażoną w banerze wyświetlanym przy pierwszej wizycie. Zgodę możesz zmienić w każdej chwili, a pliki cookies usunąć w ustawieniach przeglądarki.</p>
+        <h2 id="polityka-prywatnosci--p9">9. Postanowienia końcowe</h2>
+        <p>Polityka prywatności może być aktualizowana, np. w związku ze zmianą dostawców lub przepisów. Aktualna wersja jest zawsze dostępna w sklepie. Zobacz też <a class="link" href="#regulamin">regulamin sklepu</a>.</p>
+        <p class="note">Wzór polityki prywatności przygotowany dla sklepu Kadr. Przed publikacją warto skonsultować treść z prawnikiem.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ZWROTY I REKLAMACJE -->
+<section data-view="zwroty-i-reklamacje" data-title="Zwroty i reklamacje | Kadr" hidden>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="#start">Strona główna</a><span aria-hidden="true">/</span>Zwroty i reklamacje</nav>
+    <div class="doc-head"><h1 class="h1">Zwroty i reklamacje</h1><p class="lead">Jak zwrócić produkt w ciągu 14 dni i jak złożyć reklamację, gdy coś jest nie tak.</p></div>
+    <div class="doc-grid">
+      <nav class="toc" aria-label="Spis treści"><p>Na tej stronie</p><ol>
+        <li><a href="#zwroty-i-reklamacje--zwrot">Zwrot w 14 dni</a></li>
+        <li><a href="#zwroty-i-reklamacje--pieniadze">Zwrot pieniędzy</a></li>
+        <li><a href="#zwroty-i-reklamacje--stan">Stan zwracanego produktu</a></li>
+        <li><a href="#zwroty-i-reklamacje--reklamacja">Reklamacja</a></li>
+        <li><a href="#zwroty-i-reklamacje--transport">Uszkodzenie w transporcie</a></li>
+        <li><a href="#zwroty-i-reklamacje--formularz">Formularz odstąpienia</a></li>
+      </ol></nav>
+      <article class="doc">
+        <h2 id="zwroty-i-reklamacje--zwrot">Zwrot w 14 dni – krok po kroku</h2>
+        <p>Jeżeli kupujesz jako konsument, możesz odstąpić od umowy w ciągu 14 dni od otrzymania paczki, bez podawania przyczyny.</p>
+        <ol>
+          <li><strong>Zgłoś zwrot.</strong> Napisz przez formularz kontaktowy, podając numer zamówienia. Możesz też użyć wzoru formularza odstąpienia zamieszczonego niżej.</li>
+          <li><strong>Odbierz potwierdzenie.</strong> Odpowiemy e-mailem z potwierdzeniem i adresem, na który należy odesłać produkt.</li>
+          <li><strong>Odeślij produkt.</strong> Masz na to 14 dni od zgłoszenia. Zapakuj produkt bezpiecznie, razem z elementami dołączonymi do przesyłki.</li>
+          <li><strong>Otrzymaj zwrot pieniędzy.</strong> Zwracamy płatność w ciągu 14 dni od otrzymania zgłoszenia.</li>
+        </ol>
+        <h2 id="zwroty-i-reklamacje--pieniadze">Zwrot pieniędzy</h2>
+        <ul>
+          <li>Zwracamy cenę produktu oraz koszt dostawy do Ciebie – do wysokości najtańszego zwykłego sposobu dostawy oferowanego w sklepie.</li>
+          <li>Pieniądze wracają tą samą metodą płatności, której użyłeś(-aś) przy zamówieniu.</li>
+          <li>Możemy wstrzymać zwrot do czasu otrzymania produktu lub dowodu jego nadania – w zależności od tego, co nastąpi wcześniej.</li>
+          <li>Bezpośredni koszt odesłania produktu do nas pokrywasz Ty.</li>
+        </ul>
+        <h2 id="zwroty-i-reklamacje--stan">Stan zwracanego produktu</h2>
+        <p>Produkt możesz obejrzeć i sprawdzić tak, jak w sklepie stacjonarnym. Jeżeli korzystanie z niego wykroczy poza to, co konieczne do sprawdzenia jego cech i działania, możesz odpowiadać za zmniejszenie jego wartości.</p>
+        <h2 id="zwroty-i-reklamacje--reklamacja">Reklamacja – gdy produkt jest niezgodny z umową</h2>
+        <p>Odpowiadamy za zgodność produktu z umową przez 2 lata od jego dostarczenia. Jeżeli produkt nie działa prawidłowo lub nie odpowiada opisowi:</p>
+        <ol>
+          <li>napisz przez formularz kontaktowy i podaj numer zamówienia,</li>
+          <li>opisz problem i kiedy go zauważyłeś(-aś) – zdjęcia lub krótkie nagranie bardzo pomagają,</li>
+          <li>napisz, czego oczekujesz: naprawy, wymiany, obniżenia ceny albo odstąpienia od umowy.</li>
+        </ol>
+        <p>Odpowiemy w ciągu 14 dni. Jeżeli produkt trzeba odesłać do naprawy lub wymiany, pokrywamy koszt przesyłki. Szczegółowe zasady opisuje <a class="link" href="#regulamin--s10">§ 10 regulaminu</a>.</p>
+        <h2 id="zwroty-i-reklamacje--transport">Uszkodzenie w transporcie</h2>
+        <p>Jeśli paczka dotarła uszkodzona, warto sporządzić z kurierem protokół szkody i zrobić zdjęcia opakowania. Ułatwi to wyjaśnienie sprawy, ale nie jest warunkiem przyjęcia reklamacji.</p>
+        <h2 id="zwroty-i-reklamacje--formularz">Wzór formularza odstąpienia od umowy</h2>
+        <div class="form-box">
+          <p>Adresat: sklep internetowy Kadr – Sprzedawca, adres podany w wiadomości potwierdzającej zamówienie</p>
+          <p>Ja/My(*) niniejszym informuję/informujemy(*) o moim/naszym odstąpieniu od umowy sprzedaży następujących rzeczy(*):<br>…………………………………………</p>
+          <p>Data zawarcia umowy(*) / odbioru(*): ……………………</p>
+          <p>Numer zamówienia: ……………………</p>
+          <p>Imię i nazwisko konsumenta(-ów): ……………………</p>
+          <p>Adres konsumenta(-ów): ……………………</p>
+          <p>Podpis konsumenta(-ów) (tylko jeżeli formularz jest przesyłany w wersji papierowej): ……………………</p>
+          <p>Data: ……………………</p>
+          <p class="small muted">(*) Niepotrzebne skreślić.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- DOSTAWA -->
+<section data-view="dostawa" data-title="Dostawa i płatności | Kadr" hidden>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Okruszki"><a href="#start">Strona główna</a><span aria-hidden="true">/</span>Dostawa i płatności</nav>
+    <div class="doc-head"><h1 class="h1">Dostawa i płatności</h1><p class="lead">Gdzie i jak wysyłamy zamówienia oraz jak za nie zapłacisz.</p></div>
+    <div class="doc-grid">
+      <nav class="toc" aria-label="Spis treści"><p>Na tej stronie</p><ol>
+        <li><a href="#dostawa--obszar">Obszar dostawy</a></li>
+        <li><a href="#dostawa--koszty">Sposoby i koszty</a></li>
+        <li><a href="#dostawa--realizacja">Realizacja zamówienia</a></li>
+        <li><a href="#dostawa--platnosci">Płatności</a></li>
+        <li><a href="#dostawa--dowod">Dowód zakupu</a></li>
+        <li><a href="#dostawa--odbior">Odbiór przesyłki</a></li>
+      </ol></nav>
+      <article class="doc">
+        <h2 id="dostawa--obszar">Obszar dostawy</h2>
+        <p>Wysyłamy zamówienia na terenie całej Polski.</p>
+        <h2 id="dostawa--koszty">Sposoby i koszty dostawy</h2>
+        <p>Dostępne sposoby dostawy, ich ceny i przewidywany czas doręczenia zobaczysz w kasie po wpisaniu adresu – zawsze przed zapłatą. Koszt dostawy doliczamy do ceny produktów w podsumowaniu zamówienia.</p>
+        <h2 id="dostawa--realizacja">Realizacja zamówienia</h2>
+        <ol>
+          <li>Po złożeniu zamówienia otrzymasz e-mail z potwierdzeniem.</li>
+          <li>Zamówienie przygotowujemy do wysyłki po zaksięgowaniu płatności.</li>
+          <li>Gdy paczka zostanie nadana, wyślemy e-mail z informacją o wysyłce, a jeśli przewoźnik to umożliwia – z numerem do śledzenia przesyłki.</li>
+        </ol>
+        <h2 id="dostawa--platnosci">Płatności</h2>
+        <ul>
+          <li>Płacisz online, z góry, przy składaniu zamówienia. Ceny podajemy w złotych polskich.</li>
+          <li>Dostępne metody płatności zobaczysz w kasie.</li>
+          <li>Płatności obsługuje zewnętrzny operator. Dane karty i dane logowania do banku podajesz bezpośrednio jemu – sklep nie ma do nich dostępu.</li>
+          <li>Zwroty pieniędzy wykonujemy tą samą metodą płatności.</li>
+        </ul>
+        <h2 id="dostawa--dowod">Dowód zakupu</h2>
+        <p>Dowód zakupu dołączamy do przesyłki albo wysyłamy w formie elektronicznej na adres e-mail podany w zamówieniu.</p>
+        <h2 id="dostawa--odbior">Odbiór przesyłki</h2>
+        <p>Przy odbiorze sprawdź stan paczki. Jeżeli jest uszkodzona, warto spisać z kurierem protokół szkody – ułatwi to reklamację, choć nie jest jej warunkiem. Więcej na stronie <a class="link" href="#zwroty-i-reklamacje">Zwroty i reklamacje</a>.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="top">
+      <div><a href="#start" aria-label="Kadr – strona główna" style="display:inline-block;color:var(--paper);--fan:#93AB98"><svg viewBox="0 0 157.16 37.76" width="110" height="26" aria-hidden="true"><use href="#logo"/></svg></a><p class="about">Okulary AI i rzutnik wideo. Jasne ceny, bezpieczna płatność online i wysyłka na terenie Polski.</p></div>
+      <div><h2>Sklep</h2><ul><li><a href="#sklep">Wszystkie produkty</a></li><li><a href="#okulary-ai">Okulary AI</a></li><li><a href="#rzutnik-wideo">Rzutnik wideo</a></li><li><a href="#koszyk">Koszyk</a></li></ul></div>
+      <div><h2>Informacje</h2><ul><li><a href="#regulamin">Regulamin</a></li><li><a href="#polityka-prywatnosci">Polityka prywatności</a></li><li><a href="#zwroty-i-reklamacje">Zwroty i reklamacje</a></li><li><a href="#dostawa">Dostawa i płatności</a></li></ul></div>
+      <div><h2>Pomoc</h2><ul><li><a href="#kontakt">Kontakt</a></li><li><a href="#pytania">Najczęstsze pytania</a></li></ul></div>
+    </div>
+    <div class="bot"><span>© <span data-year>2026</span> Kadr</span><span>Ceny w złotych polskich</span></div>
+  </div>
+</footer>
+
+<dialog class="drawer" data-drawer-cart aria-labelledby="dr-t">
+  <div class="dr-head"><h2 id="dr-t" class="h3">Koszyk</h2><button type="button" class="ibtn" data-act="close" aria-label="Zamknij koszyk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="dr-body" data-drawer></div>
+</dialog>
+
+<dialog class="drawer left" data-drawer-menu aria-label="Menu">
+  <div class="dr-head"><a href="#start" aria-label="Kadr – strona główna"><svg viewBox="0 0 157.16 37.76" width="100" height="24" aria-hidden="true"><use href="#logo"/></svg></a><button type="button" class="ibtn" data-act="close" aria-label="Zamknij menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <nav aria-label="Menu mobilne"><ul class="mnav"><li><a href="#start">Strona główna</a></li><li><a href="#sklep">Sklep</a></li><li><a href="#kontakt">Kontakt</a></li><li><a href="#koszyk">Koszyk<span class="muted small" data-mcount></span></a></li></ul></nav>
+  <div class="msub"><a href="#zwroty-i-reklamacje">Zwroty i reklamacje</a><a href="#dostawa">Dostawa i płatności</a><a href="#regulamin">Regulamin</a></div>
+</dialog>
+
+<script>
+{
+  const P = {
+    "okulary-ai": {
+      name: "Okulary AI", price: 34900, regular: 39900, lowest: 39900, max: 5, img: "img/okulary-ai.webp",
+      tagline: "Klasyczna oprawka z asystentem AI. Wyglądają jak zwykłe okulary, a łączą Cię z asystentem.",
+      shots: [{ alt: "Okulary AI w czarnej oprawce, widok z przodu" }, { alt: "Zbliżenie narożnika oprawki", s: 1.9, o: "6% 34%" }, { alt: "Zbliżenie mostka oprawki", s: 1.8, o: "50% 30%" }],
+      desc: ["Okulary AI wyglądają jak klasyczna czarna oprawka, a w środku mają elektronikę, która łączy je z asystentem AI. Nosisz je jak zwykłe okulary – do pracy, na spacer i w podróż.", "Prostokątny kształt z wyraźnie zaznaczonymi narożnikami jest ponadczasowy i nie rzuca się w oczy, więc okulary pasują do codziennych stylizacji."],
+      details: [["Kolor", "czarny"], ["Kształt oprawki", "prostokątny, klasyczny"], ["Funkcja", "połączenie z asystentem AI"]],
+    },
+    "rzutnik-wideo": {
+      name: "Rzutnik wideo", price: 24900, regular: 29900, lowest: 29900, max: 5, img: "img/rzutnik-wideo.webp",
+      tagline: "Duży obraz na ścianie lub ekranie – w salonie, w sypialni albo na działce.",
+      shots: [{ alt: "Biały rzutnik wideo na podstawie" }, { alt: "Zbliżenie obiektywu rzutnika", s: 1.7, o: "76% 20%" }, { alt: "Zbliżenie podstawy rzutnika", s: 1.6, o: "45% 96%" }],
+      desc: ["Rzutnik wideo zamienia jasną ścianę albo ekran projekcyjny w duży obraz. Sprawdzi się przy wieczornym filmie, meczu oglądanym w kilka osób czy pokazie zdjęć z wakacji.", "Korpus w kształcie walca jest osadzony na podstawie – odchylasz go, żeby skierować obraz tam, gdzie go potrzebujesz. Postawisz go na stoliku, komodzie albo półce."],
+      details: [["Kolor", "biały"], ["Konstrukcja", "korpus w kształcie walca na podstawie"], ["Ustawienie", "regulowany kąt projekcji"]],
+    },
+  };
+  const ORDER = ["okulary-ai", "rzutnik-wideo"];
+  const KEY = "kadr-koncept2-koszyk";
+  const fmt = (g) => (g % 100 ? (g / 100).toFixed(2).replace(".", ",") : String(g / 100)) + " zł";
+  const chev = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  const ico = (d) => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="${d}"/></svg>`;
+  const MINUS = ico("M5 12h14"), PLUS = ico("M12 5v14M5 12h14");
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  /* ---- koszyk w pamięci przeglądarki ---- */
+  let items = [];
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || "[]");
+    if (Array.isArray(raw)) items = raw.filter((i) => P[i.slug] && Number.isInteger(i.q) && i.q > 0);
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) {} };
+  const qtyOf = (slug) => (items.find((i) => i.slug === slug) || {}).q || 0;
+  const setQty = (slug, q) => {
+    q = Math.max(0, Math.min(P[slug].max, q));
+    items = items.filter((i) => i.slug !== slug);
+    if (q > 0) items.push({ slug, q });
+    save();
+    refresh();
+  };
+  const priced = () => {
+    const lines = ORDER.filter((s) => qtyOf(s) > 0).map((s) => ({ slug: s, p: P[s], q: qtyOf(s) }));
+    const count = lines.reduce((a, l) => a + l.q, 0);
+    const subtotal = lines.reduce((a, l) => a + l.p.price * l.q, 0);
+    const regular = lines.reduce((a, l) => a + l.p.regular * l.q, 0);
+    return { lines, count, subtotal, regular };
+  };
+  let notice = "";
+  const addItem = (slug, q) => {
+    const p = P[slug], cur = qtyOf(slug), added = Math.max(0, Math.min(q, p.max - cur));
+    notice = added === 0 ? `Masz już ${cur} szt. produktu ${p.name} w koszyku – to limit na jedno zamówienie.` : added < q ? `Dodano ${added} szt. – limit to ${p.max} szt. produktu na zamówienie.` : "";
+    if (added) setQty(slug, cur + added); else refresh();
+    return added;
+  };
+
+  /* ---- elementy wspólne ---- */
+  const photo = (slug, i, pad, alt) => {
+    const p = P[slug], s = p.shots[i];
+    const a = alt === undefined ? s.alt : alt;
+    return s.s
+      ? `<div class="ph z" style="--s:${s.s};--o:${s.o}"><img src="${p.img}" alt="${a}" loading="lazy"></div>`
+      : `<div class="ph" style="--pad:${pad}"><img src="${p.img}" alt="${a}"></div>`;
+  };
+  const priceHTML = (p, big, badge) =>
+    `<p class="price${big ? " big" : ""}"><span class="sr">Cena promocyjna ${fmt(p.price)}, cena regularna ${fmt(p.regular)}.</span><span class="now tnum" aria-hidden="true">${fmt(p.price)}</span><s class="tnum" aria-hidden="true">${fmt(p.regular)}</s>${badge ? `<span class="badge"><span class="sr">Oszczędzasz </span>−${fmt(p.regular - p.price)}</span>` : ""}</p>`;
+  const stepper = (scope, slug, v, max, label, sm) =>
+    `<div class="stepper${sm ? " sm" : ""}" role="group" aria-label="${label}"><button type="button" data-act="dec" data-scope="${scope}" data-slug="${slug}" aria-label="Zmniejsz ilość"${v <= 1 ? " disabled" : ""}>${MINUS}</button><input type="number" inputmode="numeric" min="1" max="${max}" value="${v}" data-act="qty" data-scope="${scope}" data-slug="${slug}" aria-label="Ilość"><button type="button" data-act="inc" data-scope="${scope}" data-slug="${slug}" aria-label="Zwiększ ilość"${v >= max ? " disabled" : ""}>${PLUS}</button></div>`;
+  const gallery = (slug) => {
+    const p = P[slug];
+    return `<div class="gal" data-gal="${slug}"><div class="main">${photo(slug, 0, "10%")}</div><ul class="thumbs" aria-label="Zdjęcia: ${p.name}">${p.shots
+      .map((s, i) => `<li><button type="button" class="thumb" data-act="thumb" data-i="${i}" aria-label="Pokaż zdjęcie ${i + 1} z ${p.shots.length}: ${s.alt}"${i ? "" : ' aria-current="true"'}>${photo(slug, i, "14%", "")}</button></li>`)
+      .join("")}</ul></div>`;
+  };
+  const acc = (title, body, open) => `<details${open ? " open" : ""}><summary>${title}${chev}</summary><div class="in">${body}</div></details>`;
+  const buyBox = (slug, mode) => {
+    const p = P[slug], page = mode === "page", H = page ? "h1" : "h2";
+    return `<div class="buy${page ? " buy-sticky" : ""}" data-buy="${slug}">
+      <p class="vendor">Kadr</p><${H} class="${page ? "h1" : "h2"}">${p.name}</${H}>
+      ${priceHTML(p, true, true)}
+      <p class="omni">Najniższa cena z 30 dni przed obniżką: ${fmt(p.lowest)}</p>
+      <p class="small muted" style="margin-top:4px">Koszt dostawy obliczany w kasie.</p>
+      <p class="tag">${page ? p.tagline : p.desc[0]}</p>
+      <div class="qty"><span class="qlabel" aria-hidden="true">Ilość</span>${stepper("buy", slug, 1, p.max, "Ilość: " + p.name)}</div>
+      <div class="buy-actions"><button type="button" class="btn btn-line btn-block" data-act="add" data-slug="${slug}">Dodaj do koszyka</button><button type="button" class="btn btn-block" data-act="buy" data-slug="${slug}">Kup teraz</button></div>
+      <p class="incart small muted" data-incart></p>
+      ${page
+        ? `<div class="acc">${acc("Opis", p.desc.map((d) => `<p>${d}</p>`).join(""), true)}${acc("Szczegóły produktu", `<dl>${p.details.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`)}${acc("Dostawa", `<p>Wysyłamy na terenie Polski. Dostępne sposoby dostawy, koszt i przewidywany czas doręczenia zobaczysz w kasie przed zapłatą.</p><p><a class="link" href="#dostawa">Dostawa i płatności</a></p>`)}${acc("Zwroty i reklamacje", `<p>Masz 14 dni od otrzymania paczki na zwrot bez podawania przyczyny. Za zgodność produktu z umową odpowiadamy przez 2 lata.</p><p><a class="link" href="#zwroty-i-reklamacje">Jak zwrócić lub zareklamować produkt</a></p>`)}${acc("Płatność", `<p>Płacisz online w zabezpieczonej kasie. Dostępne metody płatności zobaczysz przed zapłatą.</p>`)}</div>`
+        : `<p style="margin-top:20px"><a class="link" href="#${slug}">Pełne informacje o produkcie</a></p>`}
+    </div>`;
+  };
+  const card = (slug) => {
+    const p = P[slug];
+    return `<article class="card"><div class="card-media"><a href="#${slug}" tabindex="-1" aria-hidden="true">${photo(slug, 0, "12%", "")}<div class="alt">${photo(slug, 1, "0", "")}</div></a><span class="badge"><span class="sr">Promocja: </span>−${fmt(p.regular - p.price)}</span></div>
+      <h3 class="card-t"><a href="#${slug}">${p.name}</a></h3><p class="small muted">${p.tagline}</p>${priceHTML(p, false, false)}
+      <button type="button" class="btn btn-line btn-block" data-act="quick" data-slug="${slug}" aria-label="Dodaj do koszyka: ${p.name}">Dodaj do koszyka</button></article>`;
+  };
+
+  /* ---- widoki statyczne ---- */
+  $$("[data-featured]").forEach((el) => {
+    const slug = el.dataset.featured;
+    el.innerHTML = `<div class="pm${el.hasAttribute("data-rev") ? " rev" : ""}">${gallery(slug)}${buyBox(slug, "featured")}</div>`;
+  });
+  $$("[data-page]").forEach((el) => {
+    const slug = el.dataset.page, other = ORDER.find((s) => s !== slug);
+    el.innerHTML = `<nav class="crumbs" aria-label="Okruszki"><a href="#start">Strona główna</a><span aria-hidden="true">/</span><a href="#sklep">Wszystkie produkty</a><span aria-hidden="true">/</span>${P[slug].name}</nav>
+      <div class="pm">${gallery(slug)}${buyBox(slug, "page")}</div>
+      <div class="sec"><h2 class="h2" style="margin-bottom:28px">Może Ci się spodobać</h2><div class="grid">${card(other)}</div></div>`;
+  });
+  const grid = $("[data-grid]");
+  const renderGrid = (mode) => {
+    const list = [...ORDER];
+    if (mode === "rosnaco") list.sort((a, b) => P[a].price - P[b].price);
+    if (mode === "malejaco") list.sort((a, b) => P[b].price - P[a].price);
+    grid.innerHTML = list.map(card).join("");
+  };
+  renderGrid("polecane");
+  $("[data-sort]").addEventListener("change", (e) => renderGrid(e.target.value));
+  $("[data-year]").textContent = new Date().getFullYear();
+
+  /* ---- koszyk: szuflada i strona ---- */
+  const drawer = $("[data-drawer-cart]"), menu = $("[data-drawer-menu]");
+  const cartBtn = $('.icons [data-act="open-cart"]');
+  const lineHTML = (l) => `<li class="line"><a class="lthumb" href="#${l.slug}" tabindex="-1" aria-hidden="true">${photo(l.slug, 0, "12%", "")}</a>
+    <div><h3 class="lname"><a href="#${l.slug}">${l.p.name}</a></h3><p class="small tnum"><span class="sr">Cena za sztukę ${fmt(l.p.price)}, przed obniżką ${fmt(l.p.regular)}</span><span aria-hidden="true">${fmt(l.p.price)} <s class="muted">${fmt(l.p.regular)}</s></span></p>
+    <div class="lctl">${stepper("cart", l.slug, l.q, l.p.max, "Ilość: " + l.p.name, true)}<button type="button" class="link small muted" data-act="rm" data-slug="${l.slug}">Usuń<span class="sr"> ${l.p.name} z koszyka</span></button></div></div>
+    <p class="ltotal tnum"><span class="sr">Razem: </span>${fmt(l.p.price * l.q)}</p></li>`;
+  const sumHTML = (c) => `<div class="sum tnum"><div><span class="muted">Wartość przed obniżką</span><span>${fmt(c.regular)}</span></div><div class="save"><span>Oszczędzasz</span><span>−${fmt(c.regular - c.subtotal)}</span></div><div class="tot"><span>Suma częściowa</span><span>${fmt(c.subtotal)}</span></div></div>
+    <p class="small muted" style="margin-top:10px">Koszt dostawy zostanie obliczony w kasie.</p>
+    <button type="button" class="btn btn-block" data-act="checkout">Przejdź do kasy</button><p class="co-msg" role="status" data-co></p>`;
+  const emptyHTML = `<div class="empty"><p class="h3">Twój koszyk jest pusty.</p><p class="muted">Oba produkty są teraz 50 zł taniej.</p><a class="btn" href="#sklep">Przejdź do sklepu</a></div>`;
+  function renderCarts() {
+    const c = priced();
+    const nt = notice ? `<p class="notice" role="status">${notice}</p>` : "";
+    $("[data-drawer]").innerHTML = c.lines.length
+      ? `${nt}<ul class="lines">${c.lines.map(lineHTML).join("")}</ul><div class="dr-foot">${sumHTML(c)}<a class="link" href="#koszyk">Zobacz koszyk</a></div>`
+      : nt + emptyHTML;
+    $("[data-cartpage]").innerHTML = c.lines.length
+      ? `<div class="cartpage"><div><ul class="lines" style="border-top:1px solid var(--line)">${c.lines.map(lineHTML).join("")}</ul></div><div class="box"><h2 class="h3" style="margin-bottom:18px">Podsumowanie</h2>${sumHTML(c)}</div></div>`
+      : emptyHTML;
+  }
+  function refresh() {
+    const c = priced();
+    const badge = $("[data-count]", cartBtn);
+    badge.hidden = c.count === 0;
+    badge.textContent = c.count;
+    cartBtn.setAttribute("aria-label", c.count ? `Koszyk – produktów: ${c.count}` : "Koszyk – pusty");
+    $("[data-mcount]").textContent = c.count ? `${c.count} szt.` : "";
+    $("#dr-t").textContent = c.count ? `Koszyk (${c.count})` : "Koszyk";
+    renderCarts();
+    $$("[data-buy]").forEach((box) => {
+      const slug = box.dataset.buy, p = P[slug], inCart = qtyOf(slug), avail = p.max - inCart;
+      const input = $('input[data-scope="buy"]', box);
+      const v = Math.max(1, Math.min(+input.value || 1, Math.max(1, avail)));
+      input.value = v;
+      input.max = Math.max(1, avail);
+      $('[data-act="dec"]', box).disabled = v <= 1;
+      $('[data-act="inc"]', box).disabled = v >= avail;
+      $$('[data-act="add"],[data-act="buy"]', box).forEach((b) => (b.disabled = avail <= 0));
+      $("[data-incart]", box).textContent = inCart ? `W koszyku: ${inCart} szt.${avail <= 0 ? ` To limit ${p.max} szt. na jedno zamówienie.` : ""}` : "";
+    });
+  }
+  const openDrawer = () => { if (!drawer.open) drawer.showModal(); };
+
+  /* ---- zdarzenia ---- */
+  const keepFocus = (sel) => { const el = $(sel); if (el && !el.disabled) el.focus(); };
+  document.addEventListener("click", (e) => {
+    const t = e.target;
+    const dlg = t.closest("dialog");
+    if (dlg && (t === dlg || t.closest("a"))) { dlg.close(); if (t === dlg) return; }
+    const b = t.closest("[data-act]");
+    if (!b || b.tagName === "INPUT") return;
+    const { act, slug, scope } = b.dataset;
+    if (act === "menu") return menu.showModal();
+    if (act === "open-cart") { notice = ""; renderCarts(); return openDrawer(); }
+    if (act === "close") return b.closest("dialog").close();
+    if (act === "thumb") return selectShot(b.closest(".gal"), +b.dataset.i);
+    if (act === "checkout") {
+      const msg = b.parentElement.querySelector("[data-co]");
+      msg.textContent = "To podgląd sklepu. W sklepie na Shopify ten przycisk otworzy kasę, w której podasz adres, wybierzesz dostawę i zapłacisz.";
+      return;
+    }
+    if (act === "inc" || act === "dec") {
+      const d = act === "inc" ? 1 : -1;
+      if (scope === "cart") {
+        const inDrawer = !!b.closest("dialog");
+        setQty(slug, qtyOf(slug) + d);
+        return keepFocus(`${inDrawer ? "[data-drawer]" : "[data-cartpage]"} [data-act="${act}"][data-slug="${slug}"]`);
+      }
+      const box = b.closest("[data-buy]"), input = $("input", box);
+      input.value = (+input.value || 1) + d;
+      refresh();
+      return keepFocus(`[data-buy="${slug}"] [data-act="${act}"]`);
+    }
+    if (act === "rm") { const inDrawer = !!b.closest("dialog"); setQty(slug, 0); return inDrawer ? $("#dr-t").focus() : null; }
+    if (act === "add" || act === "buy") {
+      const box = b.closest("[data-buy]"), input = $("input", box);
+      if (addItem(slug, +input.value || 1) > 0) input.value = 1;
+      refresh();
+      openDrawer();
+      if (act === "buy") { const co = $("[data-drawer] [data-act=checkout]"); if (co) co.click(); }
+      return;
+    }
+    if (act === "quick") { addItem(slug, 1); openDrawer(); }
+  });
+  document.addEventListener("change", (e) => {
+    const el = e.target;
+    if (el.dataset.act !== "qty") return;
+    const n = parseInt(el.value, 10);
+    if (el.dataset.scope === "cart") { if (Number.isFinite(n)) setQty(el.dataset.slug, Math.max(1, n)); else refresh(); }
+    else refresh();
+  });
+  $$("dialog").forEach((d) => d.addEventListener("close", () => { notice = ""; }));
+  $("#dr-t").tabIndex = -1;
+
+  /* ---- galeria ---- */
+  function selectShot(gal, i) {
+    const slug = gal.dataset.gal, thumbs = $$(".thumb", gal);
+    $(".main", gal).innerHTML = photo(slug, i, "10%");
+    thumbs.forEach((t, j) => (j === i ? t.setAttribute("aria-current", "true") : t.removeAttribute("aria-current")));
+  }
+  document.addEventListener("keydown", (e) => {
+    const gal = e.target.closest && e.target.closest(".gal");
+    if (!gal || (e.key !== "ArrowRight" && e.key !== "ArrowLeft")) return;
+    const thumbs = $$(".thumb", gal), cur = thumbs.findIndex((t) => t.hasAttribute("aria-current"));
+    const i = (cur + (e.key === "ArrowRight" ? 1 : -1) + thumbs.length) % thumbs.length;
+    selectShot(gal, i);
+    thumbs[i].focus();
+  });
+
+  /* ---- formularz kontaktowy ---- */
+  const form = $("[data-contact]");
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const setErr = (name, msg) => {
+    const f = form.elements[name], id = "err-" + name;
+    const old = document.getElementById(id);
+    if (old) old.remove();
+    if (msg) {
+      f.setAttribute("aria-invalid", "true");
+      f.setAttribute("aria-describedby", id);
+      f.insertAdjacentHTML("afterend", `<p class="err" id="${id}">${msg}</p>`);
+    } else { f.removeAttribute("aria-invalid"); f.removeAttribute("aria-describedby"); }
+  };
+  form.addEventListener("input", (e) => { if (e.target.getAttribute("aria-invalid")) setErr(e.target.name, ""); });
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (n) => form.elements[n].value.trim();
+    const errs = {
+      name: v("name").length < 2 ? "Wpisz imię (co najmniej 2 znaki)." : "",
+      email: !v("email") ? "Wpisz adres e-mail, abyśmy mogli odpowiedzieć." : EMAIL.test(v("email")) ? "" : "Sprawdź adres e-mail – powinien wyglądać jak nazwa@domena.pl.",
+      message: v("message").length < 10 ? "Wiadomość powinna mieć co najmniej 10 znaków." : "",
+    };
+    Object.entries(errs).forEach(([n, m]) => setErr(n, m));
+    const first = ["name", "email", "message"].find((n) => errs[n]);
+    const out = $("[data-form-msg]", form);
+    if (first) { out.textContent = ""; return form.elements[first].focus(); }
+    out.textContent = "To podgląd sklepu – wiadomość nie została wysłana. W sklepie na Shopify formularz wyśle ją na adres e-mail sklepu.";
+  });
+
+  /* ---- nawigacja (#adres) ---- */
+  const views = $$("[data-view]");
+  const TITLES = Object.fromEntries(views.map((v) => [v.dataset.view, v.dataset.title]));
+  let current = null;
+  function show(name, anchor, focus) {
+    current = name;
+    views.forEach((v) => (v.hidden = v.dataset.view !== name));
+    document.title = TITLES[name];
+    $$(".nav a, .mnav a").forEach((a) => {
+      const h = a.getAttribute("href").slice(1);
+      const on = h === name || (h === "sklep" && !!P[name]);
+      on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+    });
+    if (anchor) anchor.scrollIntoView(); else window.scrollTo(0, 0);
+    if (focus && !anchor) { const h1 = $(`[data-view="${name}"] h1`); if (h1) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); } }
+  }
+  function route(focus) {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (TITLES[h]) return show(h, null, focus);
+    const el = h ? document.getElementById(h) : null;
+    const v = el && el.closest("[data-view]");
+    if (v) return v.dataset.view === current ? el.scrollIntoView() : show(v.dataset.view, el, false);
+    if (!el) show("start", null, focus && !!h);
+  }
+  addEventListener("hashchange", () => route(true));
+  addEventListener("storage", (e) => { if (e.key === KEY) { try { items = JSON.parse(e.newValue || "[]"); } catch (x) {} refresh(); } });
+  refresh();
+  route(false);
+}
+</script>
+</body>
+</html>
