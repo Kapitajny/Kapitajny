@@ -6,6 +6,9 @@ odbioru, płatności Stripe Checkout potwierdzane webhookiem oraz projekty dokum
 > **Projekt demonstracyjny.** Adresy lokali, godziny otwarcia, dane sprzedawcy i dokumenty prawne są danymi
 > przykładowymi / wersjami roboczymi i wymagają uzupełnienia przed przyjmowaniem prawdziwych zamówień.
 
+> **Sklep Kadr** (okulary AI i rzutnik wideo) to osobny projekt w folderze [`sklep/`](sklep/README.md),
+> z własnymi zależnościami i instrukcją uruchomienia.
+
 ## Stack
 
 - **Next.js 16** (App Router, Turbopack, Cache Components), **React 19**, **TypeScript**
