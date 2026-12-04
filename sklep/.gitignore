@@ -12,3 +12,6 @@ npm-debug.log*
 next-env.d.ts
 # lokalna baza zamówień (SQLite)
 /data/
+
+# statyczna kopia do artefaktu (generowana)
+/artefakt/
