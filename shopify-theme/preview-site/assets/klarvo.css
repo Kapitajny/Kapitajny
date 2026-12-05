@@ -1,0 +1,1599 @@
+/* ==========================================================================
+   KLARVO – system projektowy (nakładka na Shopify Dawn)
+   Paleta: biel, czerń, grafit, chłodne szarości. Bez gradientów.
+   ========================================================================== */
+
+:root {
+  --k-black: #0b0b0c;
+  --k-graphite: #1d1d1f;
+  --k-grey-700: #424245;
+  --k-grey-600: #6e6e73;
+  --k-grey-300: #d2d2d7;
+  --k-grey-200: #e8e8ed;
+  --k-grey-100: #f5f5f7;
+  --k-radius-sm: 12px;
+  --k-radius: 20px;
+  --k-radius-lg: 28px;
+  --k-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Zmienne zależne od schematu kolorów – liczone osobno dla każdej sekcji. */
+:root,
+[class*='color-scheme-'] {
+  --k-hairline: rgba(var(--color-foreground), 0.12);
+  --k-muted: rgba(var(--color-foreground), 0.64);
+}
+
+.klarvo-lead a,
+.klarvo-body a,
+.klarvo-feature__text a,
+.klarvo-step__text a,
+.klarvo-points__text a,
+.klarvo-specs a,
+.klarvo-legal__content a {
+  color: rgb(var(--color-foreground));
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+/* ---------- Typografia bazowa ---------- */
+body {
+  letter-spacing: 0;
+  font-size: 1.6rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+@media screen and (min-width: 750px) {
+  body {
+    font-size: 1.7rem;
+  }
+}
+
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
+  letter-spacing: -0.022em;
+  line-height: 1.12;
+}
+
+.klarvo-eyebrow {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+
+.klarvo-display {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(4rem, 3rem + 4.4vw, 8.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: rgb(var(--color-foreground));
+  text-wrap: balance;
+}
+
+.klarvo-display--md {
+  font-size: clamp(3.4rem, 2.6rem + 3vw, 6.4rem);
+}
+
+.klarvo-title {
+  margin: 0;
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(3rem, 2.4rem + 2.2vw, 5.2rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: rgb(var(--color-foreground));
+  text-wrap: balance;
+}
+
+.klarvo-title--lg {
+  font-size: clamp(3.4rem, 2.6rem + 2.8vw, 6rem);
+}
+
+.klarvo-lead {
+  margin-top: 2rem;
+  font-size: clamp(1.8rem, 1.6rem + 0.5vw, 2.2rem);
+  line-height: 1.45;
+  color: rgba(var(--color-foreground), 0.82);
+  max-width: 54ch;
+}
+
+.klarvo-lead p,
+.klarvo-body p {
+  margin: 0 0 1em;
+}
+
+.klarvo-lead > :last-child,
+.klarvo-body > :last-child {
+  margin-bottom: 0;
+}
+
+.klarvo-lead--muted {
+  color: var(--k-muted);
+}
+
+.klarvo-body {
+  margin-top: 2rem;
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.78);
+  max-width: 58ch;
+}
+
+.klarvo-editor-note {
+  margin: 1rem 0 0;
+  padding: 1rem 1.2rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.35);
+  border-radius: var(--k-radius-sm);
+  font-size: 1.3rem;
+  line-height: 1.4;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+/* ---------- Przyciski i linki ---------- */
+.klarvo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.6rem 2.8rem;
+  margin-top: 3.2rem;
+}
+
+.klarvo-actions--center {
+  justify-content: center;
+}
+
+.button.klarvo-button,
+.klarvo-button {
+  min-height: 5rem;
+  padding: 0 3rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.klarvo-link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.klarvo-link-arrow .klarvo-icon {
+  width: 1.8rem;
+  height: 1.8rem;
+  transition: transform 0.3s var(--k-ease);
+}
+
+.klarvo-link-arrow:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.klarvo-link-arrow:hover .klarvo-icon {
+  transform: translateX(3px);
+}
+
+.klarvo-icon {
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: none;
+}
+
+/* ---------- Media ---------- */
+.klarvo-media--blend img {
+  mix-blend-mode: multiply;
+}
+
+.klarvo-placeholder {
+  width: 100%;
+  height: auto;
+  background: rgba(var(--color-foreground), 0.04);
+  fill: rgba(var(--color-foreground), 0.35);
+  border-radius: var(--k-radius);
+}
+
+/* ---------- Animacje (subtelne, respektują prefers-reduced-motion) ---------- */
+.klarvo-anim .klarvo-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.8s var(--k-ease) var(--klarvo-delay, 0ms),
+    transform 0.8s var(--k-ease) var(--klarvo-delay, 0ms);
+}
+
+.klarvo-anim .klarvo-reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .klarvo-anim .klarvo-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Nagłówek sklepu ---------- */
+.header__brand-logo {
+  display: block;
+  width: var(--klarvo-logo-width, 150px);
+  max-width: 50vw;
+  height: auto;
+  color: rgb(var(--color-foreground));
+}
+
+.header__heading-link {
+  padding: 0.6rem 0;
+}
+
+.header__menu-item {
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  color: rgba(var(--color-foreground), 0.8);
+}
+
+.header__menu-item:hover span,
+.header__active-menu-item {
+  text-decoration: none;
+  color: rgb(var(--color-foreground));
+}
+
+.header__active-menu-item {
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.header-wrapper--border-bottom {
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.08);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .shopify-section-header-sticky .header-wrapper {
+    background: rgba(var(--color-background), 0.86);
+    -webkit-backdrop-filter: saturate(180%) blur(18px);
+    backdrop-filter: saturate(180%) blur(18px);
+  }
+}
+
+.announcement-bar__message {
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 0;
+}
+
+/* ---------- Wspólne nagłówki sekcji ---------- */
+.klarvo-section-head {
+  margin-bottom: 4.8rem;
+  max-width: 76rem;
+}
+
+.klarvo-section-head--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.klarvo-section-head--center .klarvo-lead {
+  margin-inline: auto;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-section-head {
+    margin-bottom: 6.4rem;
+  }
+}
+
+/* ---------- Hero ---------- */
+.klarvo-hero {
+  overflow: hidden;
+}
+
+.klarvo-hero__inner {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+.klarvo-hero__media {
+  display: flex;
+  justify-content: center;
+}
+
+.klarvo-hero__img {
+  display: block;
+  width: 100%;
+  max-width: 56rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.klarvo-hero__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  margin: 2.8rem 0 0;
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-hero__price-note,
+.klarvo-cta__price-note {
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--k-muted);
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-hero--split .klarvo-hero__inner {
+    grid-template-columns: 1.05fr 1fr;
+    gap: 6rem;
+    min-height: min(76vh, 82rem);
+  }
+
+  .klarvo-hero__img {
+    max-height: 76vh;
+    width: auto;
+  }
+}
+
+.klarvo-hero--stacked .klarvo-hero__content {
+  text-align: center;
+  margin-inline: auto;
+  max-width: 86rem;
+}
+
+.klarvo-hero--stacked .klarvo-lead {
+  margin-inline: auto;
+}
+
+.klarvo-hero--stacked .klarvo-actions,
+.klarvo-hero--stacked .klarvo-hero__price {
+  justify-content: center;
+}
+
+.klarvo-hero--stacked .klarvo-hero__img {
+  max-height: 70vh;
+  width: auto;
+}
+
+/* ---------- Prezentacja (showcase) ---------- */
+.klarvo-showcase__inner {
+  display: grid;
+  gap: 4rem;
+  align-items: center;
+}
+
+.klarvo-showcase__media {
+  border-radius: var(--k-radius-lg);
+  overflow: hidden;
+  background: rgba(var(--color-foreground), 0.03);
+}
+
+.klarvo-showcase__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-showcase__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 8rem;
+  }
+
+  .klarvo-showcase--right .klarvo-showcase__media {
+    order: 2;
+  }
+}
+
+.klarvo-points {
+  list-style: none;
+  margin: 3.6rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-points__item {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.klarvo-points__title {
+  margin: 0;
+  font-size: 1.8rem;
+  letter-spacing: -0.01em;
+}
+
+.klarvo-points__text {
+  margin-top: 0.6rem;
+  color: var(--k-muted);
+  line-height: 1.55;
+}
+
+.klarvo-points__text p {
+  margin: 0;
+}
+
+/* ---------- Zalety ---------- */
+.klarvo-features__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6rem;
+  grid-template-columns: 1fr;
+}
+
+@media screen and (min-width: 750px) {
+  .klarvo-features__grid {
+    grid-template-columns: repeat(min(2, var(--klarvo-columns)), minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-features__grid {
+    grid-template-columns: repeat(var(--klarvo-columns), minmax(0, 1fr));
+    gap: 2rem;
+  }
+}
+
+.klarvo-feature {
+  position: relative;
+}
+
+.klarvo-features--cards .klarvo-feature {
+  padding: 3.2rem;
+  border-radius: var(--k-radius-lg);
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.klarvo-features--plain .klarvo-features__grid {
+  gap: 4rem 4.8rem;
+}
+
+.klarvo-features--list .klarvo-features__grid {
+  gap: 0 4.8rem;
+}
+
+.klarvo-features--list .klarvo-feature {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  column-gap: 2rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-features--list .klarvo-feature > :not(.klarvo-feature__icon):not(.klarvo-feature__number) {
+  grid-column: 2;
+}
+
+.klarvo-features--list .klarvo-feature__icon,
+.klarvo-features--list .klarvo-feature__number {
+  grid-row: span 2;
+  margin: 0;
+}
+
+.klarvo-feature__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  margin-bottom: 2.4rem;
+  border-radius: 50%;
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+
+.klarvo-features--cards .klarvo-feature__icon {
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-feature__number {
+  display: block;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--k-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.klarvo-feature__title {
+  margin: 0;
+  font-size: 2rem;
+  letter-spacing: -0.015em;
+}
+
+.klarvo-feature__text {
+  margin-top: 0.8rem;
+  line-height: 1.55;
+  color: var(--k-muted);
+}
+
+.klarvo-feature__text p {
+  margin: 0;
+}
+
+/* ---------- Sposób działania ---------- */
+.klarvo-steps__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.6rem;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-steps__list {
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    grid-auto-flow: column;
+    gap: 2rem;
+  }
+}
+
+.klarvo-step {
+  padding: 3.2rem;
+  border-radius: var(--k-radius-lg);
+  background: rgb(var(--color-background));
+  box-shadow: inset 0 0 0 1px var(--k-hairline);
+}
+
+.color-scheme-2 .klarvo-step,
+.klarvo-steps.color-scheme-2 .klarvo-step {
+  background: #fff;
+  box-shadow: none;
+}
+
+.klarvo-step__media {
+  margin: -1.6rem -1.6rem 2.8rem;
+  border-radius: var(--k-radius);
+  overflow: hidden;
+}
+
+.klarvo-step__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.klarvo-step__number {
+  display: block;
+  font-size: clamp(4rem, 3rem + 2vw, 5.6rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: rgba(var(--color-foreground), 0.18);
+  font-variant-numeric: tabular-nums;
+}
+
+.klarvo-step__title {
+  margin: 2.4rem 0 0;
+  font-size: 2.2rem;
+}
+
+.klarvo-step__text {
+  margin-top: 0.8rem;
+  line-height: 1.55;
+  color: var(--k-muted);
+}
+
+.klarvo-step__text p {
+  margin: 0;
+}
+
+/* ---------- Galeria ---------- */
+.klarvo-gallery__grid {
+  display: grid;
+  gap: 1.2rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.klarvo-gallery__item {
+  margin: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.klarvo-gallery__button {
+  position: relative;
+  display: block;
+  flex: 1 1 auto;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius);
+  overflow: hidden;
+  background: var(--k-grey-100);
+  cursor: zoom-in;
+}
+
+.klarvo-gallery__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  mix-blend-mode: multiply;
+  transition: transform 1s var(--k-ease);
+}
+
+.klarvo-gallery__button:hover .klarvo-gallery__img {
+  transform: scale(1.03);
+}
+
+.klarvo-gallery__caption {
+  margin-top: 1rem;
+  font-size: 1.4rem;
+  color: var(--k-muted);
+}
+
+.klarvo-gallery__grid--1 {
+  grid-template-columns: 1fr;
+}
+
+.klarvo-gallery__grid--1 .klarvo-gallery__img {
+  aspect-ratio: 16 / 9;
+}
+
+@media screen and (max-width: 749px) {
+  .klarvo-gallery__item:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .klarvo-gallery__item:first-child .klarvo-gallery__img,
+  .klarvo-gallery__item:last-child:nth-child(even) .klarvo-gallery__img {
+    aspect-ratio: 4 / 3;
+  }
+
+  .klarvo-gallery__item:last-child:nth-child(even) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-gallery__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .klarvo-gallery__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .klarvo-gallery__grid--3 {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .klarvo-gallery__grid--3 .klarvo-gallery__item:first-child {
+    grid-row: span 2;
+  }
+
+  .klarvo-gallery__grid--4 .klarvo-gallery__item:first-child,
+  .klarvo-gallery__grid--5 .klarvo-gallery__item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+
+  .klarvo-gallery__grid--4 .klarvo-gallery__item:nth-child(2) {
+    grid-column: span 2;
+  }
+
+  .klarvo-gallery__grid--4 .klarvo-gallery__item:nth-child(2) .klarvo-gallery__img {
+    aspect-ratio: 2 / 1;
+  }
+
+  .klarvo-gallery__grid--3 .klarvo-gallery__item:first-child .klarvo-gallery__button,
+  .klarvo-gallery__grid--4 .klarvo-gallery__item:first-child .klarvo-gallery__button,
+  .klarvo-gallery__grid--5 .klarvo-gallery__item:first-child .klarvo-gallery__button {
+    min-height: 32rem;
+  }
+
+  .klarvo-gallery__grid--3 .klarvo-gallery__item:first-child .klarvo-gallery__img,
+  .klarvo-gallery__grid--4 .klarvo-gallery__item:first-child .klarvo-gallery__img,
+  .klarvo-gallery__grid--5 .klarvo-gallery__item:first-child .klarvo-gallery__img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+/* Lightbox */
+.klarvo-lightbox {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(11, 11, 12, 0.96);
+  color: #fff;
+}
+
+.klarvo-lightbox::backdrop {
+  background: rgba(11, 11, 12, 0.6);
+}
+
+.klarvo-lightbox[open] {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  animation: klarvo-fade 0.3s var(--k-ease);
+}
+
+.klarvo-lightbox__stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6.4rem 2rem 1rem;
+  min-height: 0;
+}
+
+.klarvo-lightbox__stage img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: var(--k-radius-sm);
+}
+
+.klarvo-lightbox__caption {
+  margin: 0;
+  padding: 1.6rem 2rem 3.2rem;
+  text-align: center;
+  font-size: 1.4rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.klarvo-lightbox__close,
+.klarvo-lightbox__nav {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4.8rem;
+  height: 4.8rem;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.klarvo-lightbox__close:hover,
+.klarvo-lightbox__nav:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.klarvo-lightbox__close {
+  top: 1.6rem;
+  right: 1.6rem;
+}
+
+.klarvo-lightbox__nav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.klarvo-lightbox__nav--prev {
+  left: 1.6rem;
+}
+
+.klarvo-lightbox__nav--prev .klarvo-icon {
+  transform: rotate(180deg);
+}
+
+.klarvo-lightbox__nav--next {
+  right: 1.6rem;
+}
+
+@keyframes klarvo-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Specyfikacja ---------- */
+.klarvo-specs__inner {
+  display: grid;
+  gap: 4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-specs__inner {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8rem;
+  }
+
+  .klarvo-specs__head {
+    position: sticky;
+    top: 12rem;
+    align-self: start;
+  }
+}
+
+.klarvo-specs__list {
+  margin: 0;
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-specs__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 2rem;
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.klarvo-specs__row dt {
+  font-weight: 500;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-specs__row dd {
+  margin: 0;
+  color: rgba(var(--color-foreground), 0.78);
+}
+
+.klarvo-specs__row--empty dd {
+  font-size: 1.3rem;
+  font-style: italic;
+  color: rgba(var(--color-foreground), 0.5);
+}
+
+.klarvo-specs__empty {
+  margin-top: 2.4rem;
+  padding: 2.4rem;
+  border-radius: var(--k-radius);
+  background: rgba(var(--color-foreground), 0.04);
+  color: rgba(var(--color-foreground), 0.78);
+}
+
+/* ---------- FAQ ---------- */
+.klarvo-faq__inner {
+  display: grid;
+  gap: 4rem;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-faq__inner {
+    grid-template-columns: 1fr 1.6fr;
+    gap: 8rem;
+  }
+}
+
+.klarvo-faq__list {
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-faq__item {
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.klarvo-faq__question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 2.4rem 0;
+  font-size: 1.8rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: rgb(var(--color-foreground));
+  cursor: pointer;
+  list-style: none;
+}
+
+.klarvo-faq__question::-webkit-details-marker {
+  display: none;
+}
+
+.klarvo-faq__question:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.klarvo-faq__toggle {
+  display: inline-flex;
+  flex: none;
+  transition: transform 0.35s var(--k-ease);
+}
+
+.klarvo-faq__item[open] .klarvo-faq__toggle {
+  transform: rotate(45deg);
+}
+
+.klarvo-faq__answer {
+  padding: 0 4rem 2.8rem 0;
+  line-height: 1.6;
+  color: rgba(var(--color-foreground), 0.78);
+}
+
+.klarvo-faq__item[open] .klarvo-faq__answer {
+  animation: klarvo-fade 0.4s var(--k-ease);
+}
+
+/* ---------- CTA ---------- */
+.klarvo-cta__inner {
+  text-align: center;
+}
+
+.klarvo-cta__content {
+  max-width: 88rem;
+  margin-inline: auto;
+}
+
+.klarvo-cta .klarvo-lead {
+  margin-inline: auto;
+}
+
+.klarvo-cta__buy {
+  margin-top: 4rem;
+}
+
+.klarvo-cta__price {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 0 0 2.4rem;
+  font-size: 3.2rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-cta__price-note {
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.klarvo-cta .klarvo-actions {
+  margin-top: 0;
+}
+
+.klarvo-cta__form .product-form__submit {
+  width: auto;
+}
+
+.klarvo-cta .product-form__error-message-wrapper {
+  justify-content: center;
+  margin-bottom: 1.2rem;
+}
+
+.klarvo-assurances {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.6rem 3.2rem;
+  margin: 5.6rem 0 0;
+  padding: 3.2rem 0 0;
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-assurances li {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1.4rem;
+  color: rgba(var(--color-foreground), 0.72);
+}
+
+.klarvo-assurances .klarvo-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+/* ---------- Kontakt ---------- */
+.klarvo-contact__inner {
+  display: grid;
+  gap: 4.8rem;
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-contact__inner {
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8rem;
+    align-items: start;
+  }
+}
+
+.klarvo-contact__channels {
+  list-style: none;
+  display: grid;
+  gap: 2rem;
+  margin: 3.6rem 0 0;
+  padding: 0;
+}
+
+.klarvo-contact__channels li {
+  display: flex;
+  gap: 1.6rem;
+  align-items: flex-start;
+}
+
+.klarvo-contact__channels .klarvo-icon {
+  margin-top: 0.2rem;
+}
+
+.klarvo-contact__channels a {
+  color: rgb(var(--color-foreground));
+  text-underline-offset: 0.3rem;
+}
+
+.klarvo-contact__label {
+  display: block;
+  font-size: 1.3rem;
+  color: var(--k-muted);
+}
+
+.klarvo-contact__subheading {
+  margin: 0 0 2rem;
+  font-size: 2.2rem;
+}
+
+.klarvo-contact__seller {
+  margin-top: 4rem;
+  padding-top: 3.2rem;
+  border-top: 1px solid var(--k-hairline);
+}
+
+.klarvo-contact__form-wrap {
+  padding: 3.2rem 2.4rem;
+  border-radius: var(--k-radius-lg);
+  background: var(--k-grey-100);
+  color: var(--k-graphite);
+}
+
+@media screen and (min-width: 750px) {
+  .klarvo-contact__form-wrap {
+    padding: 4.8rem;
+  }
+}
+
+.klarvo-form__grid {
+  display: grid;
+  gap: 2rem;
+}
+
+@media screen and (min-width: 750px) {
+  .klarvo-form__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .klarvo-field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.klarvo-field label {
+  display: block;
+  margin-bottom: 0.8rem;
+  font-size: 1.4rem;
+  font-weight: 500;
+  color: var(--k-graphite);
+}
+
+.klarvo-field input[type='text'],
+.klarvo-field input[type='email'],
+.klarvo-field input[type='tel'],
+.klarvo-field textarea {
+  width: 100%;
+  min-height: 5rem;
+  padding: 1.2rem 1.6rem;
+  border: 1px solid var(--k-grey-300);
+  border-radius: var(--k-radius-sm);
+  background: #fff;
+  font: inherit;
+  font-size: 1.6rem;
+  color: var(--k-graphite);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.klarvo-field textarea {
+  min-height: 16rem;
+  resize: vertical;
+}
+
+.klarvo-field input:focus-visible,
+.klarvo-field textarea:focus-visible {
+  outline: none;
+  border-color: var(--k-graphite);
+  box-shadow: 0 0 0 3px rgba(29, 29, 31, 0.16);
+}
+
+.klarvo-field input[aria-invalid='true'] {
+  border-color: #b3261e;
+}
+
+.klarvo-field__error {
+  display: block;
+  margin-top: 0.6rem;
+  color: #b3261e;
+  font-size: 1.3rem;
+}
+
+.klarvo-field--check {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.klarvo-field--check input {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--k-black);
+}
+
+.klarvo-field--check label {
+  margin: 0;
+  font-weight: 400;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  color: var(--k-grey-700);
+}
+
+.klarvo-field--check a {
+  color: var(--k-graphite);
+}
+
+.klarvo-form__required {
+  margin: 1.6rem 0 2.4rem;
+  font-size: 1.3rem;
+  color: var(--k-grey-600);
+}
+
+.klarvo-form__status {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  margin-bottom: 2.4rem;
+  padding: 1.6rem 2rem;
+  border-radius: var(--k-radius-sm);
+  background: #fff;
+  font-size: 1.5rem;
+}
+
+.klarvo-form__status p {
+  margin: 0;
+}
+
+.klarvo-form__status--error {
+  color: #b3261e;
+}
+
+.klarvo-form__status--error ul {
+  margin: 0.6rem 0 0;
+  padding-left: 1.8rem;
+}
+
+/* ---------- Dane sprzedawcy ---------- */
+.klarvo-seller__address {
+  display: grid;
+  gap: 0.2rem;
+  font-style: normal;
+  line-height: 1.6;
+}
+
+.klarvo-seller__company {
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-seller__list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 1.2rem 0 0;
+  font-size: 0.94em;
+}
+
+.klarvo-seller__list > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.klarvo-seller__list dt {
+  color: var(--k-muted);
+}
+
+.klarvo-seller__list dt::after {
+  content: ':';
+}
+
+.klarvo-seller__list dd {
+  margin: 0;
+}
+
+.klarvo-seller a {
+  color: inherit;
+  text-underline-offset: 0.3rem;
+}
+
+/* ---------- Dokumenty ---------- */
+.page-width--narrow.klarvo-legal__inner {
+  max-width: 86rem;
+}
+
+.klarvo-legal__head {
+  margin-bottom: 4rem;
+}
+
+.klarvo-legal__meta {
+  margin: 1.6rem 0 0;
+  font-size: 1.4rem;
+  color: var(--k-muted);
+}
+
+.klarvo-legal__notice {
+  display: flex;
+  gap: 1.2rem;
+  margin-bottom: 3.2rem;
+  padding: 2rem 2.4rem;
+  border: 1px dashed rgba(var(--color-foreground), 0.35);
+  border-radius: var(--k-radius);
+  font-size: 1.5rem;
+}
+
+.klarvo-legal__notice p {
+  margin: 0;
+}
+
+.klarvo-legal__seller {
+  margin-bottom: 4rem;
+  padding: 2.4rem;
+  border-radius: var(--k-radius);
+  background: rgba(var(--color-foreground), 0.04);
+}
+
+.klarvo-legal__seller-heading {
+  margin: 0 0 1.2rem;
+  font-size: 1.8rem;
+}
+
+.klarvo-legal__toc {
+  margin-bottom: 4.8rem;
+  padding: 2.4rem 0;
+  border-top: 1px solid var(--k-hairline);
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.klarvo-legal__toc-title {
+  margin: 0 0 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--k-muted);
+}
+
+.klarvo-legal__toc ol {
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
+  columns: 2 22rem;
+  column-gap: 4rem;
+  line-height: 1.9;
+}
+
+.klarvo-legal__toc a {
+  color: rgb(var(--color-foreground));
+  text-decoration: none;
+}
+
+.klarvo-legal__toc a:hover {
+  text-decoration: underline;
+}
+
+.klarvo-legal__chapter {
+  scroll-margin-top: 12rem;
+}
+
+.klarvo-legal__chapter + .klarvo-legal__chapter {
+  margin-top: 4rem;
+}
+
+.klarvo-legal__chapter h2 {
+  margin: 0 0 1.2rem;
+  font-size: 2.2rem;
+}
+
+.klarvo-legal__content {
+  line-height: 1.7;
+  color: rgba(var(--color-foreground), 0.82);
+}
+
+/* ---------- Karta produktu ---------- */
+.product__title h1 {
+  font-size: clamp(3rem, 2.4rem + 1.6vw, 4.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.product .price--large {
+  font-size: 2.6rem;
+  letter-spacing: -0.02em;
+}
+
+.price-item {
+  letter-spacing: -0.01em;
+}
+
+.product .price .price-item--regular,
+.product .price .price-item--sale {
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+}
+
+.product-form__submit {
+  min-height: 5.4rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.product__info-container > * + * {
+  margin: 2rem 0;
+}
+
+.klarvo-pdp-info {
+  display: grid;
+  gap: 1.4rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--k-hairline);
+  border-bottom: 1px solid var(--k-hairline);
+}
+
+.klarvo-pdp-info__row {
+  display: flex;
+  gap: 1.4rem;
+  align-items: flex-start;
+  font-size: 1.5rem;
+  line-height: 1.5;
+  color: rgba(var(--color-foreground), 0.82);
+}
+
+.klarvo-pdp-info__row .klarvo-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+
+.klarvo-pdp-info__text p {
+  margin: 0;
+}
+
+.klarvo-pdp-info__link {
+  display: inline-block;
+  margin-top: 0.2rem;
+  color: rgb(var(--color-foreground));
+  text-underline-offset: 0.3rem;
+}
+
+.product__media-item .media,
+.product-media-container {
+  border-radius: var(--media-radius);
+}
+
+/* ---------- Karty produktów / katalog ---------- */
+.card__heading {
+  font-size: 1.8rem;
+  letter-spacing: -0.01em;
+}
+
+.card-information .price {
+  font-size: 1.6rem;
+}
+
+.card-information .price-item {
+  font-weight: 500;
+}
+
+.card__inner.color-scheme-2 .media img {
+  mix-blend-mode: multiply;
+}
+
+.collection-hero__title,
+.title--primary {
+  letter-spacing: -0.03em;
+}
+
+/* ---------- Stopka ---------- */
+.klarvo-footer {
+  font-size: 1.4rem;
+  line-height: 1.6;
+}
+
+.klarvo-footer__top {
+  display: grid;
+  gap: 4.8rem;
+  padding-bottom: 4.8rem;
+  border-bottom: 1px solid rgba(var(--color-foreground), 0.14);
+}
+
+@media screen and (min-width: 990px) {
+  .klarvo-footer__top {
+    grid-template-columns: 1fr 2fr;
+    gap: 8rem;
+  }
+}
+
+.klarvo-footer__logo {
+  display: inline-block;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-footer__logo-svg {
+  display: block;
+  width: 16rem;
+  height: auto;
+}
+
+.klarvo-footer__text {
+  margin-top: 2rem;
+  max-width: 34ch;
+  color: rgba(var(--color-foreground), 0.64);
+}
+
+.klarvo-footer__text p {
+  margin: 0;
+}
+
+.klarvo-footer .list-social {
+  margin-top: 2.4rem;
+  justify-content: flex-start;
+}
+
+.klarvo-footer .list-social__link {
+  padding: 0.8rem;
+  color: rgba(var(--color-foreground), 0.75);
+}
+
+.klarvo-footer__columns {
+  display: grid;
+  gap: 3.6rem 2.4rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media screen and (min-width: 750px) {
+  .klarvo-footer__columns {
+    grid-template-columns: repeat(min(var(--klarvo-cols), 4), minmax(0, 1fr));
+  }
+}
+
+.klarvo-footer__heading {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-body-family);
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.klarvo-links a {
+  color: rgba(var(--color-foreground), 0.68);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.klarvo-links a:hover,
+.klarvo-links a[aria-current='page'] {
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-links__missing {
+  color: rgba(var(--color-foreground), 0.4);
+  font-size: 1.3rem;
+}
+
+.klarvo-footer .klarvo-seller {
+  color: rgba(var(--color-foreground), 0.68);
+}
+
+.klarvo-footer__richtext {
+  color: rgba(var(--color-foreground), 0.68);
+}
+
+.klarvo-footer__richtext a {
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem 3.2rem;
+  padding-top: 2.4rem;
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.56);
+}
+
+.klarvo-footer__copyright {
+  margin: 0;
+}
+
+.klarvo-footer__policies {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.klarvo-footer__policies a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.klarvo-footer__policies a:hover {
+  color: rgb(var(--color-foreground));
+}
+
+.klarvo-footer .list-payment {
+  justify-content: flex-start;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- Koszyk ---------- */
+.cart__checkout-button,
+.cart-drawer .cart__checkout-button {
+  min-height: 5.4rem;
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.drawer__heading,
+.title--primary {
+  letter-spacing: -0.02em;
+}
+
+/* ---------- Dostępność: wyraźny focus ---------- */
+.klarvo-gallery__button:focus-visible,
+.klarvo-links a:focus-visible,
+.klarvo-link-arrow:focus-visible,
+.klarvo-legal__toc a:focus-visible {
+  outline: 2px solid rgb(var(--color-foreground));
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.klarvo-gallery__item:first-child .klarvo-gallery__img {
+  object-fit: contain;
+}

@@ -1,0 +1,449 @@
+<!doctype html><html lang="pl" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Robot do mycia okien KLARVO – KLARVO</title>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('klarvo-anim');</script>
+  <link rel="icon" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <style>:root,.color-scheme-1{--color-background:255,255,255;--gradient-background:#FFFFFF;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:255,255,255;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+.color-scheme-2{--color-background:245,245,247;--gradient-background:#F5F5F7;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:245,245,247;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+.color-scheme-3{--color-background:29,29,31;--gradient-background:#1D1D1F;--color-foreground:245,245,247;--color-background-contrast:245,245,247;--color-shadow:11,11,12;--color-button:255,255,255;--color-button-text:11,11,12;--color-secondary-button:29,29,31;--color-secondary-button-text:255,255,255;--color-link:255,255,255;}
+.color-scheme-4{--color-background:11,11,12;--gradient-background:#0B0B0C;--color-foreground:255,255,255;--color-background-contrast:255,255,255;--color-shadow:11,11,12;--color-button:255,255,255;--color-button-text:11,11,12;--color-secondary-button:11,11,12;--color-secondary-button-text:255,255,255;--color-link:255,255,255;}
+.color-scheme-5{--color-background:232,232,237;--gradient-background:#E8E8ED;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:232,232,237;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+body,.color-scheme-1,.color-scheme-2,.color-scheme-3,.color-scheme-4,.color-scheme-5{color:rgba(var(--color-foreground),.75);background-color:rgb(var(--color-background));}*,*::before,*::after{box-sizing:inherit}html{box-sizing:border-box;font-size:calc(var(--font-body-scale) * 62.5%);height:100%}body{display:flex;flex-direction:column;min-height:100%;margin:0;font-size:1.5rem;letter-spacing:.06rem;line-height:calc(1 + .8 / var(--font-body-scale));font-family:var(--font-body-family);font-weight:var(--font-body-weight)}:root{--klarvo-logo-width:150px;--font-body-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-body-style:normal;--font-body-weight:400;--font-body-weight-bold:700;--font-heading-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-heading-style:normal;--font-heading-weight:600;--font-body-scale:1;--font-heading-scale:1.05;--media-padding:px;--media-border-opacity:0;--media-border-width:0px;--media-radius:20px;--media-shadow-opacity:0;--page-width:140rem;--page-width-margin:0rem;--spacing-sections-desktop:0px;--spacing-sections-mobile:0px;--grid-desktop-vertical-spacing:16px;--grid-desktop-horizontal-spacing:16px;--grid-mobile-vertical-spacing:8px;--grid-mobile-horizontal-spacing:8px;--buttons-radius:40px;--buttons-radius-outset:41px;--buttons-border-width:1px;--buttons-border-opacity:1;--buttons-shadow-opacity:0;--buttons-shadow-visible:0;--buttons-shadow-horizontal-offset:0px;--buttons-shadow-vertical-offset:4px;--buttons-shadow-blur-radius:5px;--buttons-border-offset:0.3px;--inputs-radius:12px;--text-boxes-radius:20px;--duration-short:100ms;--duration-default:200ms;--duration-long:500ms;}</style><style>/* atrapa nagłówka Dawn */.header{display:flex;align-items:center;gap:3rem;padding-top:16px;padding-bottom:16px}.header__inline-menu{display:none}.header__inline-menu ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0}.header__icons{margin-left:auto;display:flex}@media(min-width:990px){.menu-drawer-container{display:none}.header__inline-menu{display:block}}@media(max-width:989px){.header__heading{margin:0 auto}}.pv-banner{background:#f5f5f7;color:#424245;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 16px;border-bottom:1px solid #e8e8ed}.menu-drawer-container{position:static}.pv-drawer{display:none}.menu-drawer-container[open] .pv-drawer{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e8e8ed;z-index:20;padding:8px 20px 20px}.pv-drawer ul{list-style:none;margin:0;padding:0}.pv-drawer a{display:block;padding:14px 0;font-size:20px;font-weight:500;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #f0f0f2}.header{position:relative}</style><link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/component-list-menu.css">
+<link rel="stylesheet" href="assets/component-menu-drawer.css">
+<link rel="stylesheet" href="assets/component-list-social.css">
+<link rel="stylesheet" href="assets/component-list-payment.css">
+<link rel="stylesheet" href="assets/klarvo.css">
+<link rel="stylesheet" href="assets/preview.css">
+  <script src="assets/klarvo.js" defer></script><script src="assets/preview.js" defer></script></head>
+  <body class="gradient"><div class="pv-banner">Podgląd motywu KLARVO dla Shopify · wersja statyczna – koszyk, kasa i wysyłka formularza działają po wgraniu motywu do sklepu</div>
+  <div class="announcement-bar-section"><div class="utility-bar color-scheme-4 gradient"><div class="page-width"><div class="announcement-bar" role="region"><p class="announcement-bar__message h5"><span>Bezpieczne płatności w Shopify Checkout</span></p></div></div></div></div>
+  <div class="section-header shopify-section-header-sticky"><div class="header-wrapper color-scheme-1 gradient header-wrapper--border-bottom">
+  <header class="header header--middle-left header--mobile-center page-width header--has-menu header--has-social">
+    <details class="menu-drawer-container"><summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="Menu"><span><svg class="icon icon-hamburger" viewBox="0 0 18 16" width="18"><path d="M1 4.5h16M1 8h16M1 11.5h16" stroke="currentColor"/></svg></span></summary><nav class="pv-drawer"><ul role="list"><li><a href="produkt.html">Sklep</a></li><li><a href="o-urzadzeniu.html">O urządzeniu</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav></details>
+    <div class="header__heading"><a href="index.html" class="header__heading-link link link--text focus-inset"><svg class="klarvo-logo header__brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="-0.6 -0.6 270.58 45.2" width="270.58" height="45.2" focusable="false" aria-hidden="true"><defs><clipPath id="klv-s-header"><rect x="0" y="0" width="46.32" height="44"/></clipPath><clipPath id="klv-t-headerl"><rect x="-2" y="0" width="212.1" height="32"/></clipPath></defs><rect x="0" y="0" width="20.84" height="44" rx="10.42" fill="currentColor"/><path d="M42.01 -5.82L23.85 22L42.01 49.82" fill="none" stroke="currentColor" stroke-width="5.09" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klv-s-header)"/><g transform="translate(61.28 6)"><path d="M2.3 -2V34 M28.59 -4.39L9.6 16L28.59 36.39 M39.6 -2V29.7 H57.3 M65.89 37.58L80.8 -3.5L95.71 37.58 M106.6 34V2.3 H117.5 A7.9 7.9 0 0 1 117.5 18.1 H106.6 M115.7 18.1L130.66 36.67 M136.89 -5.58L151.8 35.5L166.71 -5.58" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="12" clip-path="url(#klv-t-headerl)"/></g><circle cx="252.98" cy="22" r="14.15" fill="none" stroke="currentColor" stroke-width="4.6"/></svg><span class="visually-hidden">KLARVO</span></a></div>
+    <nav class="header__inline-menu"><ul class="list-menu list-menu--inline" role="list"><li><a href="produkt.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>Sklep</span></a></li><li><a href="o-urzadzeniu.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>O urządzeniu</span></a></li><li><a href="kontakt.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>Kontakt</span></a></li></ul></nav>
+    <div class="header__icons"><a class="header__icon header__icon--cart link focus-inset" href="#koszyk" data-pv-cart><span class="svg-wrapper"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart-empty" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/></svg>
+</span></a></div>
+  </header></div></div><main id="MainContent" class="content-for-layout" role="main"><section class="pv-product color-scheme-1 gradient"><div class="page-width pv-product__grid">
+  <div class="pv-product__media"><div class="pv-product__main klarvo-media--blend"><img id="pvMain" src="assets/klarvo-robot-front.webp" width="880" height="1100" alt="Robot do mycia okien – widok z przodu"></div>
+   <div class="pv-product__thumbs" role="list"><button type="button" role="listitem" class="pv-thumb is-active" data-src="assets/klarvo-robot-front.webp" aria-label="Pokaż zdjęcie: Robot do mycia okien – widok z przodu"><img src="assets/klarvo-robot-front.webp" width="880" height="1100" alt=""></button><button type="button" role="listitem" class="pv-thumb" data-src="assets/klarvo-detail.webp" aria-label="Pokaż zdjęcie: Robot i pilot – detal"><img src="assets/klarvo-detail.webp" width="624" height="564" alt=""></button><button type="button" role="listitem" class="pv-thumb" data-src="assets/klarvo-pads.webp" aria-label="Pokaż zdjęcie: Wymienne pady czyszczące"><img src="assets/klarvo-pads.webp" width="680" height="300" alt=""></button><button type="button" role="listitem" class="pv-thumb" data-src="assets/klarvo-remote.webp" aria-label="Pokaż zdjęcie: Pilot zdalnego sterowania"><img src="assets/klarvo-remote.webp" width="520" height="650" alt=""></button></div></div>
+  <div class="pv-product__info">
+   <p class="klarvo-eyebrow">KLARVO</p>
+   <h1 class="pv-product__title">Robot do mycia okien KLARVO</h1>
+   <p class="pv-product__price"><span class="klarvo-price">1 099 zł</span> <span class="pv-product__note">brutto</span></p>
+   <form class="pv-product__form" action="/cart/add" method="post">
+    <div class="pv-qty"><label for="pvQty">Ilość</label><div class="pv-qty__box"><button type="button" data-q="-1" aria-label="Zmniejsz ilość">−</button><input id="pvQty" name="quantity" type="number" min="1" value="1" inputmode="numeric"><button type="button" data-q="1" aria-label="Zwiększ ilość">+</button></div></div>
+    <button type="submit" name="add" class="button button--primary button--full-width klarvo-button">Dodaj do koszyka</button>
+    <button type="submit" class="button button--secondary button--full-width klarvo-button">Kup teraz</button>
+   </form>
+   <div class="klarvo-pdp-info">
+    <div class="klarvo-pdp-info__row"><svg class="klarvo-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.75 6.5h10.5v9H2.75zM13.25 9.5h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.75"/><circle cx="17" cy="17.5" r="1.75"/></svg><div class="klarvo-pdp-info__text"><p>[Uzupełnij: czas realizacji zamówienia, przewoźnik i koszt dostawy]</p><a href="dostawa-i-platnosci.html" class="klarvo-pdp-info__link">Dostawa i płatności</a></div></div>
+    <div class="klarvo-pdp-info__row"><svg class="klarvo-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><div class="klarvo-pdp-info__text">Bezpieczna płatność w Shopify Checkout</div></div>
+    <div class="klarvo-pdp-info__row"><svg class="klarvo-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6.5L4.5 11 9 15.5M4.5 11H15a4.75 4.75 0 0 1 0 9.5h-3"/></svg><div class="klarvo-pdp-info__text">14 dni na odstąpienie od umowy zawartej na odległość</div></div>
+   </div>
+   <div class="pv-product__desc"><p>Automatyczny robot do mycia okien KLARVO myje szyby za Ciebie. Umieść go na oknie, uruchom przyciskiem lub pilotem i zajmij się tym, co naprawdę lubisz.</p><ul><li>Sterowanie pilotem zdalnego sterowania</li><li>Wymienne pady czyszczące</li></ul></div>
+   <details class="klarvo-faq__item"><summary class="klarvo-faq__question"><span>Zawartość zestawu</span><span class="klarvo-faq__toggle" aria-hidden="true">+</span></summary><div class="klarvo-faq__answer"><p>[Uzupełnij zgodnie z faktyczną zawartością opakowania od dostawcy.]</p></div></details>
+   <details class="klarvo-faq__item"><summary class="klarvo-faq__question"><span>Bezpieczeństwo użytkowania</span><span class="klarvo-faq__toggle" aria-hidden="true">+</span></summary><div class="klarvo-faq__answer"><p>Przed pierwszym użyciem przeczytaj instrukcję obsługi producenta i stosuj się do zawartych w niej ostrzeżeń.</p></div></details>
+  </div></div></section><div id="shopify-section-features" class="shopify-section"><style>.section-features-padding {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-features-padding {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }</style><section
+  class="klarvo-features klarvo-features--cards color-scheme-2 gradient section-features-padding"
+  
+    aria-labelledby="KlarvoFeatures-features"
+  
+>
+  <div class="page-width"><header class="klarvo-section-head klarvo-section-head--left"><p class="klarvo-eyebrow klarvo-reveal">Zalety</p><h2 id="KlarvoFeatures-features" class="klarvo-title klarvo-reveal">Więcej czasu. Mniej obowiązków.</h2><div class="klarvo-lead klarvo-lead--muted klarvo-reveal"><p>Robot przejmuje jedno z najbardziej uciążliwych domowych zajęć – mycie szyb.</p></div></header><ul class="klarvo-features__grid" role="list" style="--klarvo-columns: 3;"><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 0ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="12" cy="13" r="7.75"/><path d="M12 9v4l2.5 2.5M9.5 2.75h5"/></svg>
+</span><h3 class="klarvo-feature__title">Oszczędza Twój czas</h3><div class="klarvo-feature__text"><p>Robot myje szybę samodzielnie, a Ty zajmujesz się czymś innym.</p></div></li><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 60ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 3l7 2.5V11c0 4.4-2.9 7.9-7 10-4.1-2.1-7-5.6-7-10V5.5z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg>
+</span><h3 class="klarvo-feature__title">Bezpieczna praca na szybie</h3><div class="klarvo-feature__text"><p>Nie musisz wychylać się z okna ani wchodzić na drabinę. Zasady bezpiecznego użytkowania znajdziesz w opisie urządzenia.</p></div></li><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 120ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="8" y="2.75" width="8" height="18.5" rx="2.5"/><circle cx="12" cy="8" r="1.75"/><path d="M10.5 13.5h3M10.5 16.5h3"/></svg>
+</span><h3 class="klarvo-feature__title">Pilot zdalnego sterowania</h3><div class="klarvo-feature__text"><p>Uruchamiasz i zatrzymujesz pracę robota z dystansu.</p></div></li><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 180ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
+</span><h3 class="klarvo-feature__title">Wymienne pady czyszczące</h3><div class="klarvo-feature__text"><p>Pady łatwo zdjąć i wymienić na czyste.</p></div></li><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 240ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 3.5l8.5 4.75L12 13 3.5 8.25z"/><path d="M3.5 12.75L12 17.5l8.5-4.75"/><path d="M3.5 16.75L12 21.5l8.5-4.75"/></svg>
+</span><h3 class="klarvo-feature__title">Różne rodzaje szyb</h3><div class="klarvo-feature__text"><p>[Uzupełnij na podstawie specyfikacji producenta: obsługiwane rodzaje i grubości szkła]</p></div></li><li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: 300ms;" ><span class="klarvo-feature__icon"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><rect x="7" y="2.75" width="10" height="18.5" rx="5"/><path d="M10 8.5h4"/><circle cx="12" cy="15" r="1.25"/></svg>
+</span><h3 class="klarvo-feature__title">Kompaktowa konstrukcja</h3><div class="klarvo-feature__text"><p>[Uzupełnij na podstawie specyfikacji producenta: wymiary i masa urządzenia]</p></div></li></ul>
+  </div>
+</section>
+
+
+</div><div id="shopify-section-steps" class="shopify-section"><style>.section-steps-padding {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-steps-padding {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }</style><section
+  class="klarvo-steps color-scheme-1 gradient section-steps-padding"
+  
+    aria-labelledby="KlarvoSteps-steps"
+  
+>
+  <div class="page-width">
+    <header class="klarvo-section-head klarvo-section-head--center"><p class="klarvo-eyebrow klarvo-reveal">Sposób działania</p><h2 id="KlarvoSteps-steps" class="klarvo-title klarvo-reveal">Trzy kroki do czystej szyby.</h2><div class="klarvo-lead klarvo-lead--muted klarvo-reveal"><p>Przygotowanie zajmuje chwilę. Resztę robi robot.</p></div></header>
+
+    <ol class="klarvo-steps__list" role="list"><li class="klarvo-step klarvo-reveal" style="--klarvo-delay: 0ms;" ><span class="klarvo-step__number" aria-hidden="true">01</span>
+          <h3 class="klarvo-step__title">
+            <span class="visually-hidden">Krok 1:</span>
+            Przygotuj
+          </h3><div class="klarvo-step__text"><p>Załóż czyste pady, podłącz zasilanie i zabezpiecz urządzenie zgodnie z instrukcją producenta.</p></div></li><li class="klarvo-step klarvo-reveal" style="--klarvo-delay: 80ms;" ><span class="klarvo-step__number" aria-hidden="true">02</span>
+          <h3 class="klarvo-step__title">
+            <span class="visually-hidden">Krok 2:</span>
+            Umieść na szybie
+          </h3><div class="klarvo-step__text"><p>Przyłóż robota do szyby i włącz go. Urządzenie utrzyma się na powierzchni.</p></div></li><li class="klarvo-step klarvo-reveal" style="--klarvo-delay: 160ms;" ><span class="klarvo-step__number" aria-hidden="true">03</span>
+          <h3 class="klarvo-step__title">
+            <span class="visually-hidden">Krok 3:</span>
+            Uruchom
+          </h3><div class="klarvo-step__text"><p>Rozpocznij pracę przyciskiem lub pilotem. Po zakończeniu zdejmij robota z szyby.</p></div></li></ol>
+  </div>
+</section>
+
+
+</div><div id="shopify-section-specs" class="shopify-section"><style>.section-specs-padding {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-specs-padding {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }</style><section
+  class="klarvo-specs color-scheme-2 gradient section-specs-padding"
+  aria-labelledby="KlarvoSpecs-specs"
+  id="specyfikacja"
+>
+  <div class="page-width klarvo-specs__inner">
+    <header class="klarvo-specs__head"><p class="klarvo-eyebrow klarvo-reveal">Specyfikacja</p><h2 id="KlarvoSpecs-specs" class="klarvo-title klarvo-reveal">Dane techniczne</h2><div class="klarvo-body klarvo-reveal"><p>Parametry podajemy zgodnie z dokumentacją producenta.</p></div></header>
+
+    <div class="klarvo-specs__body"><div class="klarvo-specs__empty rte"><p>Szczegółowa specyfikacja techniczna jest w przygotowaniu. Jeśli potrzebujesz konkretnych parametrów przed zakupem, napisz do nas.</p></div></div>
+  </div>
+</section>
+
+
+</div><div id="shopify-section-faq" class="shopify-section"><style>.section-faq-padding {
+    padding-top: 78px;
+    padding-bottom: 78px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-faq-padding {
+      padding-top: 112px;
+      padding-bottom: 112px;
+    }
+  }</style><section
+  class="klarvo-faq color-scheme-1 gradient section-faq-padding"
+  aria-labelledby="KlarvoFaq-faq"
+>
+  <div class="page-width klarvo-faq__inner">
+    <header class="klarvo-faq__head"><p class="klarvo-eyebrow klarvo-reveal">FAQ</p><h2 id="KlarvoFaq-faq" class="klarvo-title klarvo-reveal">Najczęstsze pytania</h2><div class="klarvo-body klarvo-reveal"><p>Nie znalazłeś odpowiedzi? <a href="kontakt.html" title="Kontakt">Napisz do nas</a>.</p></div></header>
+
+    <div class="klarvo-faq__list"><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Na jakich oknach mogę używać robota?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>[Uzupełnij na podstawie specyfikacji producenta: rodzaje szyb, minimalny rozmiar powierzchni, okna bezramowe.]</p></div>
+        </details><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Czy robot może myć okna od zewnątrz?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>[Uzupełnij na podstawie instrukcji producenta. Opisz zasady użycia linki zabezpieczającej i warunki pracy na zewnątrz.]</p></div>
+        </details><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Jak długo trwa mycie jednej szyby?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>[Uzupełnij na podstawie specyfikacji producenta.]</p></div>
+        </details><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Co znajduje się w zestawie?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>[Uzupełnij zgodnie z faktyczną zawartością opakowania od dostawcy.]</p></div>
+        </details><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Jak zamówić i zapłacić?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>Dodaj produkt do koszyka i przejdź do bezpiecznej kasy Shopify. Dostępne metody płatności zobaczysz na etapie płatności.</p></div>
+        </details><details class="klarvo-faq__item klarvo-reveal" >
+          <summary class="klarvo-faq__question">
+            <span>Czy mogę zwrócić urządzenie?</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true"><svg
+  class="klarvo-icon"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 24 24"
+  width="24"
+  height="24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+><path d="M12 5v14M5 12h14"/></svg>
+</span>
+          </summary>
+          <div class="klarvo-faq__answer rte"><p>Jako konsument możesz odstąpić od umowy zawartej na odległość w terminie 14 dni bez podania przyczyny. Szczegóły znajdziesz na stronie <a href="zwroty-i-reklamacje.html" title="Zwroty i reklamacje">Zwroty i reklamacje</a>.</p></div>
+        </details></div>
+  </div>
+</section><script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [{
+                "@type": "Question",
+                "name": "Jak zamówić i zapłacić?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Dodaj produkt do koszyka i przejdź do bezpiecznej kasy Shopify. Dostępne metody płatności zobaczysz na etapie płatności." }
+              },{
+                "@type": "Question",
+                "name": "Czy mogę zwrócić urządzenie?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Jako konsument możesz odstąpić od umowy zawartej na odległość w terminie 14 dni bez podania przyczyny. Szczegóły znajdziesz na stronie Zwroty i reklamacje." }
+              }]
+      }
+    </script>
+</div></main><div id="shopify-section-footer" class="shopify-section"><link rel="stylesheet" href="assets/component-list-social.css">
+<link rel="stylesheet" href="assets/component-list-payment.css"><style>.section-footer-padding {
+    padding-top: 60px;
+    padding-bottom: 24px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-footer-padding {
+      padding-top: 80px;
+      padding-bottom: 32px;
+    }
+  }</style><footer class="klarvo-footer color-scheme-3 gradient section-footer-padding">
+  <div class="page-width">
+    <div class="klarvo-footer__top">
+      <div class="klarvo-footer__brand">
+        <a href="index.html" class="klarvo-footer__logo"><svg class="klarvo-logo klarvo-footer__logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-0.6 -0.6 270.58 45.2" width="270.58" height="45.2" focusable="false" aria-hidden="true"><defs><clipPath id="klv-s-footer"><rect x="0" y="0" width="46.32" height="44"/></clipPath><clipPath id="klv-t-footerl"><rect x="-2" y="0" width="212.1" height="32"/></clipPath></defs><rect x="0" y="0" width="20.84" height="44" rx="10.42" fill="currentColor"/><path d="M42.01 -5.82L23.85 22L42.01 49.82" fill="none" stroke="currentColor" stroke-width="5.09" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klv-s-footer)"/><g transform="translate(61.28 6)"><path d="M2.3 -2V34 M28.59 -4.39L9.6 16L28.59 36.39 M39.6 -2V29.7 H57.3 M65.89 37.58L80.8 -3.5L95.71 37.58 M106.6 34V2.3 H117.5 A7.9 7.9 0 0 1 117.5 18.1 H106.6 M115.7 18.1L130.66 36.67 M136.89 -5.58L151.8 35.5L166.71 -5.58" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="12" clip-path="url(#klv-t-footerl)"/></g><circle cx="252.98" cy="22" r="14.15" fill="none" stroke="currentColor" stroke-width="4.6"/></svg><span class="visually-hidden">KLARVO</span>
+        </a><div class="klarvo-footer__text rte"><p>Urządzenia Smart Home, które przejmują codzienne obowiązki.</p></div>
+
+<ul class="list-unstyled list-social list-social--footer" role="list"></ul>
+</div><div class="klarvo-footer__columns" style="--klarvo-cols: 3;"><div class="klarvo-footer__col klarvo-footer__col--menu" ><h2 class="klarvo-footer__heading">Sklep</h2><ul class="klarvo-links" role="list"><li>
+                          <a
+                            href="produkt.html"
+                            
+                          >Sklep</a>
+                        </li><li>
+                          <a
+                            href="o-urzadzeniu.html"
+                            
+                          >O urządzeniu</a>
+                        </li><li>
+                          <a
+                            href="kontakt.html"
+                            
+                          >Kontakt</a>
+                        </li></ul></div><div class="klarvo-footer__col klarvo-footer__col--legal" ><h2 class="klarvo-footer__heading">Informacje</h2><ul class="klarvo-links" role="list"><li>
+          <a
+            href="regulamin.html"
+            
+          >Regulamin sklepu</a>
+        </li><li>
+          <a
+            href="polityka-prywatnosci.html"
+            
+          >Polityka prywatności</a>
+        </li><li>
+          <a
+            href="polityka-cookies.html"
+            
+          >Polityka cookies</a>
+        </li><li>
+          <a
+            href="dostawa-i-platnosci.html"
+            
+          >Dostawa i płatności</a>
+        </li><li>
+          <a
+            href="zwroty-i-reklamacje.html"
+            
+          >Zwroty i reklamacje</a>
+        </li><li>
+          <a
+            href="kontakt.html"
+            
+          >Kontakt</a>
+        </li><li>
+          <a
+            href="informacje-o-sprzedawcy.html"
+            
+          >Informacje o sprzedawcy</a>
+        </li></ul>
+</div></div></div>
+
+    <div class="klarvo-footer__bottom">
+      <p class="klarvo-footer__copyright">
+        &copy; 2026
+        KLARVO. Wszelkie prawa zastrzeżone
+      </p><div class="klarvo-footer__payment">
+          <span class="visually-hidden">Metody płatności</span>
+          <ul class="list list-payment" role="list"><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">visa</text></svg>
+              </li><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">master</text></svg>
+              </li><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">blik</text></svg>
+              </li></ul>
+        </div></div>
+  </div>
+</footer>
+
+
+</div></body></html>

@@ -1,0 +1,151 @@
+<!doctype html><html lang="pl" class="js"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dostawa i płatności – KLARVO</title>
+  <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('klarvo-anim');</script>
+  <link rel="icon" href="assets/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+  <style>:root,.color-scheme-1{--color-background:255,255,255;--gradient-background:#FFFFFF;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:255,255,255;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+.color-scheme-2{--color-background:245,245,247;--gradient-background:#F5F5F7;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:245,245,247;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+.color-scheme-3{--color-background:29,29,31;--gradient-background:#1D1D1F;--color-foreground:245,245,247;--color-background-contrast:245,245,247;--color-shadow:11,11,12;--color-button:255,255,255;--color-button-text:11,11,12;--color-secondary-button:29,29,31;--color-secondary-button-text:255,255,255;--color-link:255,255,255;}
+.color-scheme-4{--color-background:11,11,12;--gradient-background:#0B0B0C;--color-foreground:255,255,255;--color-background-contrast:255,255,255;--color-shadow:11,11,12;--color-button:255,255,255;--color-button-text:11,11,12;--color-secondary-button:11,11,12;--color-secondary-button-text:255,255,255;--color-link:255,255,255;}
+.color-scheme-5{--color-background:232,232,237;--gradient-background:#E8E8ED;--color-foreground:29,29,31;--color-background-contrast:29,29,31;--color-shadow:11,11,12;--color-button:11,11,12;--color-button-text:255,255,255;--color-secondary-button:232,232,237;--color-secondary-button-text:29,29,31;--color-link:29,29,31;}
+body,.color-scheme-1,.color-scheme-2,.color-scheme-3,.color-scheme-4,.color-scheme-5{color:rgba(var(--color-foreground),.75);background-color:rgb(var(--color-background));}*,*::before,*::after{box-sizing:inherit}html{box-sizing:border-box;font-size:calc(var(--font-body-scale) * 62.5%);height:100%}body{display:flex;flex-direction:column;min-height:100%;margin:0;font-size:1.5rem;letter-spacing:.06rem;line-height:calc(1 + .8 / var(--font-body-scale));font-family:var(--font-body-family);font-weight:var(--font-body-weight)}:root{--klarvo-logo-width:150px;--font-body-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-body-style:normal;--font-body-weight:400;--font-body-weight-bold:700;--font-heading-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--font-heading-style:normal;--font-heading-weight:600;--font-body-scale:1;--font-heading-scale:1.05;--media-padding:px;--media-border-opacity:0;--media-border-width:0px;--media-radius:20px;--media-shadow-opacity:0;--page-width:140rem;--page-width-margin:0rem;--spacing-sections-desktop:0px;--spacing-sections-mobile:0px;--grid-desktop-vertical-spacing:16px;--grid-desktop-horizontal-spacing:16px;--grid-mobile-vertical-spacing:8px;--grid-mobile-horizontal-spacing:8px;--buttons-radius:40px;--buttons-radius-outset:41px;--buttons-border-width:1px;--buttons-border-opacity:1;--buttons-shadow-opacity:0;--buttons-shadow-visible:0;--buttons-shadow-horizontal-offset:0px;--buttons-shadow-vertical-offset:4px;--buttons-shadow-blur-radius:5px;--buttons-border-offset:0.3px;--inputs-radius:12px;--text-boxes-radius:20px;--duration-short:100ms;--duration-default:200ms;--duration-long:500ms;}</style><style>/* atrapa nagłówka Dawn */.header{display:flex;align-items:center;gap:3rem;padding-top:16px;padding-bottom:16px}.header__inline-menu{display:none}.header__inline-menu ul{display:flex;gap:.4rem;list-style:none;margin:0;padding:0}.header__icons{margin-left:auto;display:flex}@media(min-width:990px){.menu-drawer-container{display:none}.header__inline-menu{display:block}}@media(max-width:989px){.header__heading{margin:0 auto}}.pv-banner{background:#f5f5f7;color:#424245;font:500 12px/1.4 Inter,system-ui,sans-serif;text-align:center;padding:8px 16px;border-bottom:1px solid #e8e8ed}.menu-drawer-container{position:static}.pv-drawer{display:none}.menu-drawer-container[open] .pv-drawer{display:block;position:absolute;left:0;right:0;top:100%;background:#fff;border-bottom:1px solid #e8e8ed;z-index:20;padding:8px 20px 20px}.pv-drawer ul{list-style:none;margin:0;padding:0}.pv-drawer a{display:block;padding:14px 0;font-size:20px;font-weight:500;color:#1d1d1f;text-decoration:none;border-bottom:1px solid #f0f0f2}.header{position:relative}</style><link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/component-list-menu.css">
+<link rel="stylesheet" href="assets/component-menu-drawer.css">
+<link rel="stylesheet" href="assets/component-list-social.css">
+<link rel="stylesheet" href="assets/component-list-payment.css">
+<link rel="stylesheet" href="assets/klarvo.css">
+<link rel="stylesheet" href="assets/preview.css">
+  <script src="assets/klarvo.js" defer></script><script src="assets/preview.js" defer></script></head>
+  <body class="gradient"><div class="pv-banner">Podgląd motywu KLARVO dla Shopify · wersja statyczna – koszyk, kasa i wysyłka formularza działają po wgraniu motywu do sklepu</div>
+  <div class="announcement-bar-section"><div class="utility-bar color-scheme-4 gradient"><div class="page-width"><div class="announcement-bar" role="region"><p class="announcement-bar__message h5"><span>Bezpieczne płatności w Shopify Checkout</span></p></div></div></div></div>
+  <div class="section-header shopify-section-header-sticky"><div class="header-wrapper color-scheme-1 gradient header-wrapper--border-bottom">
+  <header class="header header--middle-left header--mobile-center page-width header--has-menu header--has-social">
+    <details class="menu-drawer-container"><summary class="header__icon header__icon--menu header__icon--summary link focus-inset" aria-label="Menu"><span><svg class="icon icon-hamburger" viewBox="0 0 18 16" width="18"><path d="M1 4.5h16M1 8h16M1 11.5h16" stroke="currentColor"/></svg></span></summary><nav class="pv-drawer"><ul role="list"><li><a href="produkt.html">Sklep</a></li><li><a href="o-urzadzeniu.html">O urządzeniu</a></li><li><a href="kontakt.html">Kontakt</a></li></ul></nav></details>
+    <div class="header__heading"><a href="index.html" class="header__heading-link link link--text focus-inset"><svg class="klarvo-logo header__brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="-0.6 -0.6 270.58 45.2" width="270.58" height="45.2" focusable="false" aria-hidden="true"><defs><clipPath id="klv-s-header"><rect x="0" y="0" width="46.32" height="44"/></clipPath><clipPath id="klv-t-headerl"><rect x="-2" y="0" width="212.1" height="32"/></clipPath></defs><rect x="0" y="0" width="20.84" height="44" rx="10.42" fill="currentColor"/><path d="M42.01 -5.82L23.85 22L42.01 49.82" fill="none" stroke="currentColor" stroke-width="5.09" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klv-s-header)"/><g transform="translate(61.28 6)"><path d="M2.3 -2V34 M28.59 -4.39L9.6 16L28.59 36.39 M39.6 -2V29.7 H57.3 M65.89 37.58L80.8 -3.5L95.71 37.58 M106.6 34V2.3 H117.5 A7.9 7.9 0 0 1 117.5 18.1 H106.6 M115.7 18.1L130.66 36.67 M136.89 -5.58L151.8 35.5L166.71 -5.58" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="12" clip-path="url(#klv-t-headerl)"/></g><circle cx="252.98" cy="22" r="14.15" fill="none" stroke="currentColor" stroke-width="4.6"/></svg><span class="visually-hidden">KLARVO</span></a></div>
+    <nav class="header__inline-menu"><ul class="list-menu list-menu--inline" role="list"><li><a href="produkt.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>Sklep</span></a></li><li><a href="o-urzadzeniu.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>O urządzeniu</span></a></li><li><a href="kontakt.html" class="header__menu-item list-menu__item link link--text focus-inset"><span>Kontakt</span></a></li></ul></nav>
+    <div class="header__icons"><a class="header__icon header__icon--cart link focus-inset" href="#koszyk" data-pv-cart><span class="svg-wrapper"><svg xmlns="http://www.w3.org/2000/svg" fill="none" class="icon icon-cart-empty" viewBox="0 0 40 40"><path fill="currentColor" fill-rule="evenodd" d="M15.75 11.8h-3.16l-.77 11.6a5 5 0 0 0 4.99 5.34h7.38a5 5 0 0 0 4.99-5.33L28.4 11.8zm0 1h-2.22l-.71 10.67a4 4 0 0 0 3.99 4.27h7.38a4 4 0 0 0 4-4.27l-.72-10.67h-2.22v.63a4.75 4.75 0 1 1-9.5 0zm8.5 0h-7.5v.63a3.75 3.75 0 1 0 7.5 0z"/></svg>
+</span></a></div>
+  </header></div></div><main id="MainContent" class="content-for-layout" role="main"><div id="shopify-section-main" class="shopify-section"><style>.section-main-padding {
+    padding-top: 50px;
+    padding-bottom: 78px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-main-padding {
+      padding-top: 72px;
+      padding-bottom: 112px;
+    }
+  }</style><article class="klarvo-legal color-scheme-1 gradient section-main-padding">
+  <div class="page-width page-width--narrow klarvo-legal__inner">
+    <header class="klarvo-legal__head"><p class="klarvo-eyebrow">Dokumenty</p><h1 class="klarvo-title klarvo-title--lg">Dostawa i płatności</h1></header><nav class="klarvo-legal__toc" aria-label="Spis treści">
+          <p class="klarvo-legal__toc-title">Spis treści</p>
+          <ol role="list"><li><a href="#chapter-1">Obszar dostawy</a></li><li><a href="#chapter-2">Przewoźnicy i koszty dostawy</a></li><li><a href="#chapter-3">Czas realizacji zamówienia</a></li><li><a href="#chapter-4">Metody płatności</a></li><li><a href="#chapter-5">Faktury i dowody zakupu</a></li><li><a href="#chapter-6">Odbiór przesyłki</a></li></ol>
+        </nav><div class="klarvo-legal__content"><section class="klarvo-legal__chapter" id="chapter-1" >
+            <h2>Obszar dostawy</h2>
+            <div class="rte"><p>[Uzupełnij: kraje lub obszar, na który realizowana jest wysyłka]</p></div>
+          </section><section class="klarvo-legal__chapter" id="chapter-2" >
+            <h2>Przewoźnicy i koszty dostawy</h2>
+            <div class="rte"><p>[Uzupełnij: dostępne formy dostawy i ich koszty – spójnie z ustawieniami wysyłki w Shopify]</p></div>
+          </section><section class="klarvo-legal__chapter" id="chapter-3" >
+            <h2>Czas realizacji zamówienia</h2>
+            <div class="rte"><p>[Uzupełnij: czas przygotowania przesyłki i orientacyjny czas doręczenia]</p></div>
+          </section><section class="klarvo-legal__chapter" id="chapter-4" >
+            <h2>Metody płatności</h2>
+            <div class="rte"><p>[Uzupełnij: metody płatności aktywne w Shopify Checkout]</p></div>
+          </section><section class="klarvo-legal__chapter" id="chapter-5" >
+            <h2>Faktury i dowody zakupu</h2>
+            <div class="rte"><p>[Uzupełnij: zasady wystawiania faktur i paragonów]</p></div>
+          </section><section class="klarvo-legal__chapter" id="chapter-6" >
+            <h2>Odbiór przesyłki</h2>
+            <div class="rte"><p>[Uzupełnij: zalecenia dotyczące sprawdzenia przesyłki przy odbiorze i postępowania w razie uszkodzenia]</p></div>
+          </section></div></div>
+</article>
+
+
+</div></main><div id="shopify-section-footer" class="shopify-section"><link rel="stylesheet" href="assets/component-list-social.css">
+<link rel="stylesheet" href="assets/component-list-payment.css"><style>.section-footer-padding {
+    padding-top: 60px;
+    padding-bottom: 24px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-footer-padding {
+      padding-top: 80px;
+      padding-bottom: 32px;
+    }
+  }</style><footer class="klarvo-footer color-scheme-3 gradient section-footer-padding">
+  <div class="page-width">
+    <div class="klarvo-footer__top">
+      <div class="klarvo-footer__brand">
+        <a href="index.html" class="klarvo-footer__logo"><svg class="klarvo-logo klarvo-footer__logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="-0.6 -0.6 270.58 45.2" width="270.58" height="45.2" focusable="false" aria-hidden="true"><defs><clipPath id="klv-s-footer"><rect x="0" y="0" width="46.32" height="44"/></clipPath><clipPath id="klv-t-footerl"><rect x="-2" y="0" width="212.1" height="32"/></clipPath></defs><rect x="0" y="0" width="20.84" height="44" rx="10.42" fill="currentColor"/><path d="M42.01 -5.82L23.85 22L42.01 49.82" fill="none" stroke="currentColor" stroke-width="5.09" stroke-linejoin="miter" stroke-miterlimit="10" clip-path="url(#klv-s-footer)"/><g transform="translate(61.28 6)"><path d="M2.3 -2V34 M28.59 -4.39L9.6 16L28.59 36.39 M39.6 -2V29.7 H57.3 M65.89 37.58L80.8 -3.5L95.71 37.58 M106.6 34V2.3 H117.5 A7.9 7.9 0 0 1 117.5 18.1 H106.6 M115.7 18.1L130.66 36.67 M136.89 -5.58L151.8 35.5L166.71 -5.58" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter" stroke-miterlimit="12" clip-path="url(#klv-t-footerl)"/></g><circle cx="252.98" cy="22" r="14.15" fill="none" stroke="currentColor" stroke-width="4.6"/></svg><span class="visually-hidden">KLARVO</span>
+        </a><div class="klarvo-footer__text rte"><p>Urządzenia Smart Home, które przejmują codzienne obowiązki.</p></div>
+
+<ul class="list-unstyled list-social list-social--footer" role="list"></ul>
+</div><div class="klarvo-footer__columns" style="--klarvo-cols: 3;"><div class="klarvo-footer__col klarvo-footer__col--menu" ><h2 class="klarvo-footer__heading">Sklep</h2><ul class="klarvo-links" role="list"><li>
+                          <a
+                            href="produkt.html"
+                            
+                          >Sklep</a>
+                        </li><li>
+                          <a
+                            href="o-urzadzeniu.html"
+                            
+                          >O urządzeniu</a>
+                        </li><li>
+                          <a
+                            href="kontakt.html"
+                            
+                          >Kontakt</a>
+                        </li></ul></div><div class="klarvo-footer__col klarvo-footer__col--legal" ><h2 class="klarvo-footer__heading">Informacje</h2><ul class="klarvo-links" role="list"><li>
+          <a
+            href="regulamin.html"
+            
+          >Regulamin sklepu</a>
+        </li><li>
+          <a
+            href="polityka-prywatnosci.html"
+            
+          >Polityka prywatności</a>
+        </li><li>
+          <a
+            href="polityka-cookies.html"
+            
+          >Polityka cookies</a>
+        </li><li>
+          <a
+            href="dostawa-i-platnosci.html"
+            
+          >Dostawa i płatności</a>
+        </li><li>
+          <a
+            href="zwroty-i-reklamacje.html"
+            
+          >Zwroty i reklamacje</a>
+        </li><li>
+          <a
+            href="kontakt.html"
+            
+          >Kontakt</a>
+        </li><li>
+          <a
+            href="informacje-o-sprzedawcy.html"
+            
+          >Informacje o sprzedawcy</a>
+        </li></ul>
+</div></div></div>
+
+    <div class="klarvo-footer__bottom">
+      <p class="klarvo-footer__copyright">
+        &copy; 2026
+        KLARVO. Wszelkie prawa zastrzeżone
+      </p><div class="klarvo-footer__payment">
+          <span class="visually-hidden">Metody płatności</span>
+          <ul class="list list-payment" role="list"><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">visa</text></svg>
+              </li><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">master</text></svg>
+              </li><li class="list-payment__item">
+                <svg class="icon icon--full-color" viewBox="0 0 38 24" width="38" height="24"><rect width="38" height="24" rx="3" fill="#fff" stroke="#999"/><text x="19" y="15" font-size="7" text-anchor="middle">blik</text></svg>
+              </li></ul>
+        </div></div>
+  </div>
+</footer>
+
+
+</div></body></html>
