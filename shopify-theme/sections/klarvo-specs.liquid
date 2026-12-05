@@ -1,0 +1,113 @@
+{%- render 'klarvo-section-style', section: section -%}
+{%- liquid
+  assign filled = 0
+  for block in section.blocks
+    if block.settings.value != blank
+      assign filled = filled | plus: 1
+    endif
+  endfor
+-%}
+<section
+  class="klarvo-specs color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  aria-labelledby="KlarvoSpecs-{{ section.id }}"
+  id="specyfikacja"
+>
+  <div class="page-width klarvo-specs__inner">
+    <header class="klarvo-specs__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="KlarvoSpecs-{{ section.id }}" class="klarvo-title klarvo-reveal">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-body klarvo-reveal">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="klarvo-specs__body">
+      {%- if filled > 0 or request.design_mode -%}
+        <dl class="klarvo-specs__list">
+          {%- for block in section.blocks -%}
+            {%- if block.settings.value != blank -%}
+              <div class="klarvo-specs__row klarvo-reveal" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.label | escape }}</dt>
+                <dd>{{ block.settings.value }}</dd>
+              </div>
+            {%- elsif request.design_mode -%}
+              <div class="klarvo-specs__row klarvo-specs__row--empty" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.label | escape }}</dt>
+                <dd>Do uzupełnienia na podstawie specyfikacji dostawcy (widoczne tylko w edytorze)</dd>
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+        </dl>
+      {%- endif -%}
+      {%- if filled == 0 and section.settings.empty_message != blank -%}
+        <div class="klarvo-specs__empty rte">{{ section.settings.empty_message }}</div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Specyfikacja techniczna",
+  "tag": "div",
+  "class": "section-klarvo-specs",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Specyfikacja" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Dane techniczne" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Opis",
+      "default": "<p>Parametry podajemy zgodnie z dokumentacją producenta.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "Wiersze bez wartości są ukryte w sklepie. Wartości możesz wpisać ręcznie lub połączyć z metapolami produktu (ikona źródła dynamicznego przy polu)."
+    },
+    {
+      "type": "richtext",
+      "id": "empty_message",
+      "label": "Komunikat, gdy brak danych",
+      "default": "<p>Szczegółowa specyfikacja techniczna jest w przygotowaniu. Jeśli potrzebujesz konkretnych parametrów przed zakupem, napisz do nas.</p>"
+    },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Parametr",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Nazwa parametru", "default": "Parametr" },
+        { "type": "inline_richtext", "id": "value", "label": "Wartość", "info": "Pozostaw puste, dopóki nie masz potwierdzonej wartości od dostawcy." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Specyfikacja techniczna",
+      "blocks": [
+        { "type": "row", "settings": { "label": "Wymiary", "value": "" } },
+        { "type": "row", "settings": { "label": "Masa", "value": "" } },
+        { "type": "row", "settings": { "label": "Zasilanie", "value": "" } },
+        { "type": "row", "settings": { "label": "Moc znamionowa", "value": "" } },
+        { "type": "row", "settings": { "label": "Sposób utrzymania na szybie", "value": "" } },
+        { "type": "row", "settings": { "label": "Zasilanie awaryjne", "value": "" } },
+        { "type": "row", "settings": { "label": "Długość przewodu zasilającego", "value": "" } },
+        { "type": "row", "settings": { "label": "Sterowanie", "value": "" } },
+        { "type": "row", "settings": { "label": "Tryby pracy", "value": "" } },
+        { "type": "row", "settings": { "label": "Rodzaje powierzchni", "value": "" } },
+        { "type": "row", "settings": { "label": "Poziom hałasu", "value": "" } },
+        { "type": "row", "settings": { "label": "Zawartość zestawu", "value": "" } },
+        { "type": "row", "settings": { "label": "Certyfikaty i oznaczenia", "value": "" } },
+        { "type": "row", "settings": { "label": "Gwarancja", "value": "" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

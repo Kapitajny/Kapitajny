@@ -1,0 +1,44 @@
+{
+  "name": "t:sections.footer.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "klarvo-footer",
+      "blocks": {
+        "menu": {
+          "type": "menu",
+          "settings": {
+            "heading": "Sklep",
+            "menu": "main-menu"
+          }
+        },
+        "legal": {
+          "type": "legal",
+          "settings": {
+            "heading": "Informacje",
+            "menu": ""
+          }
+        },
+        "seller": {
+          "type": "seller",
+          "settings": {
+            "heading": "Sprzedawca",
+            "show_contact": true
+          }
+        }
+      },
+      "block_order": ["menu", "legal", "seller"],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "text": "<p>Urządzenia Smart Home, które przejmują codzienne obowiązki.</p>",
+        "show_social": true,
+        "payment_enable": true,
+        "show_policy": false,
+        "copyright_suffix": "Wszelkie prawa zastrzeżone",
+        "padding_top": 80,
+        "padding_bottom": 32
+      }
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Zwroty i reklamacje",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": false,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Odstąpienie od umowy",
+            "text": "<p>[Uzupełnij zgodnie z ustawą o prawach konsumenta: termin na odstąpienie, sposób złożenia oświadczenia, formularz odstąpienia]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Jak zwrócić produkt",
+            "text": "<p>[Uzupełnij: adres do zwrotów, termin odesłania towaru, kto ponosi koszt odesłania, sposób zapakowania]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Zwrot płatności",
+            "text": "<p>[Uzupełnij: termin i sposób zwrotu płatności]</p>"
+          }
+        },
+        "chapter-4": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Reklamacja – brak zgodności towaru z umową",
+            "text": "<p>[Uzupełnij: jak złożyć reklamację, wymagane informacje, termin rozpatrzenia, uprawnienia konsumenta]</p>"
+          }
+        },
+        "chapter-5": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Gwarancja",
+            "text": "<p>[Uzupełnij tylko wtedy, gdy gwarancja jest faktycznie udzielana: gwarant, okres i warunki gwarancji. W przeciwnym razie usuń ten rozdział]</p>"
+          }
+        },
+        "chapter-6": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Formularze do pobrania",
+            "text": "<p>[Uzupełnij: linki do formularza odstąpienia od umowy i formularza reklamacyjnego]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

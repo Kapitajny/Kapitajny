@@ -1,0 +1,429 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "text-1": {
+          "type": "text",
+          "settings": {
+            "text": "{{ product.vendor }}",
+            "text_style": "uppercase"
+          }
+        },
+        "title-2": {
+          "type": "title",
+          "settings": {}
+        },
+        "price-3": {
+          "type": "price",
+          "settings": {}
+        },
+        "variant-picker-4": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "quantity-selector-5": {
+          "type": "quantity_selector",
+          "settings": {}
+        },
+        "buy-buttons-6": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": true,
+            "show_gift_card_recipient": false
+          }
+        },
+        "klarvo-info-7": {
+          "type": "klarvo_info",
+          "settings": {
+            "show_delivery": true,
+            "delivery_link_label": "Dostawa i płatności",
+            "icon_1": "lock",
+            "text_1": "Bezpieczna płatność w Shopify Checkout",
+            "icon_2": "return",
+            "text_2": "14 dni na odstąpienie od umowy zawartej na odległość",
+            "icon_3": "chat",
+            "text_3": ""
+          }
+        },
+        "description-8": {
+          "type": "description",
+          "settings": {}
+        },
+        "collapsible-tab-9": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Zawartość zestawu",
+            "icon": "none",
+            "content": "<p>[Uzupełnij zgodnie z faktyczną zawartością opakowania od dostawcy.]</p>"
+          }
+        },
+        "collapsible-tab-10": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Bezpieczeństwo użytkowania",
+            "icon": "none",
+            "content": "<p>Przed pierwszym użyciem przeczytaj instrukcję obsługi producenta i stosuj się do zawartych w niej ostrzeżeń.</p>"
+          }
+        },
+        "share-11": {
+          "type": "share",
+          "settings": {
+            "share_label": "Udostępnij"
+          }
+        }
+      },
+      "block_order": [
+        "text-1",
+        "title-2",
+        "price-3",
+        "variant-picker-4",
+        "quantity-selector-5",
+        "buy-buttons-6",
+        "klarvo-info-7",
+        "description-8",
+        "collapsible-tab-9",
+        "collapsible-tab-10",
+        "share-11"
+      ],
+      "settings": {
+        "enable_sticky_info": true,
+        "color_scheme": "scheme-1",
+        "media_position": "left",
+        "gallery_layout": "thumbnail",
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "contain",
+        "image_zoom": "lightbox",
+        "mobile_thumbnails": "show",
+        "hide_variants": true,
+        "enable_video_looping": false,
+        "padding_top": 36,
+        "padding_bottom": 56
+      }
+    },
+    "features": {
+      "type": "klarvo-features",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "layout": "cards",
+        "marker": "icon",
+        "columns": 3,
+        "heading_alignment": "left",
+        "eyebrow": "Zalety",
+        "heading": "Więcej czasu. Mniej obowiązków.",
+        "text": "<p>Robot przejmuje jedno z najbardziej uciążliwych domowych zajęć – mycie szyb.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "timer",
+            "title": "Oszczędza Twój czas",
+            "text": "<p>Robot myje szybę samodzielnie, a Ty zajmujesz się czymś innym.</p>"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Bezpieczna praca na szybie",
+            "text": "<p>Nie musisz wychylać się z okna ani wchodzić na drabinę. Zasady bezpiecznego użytkowania znajdziesz w opisie urządzenia.</p>"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "remote",
+            "title": "Pilot zdalnego sterowania",
+            "text": "<p>Uruchamiasz i zatrzymujesz pracę robota z dystansu.</p>"
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "icon": "pad",
+            "title": "Wymienne pady czyszczące",
+            "text": "<p>Pady łatwo zdjąć i wymienić na czyste.</p>"
+          }
+        },
+        "feature-5": {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "Różne rodzaje szyb",
+            "text": "<p>[Uzupełnij na podstawie specyfikacji producenta: obsługiwane rodzaje i grubości szkła]</p>"
+          }
+        },
+        "feature-6": {
+          "type": "feature",
+          "settings": {
+            "icon": "robot",
+            "title": "Kompaktowa konstrukcja",
+            "text": "<p>[Uzupełnij na podstawie specyfikacji producenta: wymiary i masa urządzenia]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3",
+        "feature-4",
+        "feature-5",
+        "feature-6"
+      ]
+    },
+    "steps": {
+      "type": "klarvo-steps",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Sposób działania",
+        "heading": "Trzy kroki do czystej szyby.",
+        "text": "<p>Przygotowanie zajmuje chwilę. Resztę robi robot.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Przygotuj",
+            "text": "<p>Załóż czyste pady, podłącz zasilanie i zabezpiecz urządzenie zgodnie z instrukcją producenta.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Umieść na szybie",
+            "text": "<p>Przyłóż robota do szyby i włącz go. Urządzenie utrzyma się na powierzchni.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Uruchom",
+            "text": "<p>Rozpocznij pracę przyciskiem lub pilotem. Po zakończeniu zdejmij robota z szyby.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "specs": {
+      "type": "klarvo-specs",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "Specyfikacja",
+        "heading": "Dane techniczne",
+        "text": "<p>Parametry podajemy zgodnie z dokumentacją producenta.</p>",
+        "empty_message": "<p>Szczegółowa specyfikacja techniczna jest w przygotowaniu. Jeśli potrzebujesz konkretnych parametrów przed zakupem, napisz do nas.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Wymiary",
+            "value": ""
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Masa",
+            "value": ""
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Zasilanie",
+            "value": ""
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Moc znamionowa",
+            "value": ""
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Sposób utrzymania na szybie",
+            "value": ""
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "label": "Zasilanie awaryjne",
+            "value": ""
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "label": "Długość przewodu zasilającego",
+            "value": ""
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "label": "Sterowanie",
+            "value": ""
+          }
+        },
+        "row-9": {
+          "type": "row",
+          "settings": {
+            "label": "Tryby pracy",
+            "value": ""
+          }
+        },
+        "row-10": {
+          "type": "row",
+          "settings": {
+            "label": "Rodzaje powierzchni",
+            "value": ""
+          }
+        },
+        "row-11": {
+          "type": "row",
+          "settings": {
+            "label": "Poziom hałasu",
+            "value": ""
+          }
+        },
+        "row-12": {
+          "type": "row",
+          "settings": {
+            "label": "Zawartość zestawu",
+            "value": ""
+          }
+        },
+        "row-13": {
+          "type": "row",
+          "settings": {
+            "label": "Certyfikaty i oznaczenia",
+            "value": ""
+          }
+        },
+        "row-14": {
+          "type": "row",
+          "settings": {
+            "label": "Gwarancja",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7",
+        "row-8",
+        "row-9",
+        "row-10",
+        "row-11",
+        "row-12",
+        "row-13",
+        "row-14"
+      ]
+    },
+    "faq": {
+      "type": "klarvo-faq",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "FAQ",
+        "heading": "Najczęstsze pytania",
+        "text": "<p>Nie znalazłeś odpowiedzi? <a href=\"/pages/kontakt\" title=\"Kontakt\">Napisz do nas</a>.</p>",
+        "structured_data": true,
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Na jakich oknach mogę używać robota?",
+            "answer": "<p>[Uzupełnij na podstawie specyfikacji producenta: rodzaje szyb, minimalny rozmiar powierzchni, okna bezramowe.]</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Czy robot może myć okna od zewnątrz?",
+            "answer": "<p>[Uzupełnij na podstawie instrukcji producenta. Opisz zasady użycia linki zabezpieczającej i warunki pracy na zewnątrz.]</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Jak długo trwa mycie jednej szyby?",
+            "answer": "<p>[Uzupełnij na podstawie specyfikacji producenta.]</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Co znajduje się w zestawie?",
+            "answer": "<p>[Uzupełnij zgodnie z faktyczną zawartością opakowania od dostawcy.]</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Jak zamówić i zapłacić?",
+            "answer": "<p>Dodaj produkt do koszyka i przejdź do bezpiecznej kasy Shopify. Dostępne metody płatności zobaczysz na etapie płatności.</p>"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "Czy mogę zwrócić urządzenie?",
+            "answer": "<p>Jako konsument możesz odstąpić od umowy zawartej na odległość w terminie 14 dni bez podania przyczyny. Szczegóły znajdziesz na stronie <a href=\"/pages/zwroty-i-reklamacje\" title=\"Zwroty i reklamacje\">Zwroty i reklamacje</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question-6"
+      ]
+    }
+  },
+  "order": [
+    "main",
+    "features",
+    "steps",
+    "specs",
+    "faq"
+  ]
+}

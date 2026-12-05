@@ -1,0 +1,26 @@
+{%- doc -%}
+  Cena produktu (natywna cena Shopify) w formacie zgodnym z ustawieniami motywu.
+
+  @param {object} product - Produkt.
+{%- enddoc -%}
+{%- liquid
+  assign amount = product.selected_or_first_available_variant.price
+  if product.price_varies
+    assign amount = product.price_min
+  endif
+  if settings.price_hide_trailing_zeros
+    assign formatted = amount | money_without_trailing_zeros
+  else
+    assign formatted = amount | money
+  endif
+  if settings.currency_code_enabled
+    assign formatted = amount | money_with_currency
+  endif
+-%}
+<span class="klarvo-price">
+  {%- if product.price_varies -%}
+    {{ 'products.product.price.from_price_html' | t: price: formatted }}
+  {%- else -%}
+    {{ formatted }}
+  {%- endif -%}
+</span>

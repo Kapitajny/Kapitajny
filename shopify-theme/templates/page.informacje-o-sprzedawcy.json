@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Informacje o sprzedawcy",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": true,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Dane rejestrowe",
+            "text": "<p>[Dane wyświetlane powyżej pochodzą z Ustawień motywu (Dane sprzedawcy). Uzupełnij je i zweryfikuj z wpisem w KRS lub CEIDG]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Kontakt",
+            "text": "<p>[Uzupełnij: preferowane kanały kontaktu i godziny obsługi]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Adres do zwrotów i reklamacji",
+            "text": "<p>[Uzupełnij, jeżeli jest inny niż adres siedziby]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

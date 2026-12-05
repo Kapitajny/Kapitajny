@@ -1,0 +1,46 @@
+{%- doc -%}
+  Lista linków do dokumentów sklepu. Gdy wskazano menu – renderuje menu.
+  W przeciwnym razie automatycznie linkuje strony Shopify o standardowych uchwytach
+  (regulamin, polityka-prywatnosci, polityka-cookies, dostawa-i-platnosci, zwroty-i-reklamacje,
+  kontakt, informacje-o-sprzedawcy). Brakujące strony są pomijane (w edytorze – podpowiedź).
+
+  @param {object} [menu] - Obiekt link_list.
+{%- enddoc -%}
+<ul class="klarvo-links" role="list">
+  {%- if menu != blank -%}
+    {%- for link in menu.links -%}
+      <li>
+        <a
+          href="{{ link.url }}"
+          {% if link.current %}
+            aria-current="page"
+          {% endif %}
+        >
+          {{- link.title | escape -}}
+        </a>
+      </li>
+    {%- endfor -%}
+  {%- else -%}
+    {%- liquid
+      assign handles = 'regulamin,polityka-prywatnosci,polityka-cookies,dostawa-i-platnosci,zwroty-i-reklamacje,kontakt,informacje-o-sprzedawcy' | split: ','
+    -%}
+    {%- for handle in handles -%}
+      {%- assign legal_page = pages[handle] -%}
+      {%- assign label_key = 'klarvo.legal.' | append: handle | replace: '-', '_' -%}
+      {%- if legal_page != empty and legal_page != blank -%}
+        <li>
+          <a
+            href="{{ legal_page.url }}"
+            {% if page.handle == handle %}
+              aria-current="page"
+            {% endif %}
+          >
+            {{- legal_page.title | escape -}}
+          </a>
+        </li>
+      {%- elsif request.design_mode -%}
+        <li class="klarvo-links__missing">{{ label_key | t }} <small>(utwórz stronę /pages/{{ handle }})</small></li>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</ul>

@@ -1,0 +1,256 @@
+{%- render 'klarvo-section-style', section: section -%}
+{%- liquid
+  assign hero_product = section.settings.product
+  if hero_product == blank
+    assign hero_product = collections.all.products.first
+  endif
+
+  assign primary_url = section.settings.button_link
+  if primary_url == blank
+    if pages['o-urzadzeniu'] != empty and pages['o-urzadzeniu'] != blank
+      assign primary_url = pages['o-urzadzeniu'].url
+    elsif hero_product != blank
+      assign primary_url = hero_product.url
+    else
+      assign primary_url = routes.all_products_collection_url
+    endif
+  endif
+
+  assign secondary_url = section.settings.button2_link
+  if secondary_url == blank
+    if hero_product != blank
+      assign secondary_url = hero_product.url
+    else
+      assign secondary_url = routes.all_products_collection_url
+    endif
+  endif
+  assign heading_tag = section.settings.heading_tag | default: 'h1'
+-%}
+
+<section
+  class="klarvo-hero klarvo-hero--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  aria-labelledby="KlarvoHeroHeading-{{ section.id }}"
+>
+  <div class="page-width klarvo-hero__inner">
+    <div class="klarvo-hero__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <{{ heading_tag }} id="KlarvoHeroHeading-{{ section.id }}" class="klarvo-display klarvo-reveal">
+        {{- section.settings.heading | escape -}}
+      </{{ heading_tag }}>
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-lead klarvo-reveal">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.show_price and hero_product != blank -%}
+        <p class="klarvo-hero__price klarvo-reveal">
+          <span class="visually-hidden">{{ 'klarvo.general.price' | t }}:</span>
+          {%- render 'klarvo-money', product: hero_product -%}
+          {%- if section.settings.price_note != blank -%}
+            <span class="klarvo-hero__price-note">{{ section.settings.price_note | escape }}</span>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+
+      <div class="klarvo-actions klarvo-reveal">
+        {%- if section.settings.button_label != blank -%}
+          <a href="{{ primary_url }}" class="button button--primary klarvo-button">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.button2_label != blank -%}
+          <a href="{{ secondary_url }}" class="klarvo-link-arrow">
+            {{- section.settings.button2_label | escape -}}
+            {%- render 'klarvo-icon', name: 'arrow' -%}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="klarvo-hero__media{% if section.settings.image_blend %} klarvo-media--blend{% endif %}">
+      {%- render 'klarvo-image',
+        image: section.settings.image,
+        fallback: section.settings.fallback_image,
+        alt: section.settings.heading,
+        sizes: '(min-width: 990px) 50vw, 100vw',
+        class: 'klarvo-hero__img',
+        eager: section.settings.eager
+      -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero KLARVO",
+  "tag": "div",
+  "class": "section-klarvo-hero",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Układ",
+      "options": [
+        { "value": "split", "label": "Tekst obok zdjęcia" },
+        { "value": "stacked", "label": "Tekst nad zdjęciem (wyśrodkowany)" }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Schemat kolorów",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "Treść"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Nadtytuł",
+      "default": "Robot do mycia okien"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Nagłówek",
+      "default": "Czyste okna. Bez wysiłku."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Poziom nagłówka (SEO)",
+      "options": [
+        { "value": "h1", "label": "H1 – główny nagłówek strony" },
+        { "value": "h2", "label": "H2" }
+      ],
+      "default": "h1",
+      "info": "Na każdej stronie powinien być tylko jeden nagłówek H1."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Opis",
+      "default": "<p>Automatyczny robot, który myje szyby za Ciebie. Umieść go na oknie, uruchom pilotem i zajmij się tym, co naprawdę lubisz.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Cena"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_price",
+      "label": "Pokaż cenę produktu",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Produkt",
+      "info": "Gdy puste – używany jest pierwszy produkt sklepu. Cena i link pochodzą bezpośrednio z Shopify."
+    },
+    {
+      "type": "text",
+      "id": "price_note",
+      "label": "Dopisek przy cenie",
+      "default": "brutto"
+    },
+    {
+      "type": "header",
+      "content": "Przyciski"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Przycisk główny – etykieta",
+      "default": "Poznaj urządzenie"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Przycisk główny – link",
+      "info": "Gdy puste – strona /pages/o-urzadzeniu (jeśli istnieje) lub strona produktu."
+    },
+    {
+      "type": "text",
+      "id": "button2_label",
+      "label": "Link dodatkowy – etykieta",
+      "default": "Kup teraz"
+    },
+    {
+      "type": "url",
+      "id": "button2_link",
+      "label": "Link dodatkowy – adres",
+      "info": "Gdy puste – strona produktu."
+    },
+    {
+      "type": "header",
+      "content": "Zdjęcie"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Zdjęcie urządzenia",
+      "info": "Zalecane min. 1600 px szerokości, jasne tło."
+    },
+    {
+      "type": "select",
+      "id": "fallback_image",
+      "label": "Zdjęcie domyślne (gdy nie wybrano)",
+      "options": [
+        { "value": "robot-front", "label": "Robot – widok z przodu" },
+        { "value": "detail", "label": "Robot i pilot – detal" },
+        { "value": "pads", "label": "Pady czyszczące" },
+        { "value": "remote", "label": "Pilot" },
+        { "value": "none", "label": "Brak" }
+      ],
+      "default": "robot-front"
+    },
+    {
+      "type": "checkbox",
+      "id": "image_blend",
+      "label": "Wtapiaj białe tło zdjęcia w tło sekcji",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "eager",
+      "label": "Ładuj zdjęcie priorytetowo",
+      "info": "Włącz dla pierwszej sekcji na stronie (szybsze wyświetlanie – LCP).",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Odstępy"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Górny odstęp",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "label": "Dolny odstęp",
+      "default": 72
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero KLARVO"
+    }
+  ]
+}
+{% endschema %}

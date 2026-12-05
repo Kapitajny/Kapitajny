@@ -1,0 +1,67 @@
+{%- doc -%}
+  Obraz z ustawień sekcji lub – gdy pusty – domyślne zdjęcie z zasobów motywu.
+
+  @param {object} [image] - Obiekt image z ustawień.
+  @param {string} [fallback] - Nazwa domyślnego zdjęcia: robot-front | detail | pads | remote | none.
+  @param {string} [alt] - Tekst alternatywny (gdy obraz nie ma własnego).
+  @param {string} [sizes] - Atrybut sizes.
+  @param {string} [class] - Klasa CSS obrazu.
+  @param {boolean} [eager] - Ładowanie priorytetowe (np. sekcja Hero).
+{%- enddoc -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 990px) 50vw, 100vw'
+  assign loading = 'lazy'
+  assign fetchpriority = 'auto'
+  if eager
+    assign loading = 'eager'
+    assign fetchpriority = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {%- assign img_alt = image.alt | default: alt | escape -%}
+  {{
+    image
+    | image_url: width: 2400
+    | image_tag:
+      widths: '375, 550, 750, 1000, 1200, 1500, 1800, 2400',
+      sizes: sizes,
+      class: class,
+      alt: img_alt,
+      loading: loading,
+      fetchpriority: fetchpriority
+  }}
+{%- elsif fallback != blank and fallback != 'none' -%}
+  {%- liquid
+    case fallback
+      when 'robot-front'
+        assign w = 880
+        assign h = 1100
+        assign default_alt = 'klarvo.images.robot_front' | t
+      when 'detail'
+        assign w = 624
+        assign h = 564
+        assign default_alt = 'klarvo.images.detail' | t
+      when 'pads'
+        assign w = 680
+        assign h = 300
+        assign default_alt = 'klarvo.images.pads' | t
+      when 'remote'
+        assign w = 520
+        assign h = 650
+        assign default_alt = 'klarvo.images.remote' | t
+    endcase
+    assign file = 'klarvo-' | append: fallback | append: '.webp'
+  -%}
+  <img
+    src="{{ file | asset_url }}"
+    width="{{ w }}"
+    height="{{ h }}"
+    alt="{{ alt | default: default_alt | escape }}"
+    class="{{ class }}"
+    loading="{{ loading }}"
+    fetchpriority="{{ fetchpriority }}"
+    decoding="async"
+  >
+{%- else -%}
+  {{ 'image' | placeholder_svg_tag: 'placeholder-svg klarvo-placeholder' }}
+{%- endif -%}

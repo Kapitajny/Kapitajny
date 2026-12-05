@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Dostawa i płatności",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": false,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Obszar dostawy",
+            "text": "<p>[Uzupełnij: kraje lub obszar, na który realizowana jest wysyłka]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Przewoźnicy i koszty dostawy",
+            "text": "<p>[Uzupełnij: dostępne formy dostawy i ich koszty – spójnie z ustawieniami wysyłki w Shopify]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Czas realizacji zamówienia",
+            "text": "<p>[Uzupełnij: czas przygotowania przesyłki i orientacyjny czas doręczenia]</p>"
+          }
+        },
+        "chapter-4": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Metody płatności",
+            "text": "<p>[Uzupełnij: metody płatności aktywne w Shopify Checkout]</p>"
+          }
+        },
+        "chapter-5": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Faktury i dowody zakupu",
+            "text": "<p>[Uzupełnij: zasady wystawiania faktur i paragonów]</p>"
+          }
+        },
+        "chapter-6": {
+          "type": "chapter",
+          "settings": {
+            "heading": "Odbiór przesyłki",
+            "text": "<p>[Uzupełnij: zalecenia dotyczące sprawdzenia przesyłki przy odbiorze i postępowania w razie uszkodzenia]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

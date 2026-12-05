@@ -1,0 +1,541 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "klarvo-hero",
+      "settings": {
+        "layout": "split",
+        "color_scheme": "scheme-2",
+        "eyebrow": "O urządzeniu",
+        "heading": "Robot, który myje okna za Ciebie.",
+        "heading_tag": "h1",
+        "text": "<p>Poznaj zasadę działania, zastosowanie i zasady bezpiecznego użytkowania automatycznego robota do mycia okien.</p>",
+        "show_price": true,
+        "product": "",
+        "price_note": "brutto",
+        "button_label": "Kup teraz",
+        "button_link": "",
+        "button2_label": "Specyfikacja",
+        "button2_link": "#specyfikacja",
+        "fallback_image": "robot-front",
+        "image_blend": true,
+        "eager": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "showcase": {
+      "type": "klarvo-showcase",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "image_position": "right",
+        "eyebrow": "Prezentacja",
+        "heading": "Mniej czasu przy oknie. Więcej dla siebie.",
+        "text": "<p>Robot porusza się po szybie samodzielnie i przeciera ją wymiennymi padami czyszczącymi. Pracą sterujesz przyciskiem na obudowie lub pilotem.</p><p>[Uzupełnij opis na podstawie specyfikacji producenta: sposób utrzymania na szybie, tryby i trasy czyszczenia, czujniki krawędzi.]</p>",
+        "button_label": "",
+        "button_link": "",
+        "fallback_image": "detail",
+        "image_blend": false,
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "point-1": {
+          "type": "point",
+          "settings": {
+            "title": "Sterowanie",
+            "text": "<p>Pilot zdalnego sterowania i przycisk na obudowie.</p>"
+          }
+        },
+        "point-2": {
+          "type": "point",
+          "settings": {
+            "title": "Pady czyszczące",
+            "text": "<p>Wymienne pady, które łatwo zdjąć i założyć.</p>"
+          }
+        },
+        "point-3": {
+          "type": "point",
+          "settings": {
+            "title": "Zasilanie",
+            "text": "<p>[Uzupełnij na podstawie specyfikacji producenta: sposób zasilania i zasilanie awaryjne]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "point-1",
+        "point-2",
+        "point-3"
+      ]
+    },
+    "steps": {
+      "type": "klarvo-steps",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "Sposób działania",
+        "heading": "Trzy kroki do czystej szyby.",
+        "text": "<p>Przygotowanie zajmuje chwilę. Resztę robi robot.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Przygotuj",
+            "text": "<p>Załóż czyste pady, podłącz zasilanie i zabezpiecz urządzenie zgodnie z instrukcją producenta.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Umieść na szybie",
+            "text": "<p>Przyłóż robota do szyby i włącz go. Urządzenie utrzyma się na powierzchni.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Uruchom",
+            "text": "<p>Rozpocznij pracę przyciskiem lub pilotem. Po zakończeniu zdejmij robota z szyby.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ]
+    },
+    "usage": {
+      "type": "klarvo-features",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout": "plain",
+        "marker": "icon",
+        "columns": 4,
+        "heading_alignment": "left",
+        "eyebrow": "Zastosowanie",
+        "heading": "Gdzie sprawdzi się robot.",
+        "text": "<p>Listę powierzchni dopuszczonych do pracy zawsze potwierdzaj w instrukcji producenta.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "window",
+            "title": "Okna w domu i mieszkaniu",
+            "text": "<p>Regularne mycie szyb bez drabiny i wychylania się z okna.</p>"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "home",
+            "title": "Drzwi balkonowe i tarasowe",
+            "text": "<p>Duże przeszklenia, których ręczne mycie zajmuje najwięcej czasu.</p>"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "layers",
+            "title": "Ścianki i witryny szklane",
+            "text": "<p>[Potwierdź u dostawcy obsługiwane rodzaje i grubość szkła.]</p>"
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "icon": "check",
+            "title": "Inne gładkie powierzchnie",
+            "text": "<p>[Uzupełnij listę powierzchni dopuszczonych przez producenta.]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3",
+        "feature-4"
+      ]
+    },
+    "specs": {
+      "type": "klarvo-specs",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "eyebrow": "Specyfikacja",
+        "heading": "Dane techniczne",
+        "text": "<p>Parametry podajemy zgodnie z dokumentacją producenta.</p>",
+        "empty_message": "<p>Szczegółowa specyfikacja techniczna jest w przygotowaniu. Jeśli potrzebujesz konkretnych parametrów przed zakupem, napisz do nas.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "Wymiary",
+            "value": ""
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "Masa",
+            "value": ""
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Zasilanie",
+            "value": ""
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "Moc znamionowa",
+            "value": ""
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "label": "Sposób utrzymania na szybie",
+            "value": ""
+          }
+        },
+        "row-6": {
+          "type": "row",
+          "settings": {
+            "label": "Zasilanie awaryjne",
+            "value": ""
+          }
+        },
+        "row-7": {
+          "type": "row",
+          "settings": {
+            "label": "Długość przewodu zasilającego",
+            "value": ""
+          }
+        },
+        "row-8": {
+          "type": "row",
+          "settings": {
+            "label": "Sterowanie",
+            "value": ""
+          }
+        },
+        "row-9": {
+          "type": "row",
+          "settings": {
+            "label": "Tryby pracy",
+            "value": ""
+          }
+        },
+        "row-10": {
+          "type": "row",
+          "settings": {
+            "label": "Rodzaje powierzchni",
+            "value": ""
+          }
+        },
+        "row-11": {
+          "type": "row",
+          "settings": {
+            "label": "Poziom hałasu",
+            "value": ""
+          }
+        },
+        "row-12": {
+          "type": "row",
+          "settings": {
+            "label": "Zawartość zestawu",
+            "value": ""
+          }
+        },
+        "row-13": {
+          "type": "row",
+          "settings": {
+            "label": "Certyfikaty i oznaczenia",
+            "value": ""
+          }
+        },
+        "row-14": {
+          "type": "row",
+          "settings": {
+            "label": "Gwarancja",
+            "value": ""
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "row-6",
+        "row-7",
+        "row-8",
+        "row-9",
+        "row-10",
+        "row-11",
+        "row-12",
+        "row-13",
+        "row-14"
+      ]
+    },
+    "gallery": {
+      "type": "klarvo-gallery",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Galeria",
+        "heading": "Galeria.",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "image-1": {
+          "type": "image",
+          "settings": {
+            "fallback_image": "robot-front",
+            "caption": "Robot do mycia okien"
+          }
+        },
+        "image-2": {
+          "type": "image",
+          "settings": {
+            "fallback_image": "detail",
+            "caption": "Panel sterowania i pilot"
+          }
+        },
+        "image-3": {
+          "type": "image",
+          "settings": {
+            "fallback_image": "pads",
+            "caption": "Wymienne pady czyszczące"
+          }
+        },
+        "image-4": {
+          "type": "image",
+          "settings": {
+            "fallback_image": "remote",
+            "caption": "Pilot zdalnego sterowania"
+          }
+        }
+      },
+      "block_order": [
+        "image-1",
+        "image-2",
+        "image-3",
+        "image-4"
+      ]
+    },
+    "safety": {
+      "type": "klarvo-features",
+      "settings": {
+        "color_scheme": "scheme-3",
+        "layout": "list",
+        "marker": "icon",
+        "columns": 2,
+        "heading_alignment": "left",
+        "eyebrow": "Bezpieczeństwo",
+        "heading": "Zasady bezpiecznego użytkowania.",
+        "text": "<p>Poniższe zasady mają charakter ogólny. Zawsze stosuj się do instrukcji obsługi dołączonej przez producenta.</p>",
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "feature-1": {
+          "type": "feature",
+          "settings": {
+            "icon": "info",
+            "title": "Instrukcja producenta",
+            "text": "<p>Przed pierwszym użyciem przeczytaj instrukcję obsługi i zachowaj ją na przyszłość.</p>"
+          }
+        },
+        "feature-2": {
+          "type": "feature",
+          "settings": {
+            "icon": "link",
+            "title": "Linka zabezpieczająca",
+            "text": "<p>Podczas pracy na zewnętrznej stronie okna stosuj linkę zabezpieczającą i mocuj ją zgodnie z instrukcją producenta.</p>"
+          }
+        },
+        "feature-3": {
+          "type": "feature",
+          "settings": {
+            "icon": "power",
+            "title": "Zasilanie",
+            "text": "<p>Używaj wyłącznie zasilacza i przewodów dołączonych do zestawu. Nie używaj urządzenia z uszkodzonym przewodem.</p>"
+          }
+        },
+        "feature-4": {
+          "type": "feature",
+          "settings": {
+            "icon": "window",
+            "title": "Stan szyby",
+            "text": "<p>Nie uruchamiaj robota na pękniętej lub uszkodzonej szybie.</p>"
+          }
+        },
+        "feature-5": {
+          "type": "feature",
+          "settings": {
+            "icon": "drop",
+            "title": "Warunki zewnętrzne",
+            "text": "<p>Nie używaj urządzenia na zewnątrz podczas deszczu, silnego wiatru lub mrozu.</p>"
+          }
+        },
+        "feature-6": {
+          "type": "feature",
+          "settings": {
+            "icon": "shield",
+            "title": "Nadzór",
+            "text": "<p>Nie pozostawiaj pracującego urządzenia bez nadzoru i trzymaj je poza zasięgiem dzieci.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "feature-1",
+        "feature-2",
+        "feature-3",
+        "feature-4",
+        "feature-5",
+        "feature-6"
+      ]
+    },
+    "faq": {
+      "type": "klarvo-faq",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "FAQ",
+        "heading": "Najczęstsze pytania",
+        "text": "<p>Nie znalazłeś odpowiedzi? <a href=\"/pages/kontakt\" title=\"Kontakt\">Napisz do nas</a>.</p>",
+        "structured_data": true,
+        "padding_top": 112,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Na jakich oknach mogę używać robota?",
+            "answer": "<p>[Uzupełnij na podstawie specyfikacji producenta: rodzaje szyb, minimalny rozmiar powierzchni, okna bezramowe.]</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "Czy robot może myć okna od zewnątrz?",
+            "answer": "<p>[Uzupełnij na podstawie instrukcji producenta. Opisz zasady użycia linki zabezpieczającej i warunki pracy na zewnątrz.]</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "Jak długo trwa mycie jednej szyby?",
+            "answer": "<p>[Uzupełnij na podstawie specyfikacji producenta.]</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "Co znajduje się w zestawie?",
+            "answer": "<p>[Uzupełnij zgodnie z faktyczną zawartością opakowania od dostawcy.]</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Jak zamówić i zapłacić?",
+            "answer": "<p>Dodaj produkt do koszyka i przejdź do bezpiecznej kasy Shopify. Dostępne metody płatności zobaczysz na etapie płatności.</p>"
+          }
+        },
+        "question-6": {
+          "type": "question",
+          "settings": {
+            "question": "Czy mogę zwrócić urządzenie?",
+            "answer": "<p>Jako konsument możesz odstąpić od umowy zawartej na odległość w terminie 14 dni bez podania przyczyny. Szczegóły znajdziesz na stronie <a href=\"/pages/zwroty-i-reklamacje\" title=\"Zwroty i reklamacje\">Zwroty i reklamacje</a>.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5",
+        "question-6"
+      ]
+    },
+    "cta": {
+      "type": "klarvo-cta",
+      "settings": {
+        "color_scheme": "scheme-4",
+        "eyebrow": "KLARVO",
+        "heading": "Odzyskaj czas, który poświęcasz na mycie okien.",
+        "text": "<p>Robot do mycia okien – zamów online i płać bezpiecznie.</p>",
+        "product": "",
+        "show_price": true,
+        "price_note": "brutto",
+        "enable_add_to_cart": true,
+        "button_label": "Wybierz wariant",
+        "link_label": "Szczegóły produktu",
+        "padding_top": 128,
+        "padding_bottom": 128
+      },
+      "blocks": {
+        "assurance-1": {
+          "type": "assurance",
+          "settings": {
+            "icon": "lock",
+            "text": "Bezpieczna płatność w Shopify Checkout"
+          }
+        },
+        "assurance-2": {
+          "type": "assurance",
+          "settings": {
+            "icon": "return",
+            "text": "14 dni na odstąpienie od umowy"
+          }
+        },
+        "assurance-3": {
+          "type": "assurance",
+          "settings": {
+            "icon": "chat",
+            "text": "Pomoc przez formularz kontaktowy"
+          }
+        }
+      },
+      "block_order": [
+        "assurance-1",
+        "assurance-2",
+        "assurance-3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "showcase",
+    "steps",
+    "usage",
+    "specs",
+    "gallery",
+    "safety",
+    "faq",
+    "cta"
+  ]
+}

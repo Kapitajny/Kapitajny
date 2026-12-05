@@ -1,0 +1,56 @@
+{
+  "products": {
+    "product": {
+      "pickup_availability": {
+        "in_stock_at_html": "Dalam stok di <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Stok tersedia di kedai",
+        "in_store_only": "Buat pembelian secara bersemuka di kedai ini. Pengambilan tidak ditawarkan di sini.",
+        "also_sold_in_store": "Turut dijual di kedai — anda boleh membeli produk ini secara bersemuka di sini"
+      }
+    }
+  },
+  "klarvo": {
+    "general": {
+      "price": "Price",
+      "step": "Step {{ number }}"
+    },
+    "images": {
+      "robot_front": "Window cleaning robot – front view",
+      "detail": "Window cleaning robot and remote control",
+      "pads": "Replaceable cleaning pads",
+      "remote": "Remote control in hand"
+    },
+    "gallery": {
+      "open": "Enlarge image {{ number }}",
+      "dialog": "Image preview",
+      "prev": "Previous image",
+      "next": "Next image"
+    },
+    "seller": {
+      "registry": "Registry",
+      "email": "Email",
+      "phone": "Phone",
+      "hours": "Contact hours",
+      "bank": "Bank account"
+    },
+    "contact": {
+      "order_number": "Order number (optional)",
+      "required": "Fields marked * are required.",
+      "consent_field": "Consent",
+      "consent_value": "Yes – privacy policy acknowledged",
+      "name": "Name",
+      "message": "Message"
+    },
+    "legal": {
+      "toc": "Contents",
+      "updated": "Last updated",
+      "regulamin": "Terms of service",
+      "polityka_prywatnosci": "Privacy policy",
+      "polityka_cookies": "Cookie policy",
+      "dostawa_i_platnosci": "Shipping and payments",
+      "zwroty_i_reklamacje": "Returns and complaints",
+      "kontakt": "Contact",
+      "informacje_o_sprzedawcy": "Seller information"
+    }
+  }
+}

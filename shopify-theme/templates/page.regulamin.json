@@ -1,0 +1,133 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Regulamin sklepu",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": false,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§1. Postanowienia ogólne",
+            "text": "<p>[Uzupełnij: zakres regulaminu, adres internetowy sklepu, sposoby kontaktu ze sprzedawcą]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§2. Definicje",
+            "text": "<p>[Uzupełnij: Sprzedawca, Klient, Konsument, Przedsiębiorca na prawach konsumenta, Umowa sprzedaży, Towar, Zamówienie]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§3. Dane sprzedawcy",
+            "text": "<p>[Uzupełnij pełne dane identyfikujące sprzedawcę (dane rejestrowe, adres, NIP, e-mail, telefon)]</p>"
+          }
+        },
+        "chapter-4": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§4. Wymagania techniczne i usługi elektroniczne",
+            "text": "<p>[Uzupełnij: wymagania techniczne, rodzaje usług świadczonych drogą elektroniczną (formularz kontaktowy, konto klienta), warunki ich zawierania i rozwiązywania, tryb reklamacji usług]</p>"
+          }
+        },
+        "chapter-5": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§5. Składanie zamówień i zawarcie umowy",
+            "text": "<p>[Uzupełnij: przebieg składania zamówienia, moment zawarcia umowy, potwierdzenie zamówienia na trwałym nośniku]</p>"
+          }
+        },
+        "chapter-6": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§6. Ceny i płatności",
+            "text": "<p>[Uzupełnij: informacja, czy ceny zawierają VAT, dostępne metody płatności, termin płatności]</p>"
+          }
+        },
+        "chapter-7": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§7. Dostawa",
+            "text": "<p>[Uzupełnij: obszar dostawy, przewoźnicy, koszty i terminy – spójnie ze stroną Dostawa i płatności]</p>"
+          }
+        },
+        "chapter-8": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§8. Prawo odstąpienia od umowy",
+            "text": "<p>[Uzupełnij zgodnie z ustawą o prawach konsumenta: termin, sposób złożenia oświadczenia, wzór formularza odstąpienia, koszty zwrotu towaru, termin zwrotu płatności, wyjątki. Uwzględnij przedsiębiorców na prawach konsumenta]</p>"
+          }
+        },
+        "chapter-9": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§9. Reklamacje",
+            "text": "<p>[Uzupełnij: odpowiedzialność sprzedawcy za brak zgodności towaru z umową, sposób złożenia i termin rozpatrzenia reklamacji. Informację o gwarancji dodaj tylko wtedy, gdy gwarancja jest faktycznie udzielana]</p>"
+          }
+        },
+        "chapter-10": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§10. Pozasądowe sposoby rozpatrywania reklamacji",
+            "text": "<p>[Uzupełnij: informacje o pozasądowych sposobach rozpatrywania reklamacji i dochodzenia roszczeń]</p>"
+          }
+        },
+        "chapter-11": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§11. Dane osobowe",
+            "text": "<p>[Uzupełnij: odesłanie do Polityki prywatności]</p>"
+          }
+        },
+        "chapter-12": {
+          "type": "chapter",
+          "settings": {
+            "heading": "§12. Postanowienia końcowe",
+            "text": "<p>[Uzupełnij: zasady zmiany regulaminu, prawo właściwe, data wejścia w życie]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7",
+        "chapter-8",
+        "chapter-9",
+        "chapter-10",
+        "chapter-11",
+        "chapter-12"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

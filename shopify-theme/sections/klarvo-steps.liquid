@@ -1,0 +1,88 @@
+{%- render 'klarvo-section-style', section: section -%}
+<section
+  class="klarvo-steps color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  {% if section.settings.heading != blank %}
+    aria-labelledby="KlarvoSteps-{{ section.id }}"
+  {% endif %}
+>
+  <div class="page-width">
+    <header class="klarvo-section-head klarvo-section-head--center">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 id="KlarvoSteps-{{ section.id }}" class="klarvo-title klarvo-reveal">{{ section.settings.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-lead klarvo-lead--muted klarvo-reveal">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </header>
+
+    <ol class="klarvo-steps__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="klarvo-step klarvo-reveal" style="--klarvo-delay: {{ forloop.index0 | times: 80 }}ms;" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}
+            <div class="klarvo-step__media">
+              {{
+                block.settings.image
+                | image_url: width: 1200
+                | image_tag:
+                  widths: '375, 550, 750, 1000, 1200',
+                  sizes: '(min-width: 990px) 33vw, 100vw',
+                  loading: 'lazy',
+                  class: 'klarvo-step__img'
+              }}
+            </div>
+          {%- endif -%}
+          <span class="klarvo-step__number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="klarvo-step__title">
+            <span class="visually-hidden">{{ 'klarvo.general.step' | t: number: forloop.index }}:</span>
+            {{ block.settings.title | escape }}
+          </h3>
+          {%- if block.settings.text != blank -%}
+            <div class="klarvo-step__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Sposób działania",
+  "tag": "div",
+  "class": "section-klarvo-steps",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-2" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Jak to działa" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Trzy kroki do czystej szyby." },
+    { "type": "richtext", "id": "text", "label": "Opis" },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Krok",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Zdjęcie (opcjonalnie)" },
+        { "type": "text", "id": "title", "label": "Tytuł", "default": "Krok" },
+        { "type": "richtext", "id": "text", "label": "Opis", "default": "<p>Opis kroku.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Sposób działania",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Przygotuj", "text": "<p>Załóż czyste pady, podłącz zasilanie i zabezpiecz urządzenie zgodnie z instrukcją producenta.</p>" } },
+        { "type": "step", "settings": { "title": "Umieść na szybie", "text": "<p>Przyłóż robota do szyby i włącz go. Urządzenie utrzyma się na powierzchni.</p>" } },
+        { "type": "step", "settings": { "title": "Uruchom", "text": "<p>Rozpocznij pracę przyciskiem lub pilotem. Po zakończeniu zdejmij robota z szyby.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

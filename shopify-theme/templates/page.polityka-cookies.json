@@ -1,0 +1,85 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Polityka cookies",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": false,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "1. Czym są pliki cookies",
+            "text": "<p>[Uzupełnij: krótkie wyjaśnienie, czym są pliki cookies i podobne technologie]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "2. Rodzaje wykorzystywanych plików cookies",
+            "text": "<p>[Uzupełnij: cookies niezbędne, funkcjonalne, analityczne, marketingowe – zgodnie z faktycznie używanymi narzędziami i aplikacjami]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "3. Pliki cookies platformy Shopify",
+            "text": "<p>[Uzupełnij na podstawie aktualnej dokumentacji Shopify dotyczącej plików cookies]</p>"
+          }
+        },
+        "chapter-4": {
+          "type": "chapter",
+          "settings": {
+            "heading": "4. Zgoda i zarządzanie preferencjami",
+            "text": "<p>[Uzupełnij: sposób wyrażania i wycofywania zgody. Skonfiguruj baner zgód w panelu Shopify (Ustawienia → Prywatność klientów)]</p>"
+          }
+        },
+        "chapter-5": {
+          "type": "chapter",
+          "settings": {
+            "heading": "5. Ustawienia przeglądarki",
+            "text": "<p>[Uzupełnij: jak zarządzać plikami cookies w ustawieniach przeglądarki]</p>"
+          }
+        },
+        "chapter-6": {
+          "type": "chapter",
+          "settings": {
+            "heading": "6. Kontakt",
+            "text": "<p>[Uzupełnij: dane kontaktowe w sprawach plików cookies]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

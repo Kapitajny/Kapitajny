@@ -1,0 +1,128 @@
+{%- render 'klarvo-section-style', section: section -%}
+{%- liquid
+  assign use_page_content = false
+  if section.settings.source == 'page'
+    assign use_page_content = true
+  elsif section.settings.source == 'auto' and page.content != blank
+    assign use_page_content = true
+  endif
+-%}
+<article class="klarvo-legal color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding">
+  <div class="page-width page-width--narrow klarvo-legal__inner">
+    <header class="klarvo-legal__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 class="klarvo-title klarvo-title--lg">{{ page.title | default: section.settings.fallback_title | escape }}</h1>
+      {%- if section.settings.updated != blank -%}
+        <p class="klarvo-legal__meta">{{ 'klarvo.legal.updated' | t }}: {{ section.settings.updated | escape }}</p>
+      {%- endif -%}
+    </header>
+
+    {%- if section.settings.notice != blank -%}
+      {%- if request.design_mode or section.settings.notice_public -%}
+        <div class="klarvo-legal__notice" role="note">
+          {%- render 'klarvo-icon', name: 'info' -%}
+          <div class="rte">{{ section.settings.notice }}</div>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+
+    {%- liquid
+      assign seller_filled = false
+      if settings.seller_company != blank or settings.seller_address != blank or settings.seller_nip != blank
+        assign seller_filled = true
+      endif
+    -%}
+    {%- if section.settings.show_seller and seller_filled or section.settings.show_seller and request.design_mode -%}
+      <div class="klarvo-legal__seller">
+        <h2 class="klarvo-legal__seller-heading">{{ section.settings.seller_heading | escape }}</h2>
+        {%- render 'klarvo-seller-info', show_contact: true -%}
+      </div>
+    {%- endif -%}
+
+    {%- if use_page_content -%}
+      <div class="klarvo-legal__content rte">{{ page.content }}</div>
+    {%- else -%}
+      {%- if section.settings.show_toc and section.blocks.size > 2 -%}
+        <nav class="klarvo-legal__toc" aria-label="{{ 'klarvo.legal.toc' | t }}">
+          <p class="klarvo-legal__toc-title">{{ 'klarvo.legal.toc' | t }}</p>
+          <ol role="list">
+            {%- for block in section.blocks -%}
+              <li><a href="#{{ block.id }}">{{ block.settings.heading | escape }}</a></li>
+            {%- endfor -%}
+          </ol>
+        </nav>
+      {%- endif -%}
+      <div class="klarvo-legal__content">
+        {%- for block in section.blocks -%}
+          <section class="klarvo-legal__chapter" id="{{ block.id }}" {{ block.shopify_attributes }}>
+            <h2>{{ block.settings.heading | escape }}</h2>
+            <div class="rte">{{ block.settings.text }}</div>
+          </section>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Dokument",
+  "tag": "div",
+  "class": "section-klarvo-legal",
+  "max_blocks": 30,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Dokumenty" },
+    { "type": "text", "id": "fallback_title", "label": "Tytuł zapasowy", "info": "Używany, gdy strona nie ma tytułu.", "default": "Dokument" },
+    { "type": "text", "id": "updated", "label": "Data ostatniej aktualizacji", "info": "Np. 1 stycznia 2027. Gdy puste – ukryte." },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Źródło treści",
+      "options": [
+        { "value": "auto", "label": "Treść strony, a gdy pusta – rozdziały poniżej" },
+        { "value": "page", "label": "Tylko treść strony (panel Shopify → Strony)" },
+        { "value": "blocks", "label": "Tylko rozdziały z edytora motywu" }
+      ],
+      "default": "auto"
+    },
+    { "type": "checkbox", "id": "show_toc", "label": "Pokaż spis treści", "default": true },
+    { "type": "checkbox", "id": "show_seller", "label": "Pokaż dane sprzedawcy", "default": false },
+    { "type": "text", "id": "seller_heading", "label": "Nagłówek danych sprzedawcy", "default": "Dane sprzedawcy" },
+    {
+      "type": "richtext",
+      "id": "notice",
+      "label": "Uwaga redakcyjna",
+      "default": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "notice_public",
+      "label": "Pokazuj uwagę w sklepie",
+      "info": "Domyślnie uwaga jest widoczna tylko w edytorze motywu.",
+      "default": false
+    },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 72 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Rozdział",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Rozdział" },
+        { "type": "richtext", "id": "text", "label": "Treść", "default": "<p>[Uzupełnij treść rozdziału.]</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Dokument",
+      "blocks": [{ "type": "chapter" }]
+    }
+  ]
+}
+{% endschema %}

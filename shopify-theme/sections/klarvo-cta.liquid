@@ -1,0 +1,175 @@
+{%- render 'klarvo-section-style', section: section -%}
+{%- liquid
+  assign cta_product = section.settings.product
+  if cta_product == blank
+    assign cta_product = collections.all.products.first
+  endif
+  assign variant = cta_product.selected_or_first_available_variant
+  assign quick_add = false
+  if section.settings.enable_add_to_cart and cta_product != blank and cta_product.has_only_default_variant
+    assign quick_add = true
+  endif
+-%}
+{%- if quick_add -%}
+  <script src="{{ 'product-form.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section
+  class="klarvo-cta color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  aria-labelledby="KlarvoCta-{{ section.id }}"
+>
+  <div class="page-width klarvo-cta__inner">
+    <div class="klarvo-cta__content">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="KlarvoCta-{{ section.id }}" class="klarvo-display klarvo-display--md klarvo-reveal">
+        {{- section.settings.heading | escape -}}
+      </h2>
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-lead klarvo-lead--muted klarvo-reveal">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      {%- if cta_product != blank -%}
+        <div class="klarvo-cta__buy klarvo-reveal">
+          {%- if section.settings.show_price -%}
+            <p class="klarvo-cta__price">
+              <span class="visually-hidden">{{ 'klarvo.general.price' | t }}:</span>
+              {%- render 'klarvo-money', product: cta_product -%}
+              {%- if section.settings.price_note != blank -%}
+                <span class="klarvo-cta__price-note">{{ section.settings.price_note | escape }}</span>
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+
+          <div class="klarvo-actions klarvo-actions--center">
+            {%- if quick_add -%}
+              {%- assign form_id = 'KlarvoCtaForm-' | append: section.id -%}
+              <product-form class="product-form klarvo-cta__form" data-section-id="{{ section.id }}">
+                <div class="product-form__error-message-wrapper" role="alert" hidden>
+                  <span class="svg-wrapper">{{- 'icon-error.svg' | inline_asset_content -}}</span>
+                  <span class="product-form__error-message"></span>
+                </div>
+                {%- form 'product', cta_product, id: form_id, class: 'form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+                  <input
+                    type="hidden"
+                    name="id"
+                    value="{{ variant.id }}"
+                    class="product-variant-id"
+                    {% unless variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                  <button
+                    type="submit"
+                    name="add"
+                    class="product-form__submit button button--primary klarvo-button"
+                    {% unless variant.available %}
+                      disabled
+                    {% endunless %}
+                  >
+                    <span>
+                      {%- if variant.available -%}
+                        {{ 'products.product.add_to_cart' | t }}
+                      {%- else -%}
+                        {{ 'products.product.sold_out' | t }}
+                      {%- endif -%}
+                    </span>
+                    {%- render 'loading-spinner' -%}
+                  </button>
+                {%- endform -%}
+              </product-form>
+              <a href="{{ cta_product.url }}" class="klarvo-link-arrow">
+                {{- section.settings.link_label | escape -}}
+                {%- render 'klarvo-icon', name: 'arrow' -%}
+              </a>
+            {%- else -%}
+              <a href="{{ cta_product.url }}" class="button button--primary klarvo-button">
+                {{- section.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- elsif request.design_mode -%}
+        <p class="klarvo-editor-note">Dodaj produkt w panelu Shopify lub wybierz go w ustawieniach sekcji.</p>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <ul class="klarvo-assurances klarvo-reveal" role="list">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}>
+              {%- if block.settings.icon != 'none' -%}
+                {%- render 'klarvo-icon', name: block.settings.icon -%}
+              {%- endif -%}
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Wezwanie do zakupu",
+  "tag": "div",
+  "class": "section-klarvo-cta",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-4" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "KLARVO" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Odzyskaj czas, który poświęcasz na mycie okien." },
+    { "type": "richtext", "id": "text", "label": "Opis" },
+    { "type": "product", "id": "product", "label": "Produkt", "info": "Gdy puste – pierwszy produkt sklepu." },
+    { "type": "checkbox", "id": "show_price", "label": "Pokaż cenę", "default": true },
+    { "type": "text", "id": "price_note", "label": "Dopisek przy cenie", "default": "brutto" },
+    {
+      "type": "checkbox",
+      "id": "enable_add_to_cart",
+      "label": "Przycisk „Dodaj do koszyka”",
+      "info": "Działa dla produktów bez wariantów. Produkty z wariantami prowadzą do karty produktu.",
+      "default": true
+    },
+    { "type": "text", "id": "button_label", "label": "Etykieta przycisku (produkt z wariantami)", "default": "Wybierz wariant" },
+    { "type": "text", "id": "link_label", "label": "Etykieta linku do produktu", "default": "Szczegóły produktu" },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 120 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 120 }
+  ],
+  "blocks": [
+    {
+      "type": "assurance",
+      "name": "Informacja",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikona",
+          "options": [
+            { "value": "none", "label": "Brak" },
+            { "value": "lock", "label": "Płatność" },
+            { "value": "truck", "label": "Dostawa" },
+            { "value": "return", "label": "Zwrot" },
+            { "value": "chat", "label": "Wsparcie" },
+            { "value": "shield", "label": "Bezpieczeństwo" },
+            { "value": "check", "label": "Znacznik" }
+          ],
+          "default": "check"
+        },
+        { "type": "text", "id": "text", "label": "Tekst", "default": "Informacja" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Wezwanie do zakupu",
+      "blocks": [
+        { "type": "assurance", "settings": { "icon": "lock", "text": "Bezpieczna płatność w Shopify Checkout" } },
+        { "type": "assurance", "settings": { "icon": "return", "text": "14 dni na odstąpienie od umowy" } },
+        { "type": "assurance", "settings": { "icon": "chat", "text": "Pomoc przez formularz kontaktowy" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

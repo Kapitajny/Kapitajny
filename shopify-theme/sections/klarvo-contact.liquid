@@ -1,0 +1,213 @@
+{%- render 'klarvo-section-style', section: section -%}
+<section
+  class="klarvo-contact color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  aria-labelledby="KlarvoContact-{{ section.id }}"
+>
+  <div class="page-width klarvo-contact__inner">
+    <div class="klarvo-contact__info">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h1 id="KlarvoContact-{{ section.id }}" class="klarvo-title klarvo-title--lg">
+        {{- section.settings.heading | default: page.title | escape -}}
+      </h1>
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-body rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if page.content != blank -%}
+        <div class="klarvo-body rte">{{ page.content }}</div>
+      {%- endif -%}
+
+      <ul class="klarvo-contact__channels" role="list">
+        {%- if settings.seller_email != blank -%}
+          <li>
+            {%- render 'klarvo-icon', name: 'mail' -%}
+            <div>
+              <span class="klarvo-contact__label">{{ 'klarvo.seller.email' | t }}</span>
+              <a href="mailto:{{ settings.seller_email | strip }}">{{ settings.seller_email | escape }}</a>
+            </div>
+          </li>
+        {%- endif -%}
+        {%- if settings.seller_phone != blank -%}
+          <li>
+            {%- render 'klarvo-icon', name: 'phone' -%}
+            <div>
+              <span class="klarvo-contact__label">{{ 'klarvo.seller.phone' | t }}</span>
+              <a href="tel:{{ settings.seller_phone | remove: ' ' | remove: '-' }}">{{ settings.seller_phone | escape }}</a>
+            </div>
+          </li>
+        {%- endif -%}
+        {%- if settings.seller_hours != blank -%}
+          <li>
+            {%- render 'klarvo-icon', name: 'timer' -%}
+            <div>
+              <span class="klarvo-contact__label">{{ 'klarvo.seller.hours' | t }}</span>
+              <span>{{ settings.seller_hours | escape }}</span>
+            </div>
+          </li>
+        {%- endif -%}
+      </ul>
+
+      {%- liquid
+        assign seller_filled = false
+        if settings.seller_company != blank or settings.seller_address != blank or settings.seller_nip != blank
+          assign seller_filled = true
+        endif
+      -%}
+      {%- if section.settings.show_seller and seller_filled or section.settings.show_seller and request.design_mode -%}
+        <div class="klarvo-contact__seller">
+          <h2 class="klarvo-contact__subheading">{{ section.settings.seller_heading | escape }}</h2>
+          {%- render 'klarvo-seller-info', show_contact: false -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="klarvo-contact__form-wrap">
+      {%- form 'contact', id: 'ContactForm', class: 'klarvo-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="klarvo-form__status klarvo-form__status--success" tabindex="-1" autofocus role="status">
+            {%- render 'klarvo-icon', name: 'check' -%}
+            <p>
+              {%- if section.settings.success_message != blank -%}
+                {{ section.settings.success_message | escape }}
+              {%- else -%}
+                {{ 'templates.contact.form.post_success' | t }}
+              {%- endif -%}
+            </p>
+          </div>
+        {%- elsif form.errors -%}
+          <div class="klarvo-form__status klarvo-form__status--error" role="alert" tabindex="-1" autofocus>
+            {%- render 'klarvo-icon', name: 'info' -%}
+            <div>
+              <p>{{ 'templates.contact.form.error_heading' | t }}</p>
+              {{ form.errors | default_errors }}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <h2 class="klarvo-contact__subheading">{{ section.settings.form_heading | escape }}</h2>
+
+        <div class="klarvo-form__grid">
+          <div class="klarvo-field">
+            <label for="ContactForm-name">{{ 'klarvo.contact.name' | t }}</label>
+            <input
+              id="ContactForm-name"
+              type="text"
+              name="contact[{{ 'klarvo.contact.name' | t }}]"
+              value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+              autocomplete="name"
+            >
+          </div>
+          <div class="klarvo-field">
+            <label for="ContactForm-email">
+              {{- 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span>
+            </label>
+            <input
+              id="ContactForm-email"
+              type="email"
+              name="contact[email]"
+              autocomplete="email"
+              spellcheck="false"
+              autocapitalize="off"
+              required
+              aria-required="true"
+              value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+              {% if form.errors contains 'email' %}
+                aria-invalid="true"
+                aria-describedby="ContactForm-email-error"
+              {% endif %}
+            >
+            {%- if form.errors contains 'email' -%}
+              <small class="klarvo-field__error" id="ContactForm-email-error">
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </small>
+            {%- endif -%}
+          </div>
+          <div class="klarvo-field">
+            <label for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+            <input
+              id="ContactForm-phone"
+              type="tel"
+              name="contact[{{ 'templates.contact.form.phone' | t }}]"
+              autocomplete="tel"
+              value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+            >
+          </div>
+          <div class="klarvo-field">
+            <label for="ContactForm-order">{{ 'klarvo.contact.order_number' | t }}</label>
+            <input id="ContactForm-order" type="text" name="contact[{{ 'klarvo.contact.order_number' | t }}]">
+          </div>
+          <div class="klarvo-field klarvo-field--full">
+            <label for="ContactForm-body">
+              {{- 'klarvo.contact.message' | t }} <span aria-hidden="true">*</span>
+            </label>
+            <textarea id="ContactForm-body" name="contact[body]" rows="6" required aria-required="true">
+              {{- form.body -}}
+            </textarea>
+          </div>
+          {%- if section.settings.consent_text != blank -%}
+            <div class="klarvo-field klarvo-field--full klarvo-field--check">
+              <input
+                id="ContactForm-consent"
+                type="checkbox"
+                name="contact[{{ 'klarvo.contact.consent_field' | t }}]"
+                value="{{ 'klarvo.contact.consent_value' | t }}"
+                required
+                aria-required="true"
+              >
+              <label for="ContactForm-consent">{{ section.settings.consent_text }}</label>
+            </div>
+          {%- endif -%}
+        </div>
+        <p class="klarvo-form__required">{{ 'klarvo.contact.required' | t }}</p>
+        <button type="submit" class="button button--primary klarvo-button">
+          {{- 'templates.contact.form.send' | t -}}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kontakt KLARVO",
+  "tag": "div",
+  "class": "section-klarvo-contact",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Kontakt" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Porozmawiajmy." },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Opis",
+      "default": "<p>Masz pytanie o urządzenie, zamówienie lub dostawę? Wypełnij formularz – odpowiemy na podany adres e-mail.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "E-mail, telefon, godziny kontaktu i dane firmy ustawisz w Ustawienia motywu → Dane sprzedawcy."
+    },
+    { "type": "checkbox", "id": "show_seller", "label": "Pokaż dane sprzedawcy", "default": true },
+    { "type": "text", "id": "seller_heading", "label": "Nagłówek danych sprzedawcy", "default": "Sprzedawca" },
+    { "type": "header", "content": "Formularz" },
+    { "type": "text", "id": "form_heading", "label": "Nagłówek formularza", "default": "Napisz do nas" },
+    {
+      "type": "inline_richtext",
+      "id": "consent_text",
+      "label": "Zgoda (checkbox)",
+      "info": "Gdy puste – checkbox nie jest wyświetlany. Treść zgody i klauzuli informacyjnej zweryfikuj z prawnikiem.",
+      "default": "Zapoznałem(-am) się z <a href=\"/pages/polityka-prywatnosci\" title=\"Polityka prywatności\">Polityką prywatności</a> i wyrażam zgodę na kontakt w sprawie mojego zapytania."
+    },
+    { "type": "text", "id": "success_message", "label": "Komunikat po wysłaniu", "default": "Dziękujemy. Wiadomość została wysłana – odpowiemy najszybciej, jak to możliwe." },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "presets": [
+    {
+      "name": "Kontakt KLARVO"
+    }
+  ]
+}
+{% endschema %}

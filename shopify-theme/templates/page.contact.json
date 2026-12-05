@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "contact": {
+      "type": "klarvo-contact",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Kontakt",
+        "heading": "Porozmawiajmy.",
+        "text": "<p>Masz pytanie o urządzenie, zamówienie lub dostawę? Wypełnij formularz – odpowiemy na podany adres e-mail.</p>",
+        "show_seller": true,
+        "seller_heading": "Sprzedawca",
+        "form_heading": "Napisz do nas",
+        "consent_text": "Zapoznałem(-am) się z <a href=\"/pages/polityka-prywatnosci\" title=\"Polityka prywatności\">Polityką prywatności</a> i wyrażam zgodę na kontakt w sprawie mojego zapytania.",
+        "success_message": "Dziękujemy. Wiadomość została wysłana – odpowiemy najszybciej, jak to możliwe.",
+        "padding_top": 80,
+        "padding_bottom": 112
+      }
+    }
+  },
+  "order": [
+    "contact"
+  ]
+}

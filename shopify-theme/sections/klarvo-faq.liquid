@@ -1,0 +1,114 @@
+{%- render 'klarvo-section-style', section: section -%}
+<section
+  class="klarvo-faq color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  aria-labelledby="KlarvoFaq-{{ section.id }}"
+>
+  <div class="page-width klarvo-faq__inner">
+    <header class="klarvo-faq__head">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 id="KlarvoFaq-{{ section.id }}" class="klarvo-title klarvo-reveal">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.text != blank -%}
+        <div class="klarvo-body klarvo-reveal">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </header>
+
+    <div class="klarvo-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="klarvo-faq__item klarvo-reveal" {{ block.shopify_attributes }}>
+          <summary class="klarvo-faq__question">
+            <span>{{ block.settings.question | escape }}</span>
+            <span class="klarvo-faq__toggle" aria-hidden="true">{%- render 'klarvo-icon', name: 'plus' -%}</span>
+          </summary>
+          <div class="klarvo-faq__answer rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{%- if section.settings.structured_data and section.blocks.size > 0 -%}
+  {%- liquid
+    assign faq_items = ''
+    for block in section.blocks
+      if block.settings.question != blank and block.settings.answer != blank
+        unless block.settings.answer contains '[Uzupełnij'
+          assign faq_items = faq_items | append: block.id | append: ','
+        endunless
+      endif
+    endfor
+  -%}
+  {%- if faq_items != blank -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- assign first = true -%}
+          {%- for block in section.blocks -%}
+            {%- if faq_items contains block.id -%}
+              {%- unless first -%},{%- endunless -%}
+              {%- assign first = false -%}
+              {
+                "@type": "Question",
+                "name": {{ block.settings.question | json }},
+                "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} }
+              }
+            {%- endif -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "class": "section-klarvo-faq",
+  "max_blocks": 20,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-1" },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "FAQ" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Najczęstsze pytania" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Opis",
+      "default": "<p>Nie znalazłeś odpowiedzi? <a href=\"/pages/kontakt\" title=\"Kontakt\">Napisz do nas</a>.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "structured_data",
+      "label": "Dane strukturalne FAQ (SEO)",
+      "info": "Pytania, których odpowiedź zawiera „[Uzupełnij”, są pomijane.",
+      "default": true
+    },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Pytanie",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pytanie", "default": "Pytanie" },
+        { "type": "richtext", "id": "answer", "label": "Odpowiedź", "default": "<p>Odpowiedź.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question", "settings": { "question": "Na jakich oknach mogę używać robota?", "answer": "<p>[Uzupełnij na podstawie specyfikacji producenta: rodzaje szyb, minimalny rozmiar powierzchni, okna bezramowe.]</p>" } },
+        { "type": "question", "settings": { "question": "Jak zamówić i zapłacić?", "answer": "<p>Dodaj produkt do koszyka i przejdź do bezpiecznej kasy Shopify. Dostępne metody płatności zobaczysz na etapie płatności.</p>" } },
+        { "type": "question", "settings": { "question": "Czy mogę zwrócić urządzenie?", "answer": "<p>Jako konsument możesz odstąpić od umowy zawartej na odległość w terminie 14 dni bez podania przyczyny. Szczegóły znajdziesz na stronie Zwroty i reklamacje.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

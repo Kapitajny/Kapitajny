@@ -1,0 +1,109 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "klarvo-legal",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "eyebrow": "Dokumenty",
+        "fallback_title": "Polityka prywatności",
+        "updated": "",
+        "source": "auto",
+        "show_toc": true,
+        "show_seller": false,
+        "seller_heading": "Dane sprzedawcy",
+        "notice": "<p><strong>Szkic struktury dokumentu.</strong> Treść wymaga uzupełnienia danymi sprzedawcy i weryfikacji przez prawnika przed publikacją sklepu. Fragmenty w nawiasach kwadratowych to wskazówki do uzupełnienia.</p>",
+        "notice_public": false,
+        "padding_top": 72,
+        "padding_bottom": 112
+      },
+      "blocks": {
+        "chapter-1": {
+          "type": "chapter",
+          "settings": {
+            "heading": "1. Administrator danych",
+            "text": "<p>[Uzupełnij: pełne dane administratora danych osobowych i dane kontaktowe w sprawach ochrony danych]</p>"
+          }
+        },
+        "chapter-2": {
+          "type": "chapter",
+          "settings": {
+            "heading": "2. Cele i podstawy prawne przetwarzania",
+            "text": "<p>[Uzupełnij: cele przetwarzania (realizacja zamówień, kontakt, obsługa reklamacji, obowiązki podatkowe, marketing) i odpowiadające im podstawy prawne z RODO]</p>"
+          }
+        },
+        "chapter-3": {
+          "type": "chapter",
+          "settings": {
+            "heading": "3. Odbiorcy danych",
+            "text": "<p>[Uzupełnij: kategorie odbiorców – m.in. dostawca platformy sklepu (Shopify), operatorzy płatności, przewoźnicy, biuro rachunkowe]</p>"
+          }
+        },
+        "chapter-4": {
+          "type": "chapter",
+          "settings": {
+            "heading": "4. Przekazywanie danych poza EOG",
+            "text": "<p>[Uzupełnij po weryfikacji dokumentacji dostawców usług (w tym Shopify): czy i na jakiej podstawie dane są przekazywane poza Europejski Obszar Gospodarczy]</p>"
+          }
+        },
+        "chapter-5": {
+          "type": "chapter",
+          "settings": {
+            "heading": "5. Okres przechowywania danych",
+            "text": "<p>[Uzupełnij: okresy przechowywania dla poszczególnych celów]</p>"
+          }
+        },
+        "chapter-6": {
+          "type": "chapter",
+          "settings": {
+            "heading": "6. Prawa osób, których dane dotyczą",
+            "text": "<p>[Uzupełnij: prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia danych, sprzeciwu, cofnięcia zgody oraz prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych]</p>"
+          }
+        },
+        "chapter-7": {
+          "type": "chapter",
+          "settings": {
+            "heading": "7. Dobrowolność podania danych",
+            "text": "<p>[Uzupełnij: które dane są niezbędne do zawarcia umowy, a które są dobrowolne]</p>"
+          }
+        },
+        "chapter-8": {
+          "type": "chapter",
+          "settings": {
+            "heading": "8. Pliki cookies",
+            "text": "<p>[Uzupełnij: odesłanie do Polityki cookies]</p>"
+          }
+        },
+        "chapter-9": {
+          "type": "chapter",
+          "settings": {
+            "heading": "9. Zmiany polityki prywatności",
+            "text": "<p>[Uzupełnij: zasady aktualizacji dokumentu i data obowiązywania]</p>"
+          }
+        }
+      },
+      "block_order": [
+        "chapter-1",
+        "chapter-2",
+        "chapter-3",
+        "chapter-4",
+        "chapter-5",
+        "chapter-6",
+        "chapter-7",
+        "chapter-8",
+        "chapter-9"
+      ]
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

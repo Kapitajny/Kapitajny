@@ -1,0 +1,137 @@
+{%- render 'klarvo-section-style', section: section -%}
+<section
+  class="klarvo-features klarvo-features--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} gradient section-{{ section.id }}-padding"
+  {% if section.settings.heading != blank %}
+    aria-labelledby="KlarvoFeatures-{{ section.id }}"
+  {% endif %}
+>
+  <div class="page-width">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
+      <header class="klarvo-section-head klarvo-section-head--{{ section.settings.heading_alignment }}">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="klarvo-eyebrow klarvo-reveal">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 id="KlarvoFeatures-{{ section.id }}" class="klarvo-title klarvo-reveal">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="klarvo-lead klarvo-lead--muted klarvo-reveal">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </header>
+    {%- endif -%}
+
+    <ul class="klarvo-features__grid" role="list" style="--klarvo-columns: {{ section.settings.columns }};">
+      {%- for block in section.blocks -%}
+        <li class="klarvo-feature klarvo-reveal" style="--klarvo-delay: {{ forloop.index0 | times: 60 }}ms;" {{ block.shopify_attributes }}>
+          {%- if section.settings.marker == 'icon' and block.settings.icon != 'none' -%}
+            <span class="klarvo-feature__icon">{%- render 'klarvo-icon', name: block.settings.icon -%}</span>
+          {%- elsif section.settings.marker == 'number' -%}
+            <span class="klarvo-feature__number" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          {%- endif -%}
+          <h3 class="klarvo-feature__title">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}
+            <div class="klarvo-feature__text">{{ block.settings.text }}</div>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Zalety / lista cech",
+  "tag": "div",
+  "class": "section-klarvo-features",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Schemat kolorów", "default": "scheme-1" },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Styl",
+      "options": [
+        { "value": "cards", "label": "Karty" },
+        { "value": "plain", "label": "Kolumny bez tła" },
+        { "value": "list", "label": "Lista z liniami" }
+      ],
+      "default": "cards"
+    },
+    {
+      "type": "select",
+      "id": "marker",
+      "label": "Oznaczenie elementów",
+      "options": [
+        { "value": "icon", "label": "Ikona" },
+        { "value": "number", "label": "Numer" },
+        { "value": "none", "label": "Brak" }
+      ],
+      "default": "icon"
+    },
+    { "type": "range", "id": "columns", "min": 1, "max": 4, "step": 1, "label": "Kolumny (desktop)", "default": 3 },
+    {
+      "type": "select",
+      "id": "heading_alignment",
+      "label": "Wyrównanie nagłówka",
+      "options": [
+        { "value": "left", "label": "Do lewej" },
+        { "value": "center", "label": "Do środka" }
+      ],
+      "default": "left"
+    },
+    { "type": "text", "id": "eyebrow", "label": "Nadtytuł", "default": "Zalety" },
+    { "type": "text", "id": "heading", "label": "Nagłówek", "default": "Więcej czasu. Mniej obowiązków." },
+    { "type": "richtext", "id": "text", "label": "Opis" },
+    { "type": "header", "content": "Odstępy" },
+    { "type": "range", "id": "padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Górny odstęp", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "label": "Dolny odstęp", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Element",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikona",
+          "options": [
+        { "value": "none", "label": "Brak" },
+        { "value": "window", "label": "Okno" },
+        { "value": "robot", "label": "Robot" },
+        { "value": "route", "label": "Trasa czyszczenia" },
+        { "value": "remote", "label": "Pilot" },
+        { "value": "timer", "label": "Czas" },
+        { "value": "shield", "label": "Bezpieczeństwo" },
+        { "value": "pad", "label": "Pad czyszczący" },
+        { "value": "drop", "label": "Kropla" },
+        { "value": "power", "label": "Zasilanie" },
+        { "value": "home", "label": "Dom" },
+        { "value": "link", "label": "Linka / mocowanie" },
+        { "value": "layers", "label": "Powierzchnie" },
+        { "value": "chat", "label": "Wsparcie" },
+        { "value": "truck", "label": "Dostawa" },
+        { "value": "return", "label": "Zwrot" },
+        { "value": "lock", "label": "Płatność" },
+        { "value": "info", "label": "Informacja" },
+        { "value": "check", "label": "Znacznik" }
+      ],
+          "default": "check"
+        },
+        { "type": "text", "id": "title", "label": "Tytuł", "default": "Zaleta" },
+        { "type": "richtext", "id": "text", "label": "Opis", "default": "<p>Opis zalety.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Zalety / lista cech",
+      "blocks": [
+        { "type": "feature", "settings": { "icon": "timer", "title": "Oszczędność czasu", "text": "<p>Robot myje szybę, a Ty zajmujesz się czymś innym.</p>" } },
+        { "type": "feature", "settings": { "icon": "remote", "title": "Sterowanie pilotem", "text": "<p>Uruchamiasz i zatrzymujesz pracę jednym przyciskiem.</p>" } },
+        { "type": "feature", "settings": { "icon": "pad", "title": "Wymienne pady", "text": "<p>Pady czyszczące możesz łatwo zdjąć i wymienić.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
