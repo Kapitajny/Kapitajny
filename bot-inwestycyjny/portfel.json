@@ -1,0 +1,74 @@
+{
+  "utworzono": "2026-12-06",
+  "wplacono": 20000,
+  "gotowka": 0,
+  "pozycje": {
+    "XDD": {
+      "typ": "akcje",
+      "ilosc": 2.192982,
+      "koszt": 5000
+    },
+    "ETFBSPXPL": {
+      "typ": "ETF",
+      "ilosc": 0.352554,
+      "koszt": 4500
+    },
+    "ETFBW20TR": {
+      "typ": "ETF",
+      "ilosc": 0.401376,
+      "koszt": 3500
+    },
+    "PKO": {
+      "typ": "akcje",
+      "ilosc": 0.313901,
+      "koszt": 3500
+    },
+    "PKN": {
+      "typ": "akcje",
+      "ilosc": 0.279731,
+      "koszt": 3500
+    }
+  },
+  "historia": [
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "XDD",
+      "ilosc": 2.192982,
+      "cena": 22.8,
+      "kwota": 5000
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "ETFBSPXPL",
+      "ilosc": 0.352554,
+      "cena": 127.64,
+      "kwota": 4500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "ETFBW20TR",
+      "ilosc": 0.401376,
+      "cena": 87.2,
+      "kwota": 3500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "PKO",
+      "ilosc": 0.313901,
+      "cena": 111.5,
+      "kwota": 3500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "PKN",
+      "ilosc": 0.279731,
+      "cena": 125.12,
+      "kwota": 3500
+    }
+  ]
+}

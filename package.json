@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "bot": "node bot-inwestycyjny/bot.mjs",
+    "bot:test": "node --test bot-inwestycyjny/portfel.test.mjs"
   },
   "dependencies": {
     "next": "16.4.2",

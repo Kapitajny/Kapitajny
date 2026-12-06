@@ -1,0 +1,42 @@
+{
+  "XDD": {
+    "nazwa": "Mentzen S.A.",
+    "typ": "akcje",
+    "rynek": "NewConnect",
+    "stooq": "xdd",
+    "cena": 22.8,
+    "data": "2026-12-04"
+  },
+  "PKO": {
+    "nazwa": "PKO Bank Polski",
+    "typ": "akcje",
+    "rynek": "GPW",
+    "stooq": "pko",
+    "cena": 111.5,
+    "data": "2026-12-04"
+  },
+  "PKN": {
+    "nazwa": "Orlen",
+    "typ": "akcje",
+    "rynek": "GPW",
+    "stooq": "pkn",
+    "cena": 125.12,
+    "data": "2026-12-04"
+  },
+  "ETFBSPXPL": {
+    "nazwa": "Beta ETF S&P 500 PLN-Hedged",
+    "typ": "ETF",
+    "rynek": "GPW",
+    "stooq": "etfbspxpl",
+    "cena": 127.64,
+    "data": "2026-12-02"
+  },
+  "ETFBW20TR": {
+    "nazwa": "Beta ETF WIG20TR",
+    "typ": "ETF",
+    "rynek": "GPW",
+    "stooq": "etfbw20tr",
+    "cena": 87.2,
+    "data": "2026-12-02"
+  }
+}
