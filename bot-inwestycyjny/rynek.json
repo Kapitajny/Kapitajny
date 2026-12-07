@@ -38,5 +38,31 @@
     "stooq": "etfbw20tr",
     "cena": 87.2,
     "data": "2026-12-02"
+  },
+  "EDO1236": {
+    "nazwa": "Obligacje skarbowe 10-letnie EDO1236",
+    "typ": "obligacja",
+    "rynek": "obligacjeskarbowe.pl",
+    "ulamkowe": false,
+    "cena": 100,
+    "oprocentowanie": [0.0535, 0.055],
+    "oplataZaWykup": 3,
+    "uwagi": "Rok 1: 5,35%. Od roku 2: inflacja + 2,00 pkt proc. – wpisz stawkę na kolejny rok, gdy MF ją ogłosi (0.055 to szacunek: inflacja 3,5% + marża 2%)."
+  },
+  "BTC": {
+    "nazwa": "Bitcoin",
+    "typ": "krypto",
+    "rynek": "zondacrypto (BTC/PLN)",
+    "coingecko": "bitcoin",
+    "cena": 180900,
+    "data": "2026-12-07"
+  },
+  "ETH": {
+    "nazwa": "Ethereum",
+    "typ": "krypto",
+    "rynek": "zondacrypto (ETH/PLN)",
+    "coingecko": "ethereum",
+    "cena": 4000.99,
+    "data": "2026-12-07"
   }
 }

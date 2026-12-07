@@ -1,17 +1,53 @@
 // Logika fikcyjnego portfela: bez plików i sieci, żeby dało się ją łatwo testować.
 // Kwoty pieniędzy trzymamy w groszach (liczby całkowite), żeby uniknąć błędów zaokrągleń.
-// Ilości akcji mogą być ułamkowe – zaokrąglamy je do 6 miejsc po przecinku.
+// Ilości mogą być ułamkowe – zaokrąglamy je do 8 miejsc po przecinku (wystarcza też dla krypto).
+// Wyjątek: instrumenty z "ulamkowe": false (np. obligacje skarbowe) kupujemy tylko w całych sztukach.
 
-const MIEJSCA_ILOSCI = 1e6;
+const MIEJSCA_ILOSCI = 1e8;
+const DZIEN_MS = 24 * 60 * 60 * 1000;
 
 export const naGrosze = (zl) => Math.round(zl * 100);
 export const naZlote = (grosze) => grosze / 100;
 const zaokraglIlosc = (ilosc) => Math.floor(ilosc * MIEJSCA_ILOSCI + 1e-6) / MIEJSCA_ILOSCI;
+const dniMiedzy = (od, do_) => Math.max(0, Math.floor((Date.parse(do_) - Date.parse(od)) / DZIEN_MS));
 
 export function nowyPortfel(budzetZl, data) {
   const grosze = naGrosze(budzetZl);
   if (!(grosze > 0)) throw new Error("Budżet musi być większy od zera.");
-  return { utworzono: data, wplacono: grosze, gotowka: grosze, pozycje: {}, historia: [] };
+  return {
+    utworzono: data,
+    wplacono: grosze,
+    gotowka: grosze,
+    pozycje: {},
+    historia: [{ data, akcja: "wpłata", kwota: grosze }],
+  };
+}
+
+export function wplac(portfel, kwotaZl, data) {
+  const kwota = naGrosze(kwotaZl);
+  if (!(kwota > 0)) throw new Error("Kwota wpłaty musi być większa od zera.");
+  portfel.wplacono += kwota;
+  portfel.gotowka += kwota;
+  portfel.historia.push({ data, akcja: "wpłata", kwota });
+  return kwota;
+}
+
+// Wartość jednej obligacji (np. EDO) w danym dniu: nominał + odsetki.
+// Odsetki kapitalizują się co rok; "oprocentowanie" to lista stawek na kolejne lata
+// (dla lat bez wpisanej stawki bierzemy ostatnią znaną).
+export function wartoscObligacji(info, od, dzis) {
+  const stawki = info.oprocentowanie ?? [0];
+  const stawka = (rok) => stawki[Math.min(rok, stawki.length - 1)];
+  const dni = dniMiedzy(od, dzis);
+  const pelneLata = Math.floor(dni / 365);
+  let wartosc = info.cena;
+  for (let rok = 0; rok < pelneLata; rok++) wartosc *= 1 + stawka(rok);
+  return wartosc * (1 + (stawka(pelneLata) * (dni % 365)) / 365);
+}
+
+// Cena jednej jednostki w danym dniu, liczona tak samo dla wyceny i sprzedaży.
+function cenaJednostki(info, poz, dzis) {
+  return info.typ === "obligacja" ? wartoscObligacji(info, poz.od, dzis) : info.cena;
 }
 
 function instrument(rynek, ticker) {
@@ -22,34 +58,53 @@ function instrument(rynek, ticker) {
 }
 
 // Kupno za podaną kwotę w złotych – jak u brokerów z akcjami ułamkowymi.
+// Dla instrumentów bez części ułamkowych kupujemy tyle całych sztuk, ile się zmieści.
 export function kup(portfel, rynek, ticker, kwotaZl, data) {
-  const { cena, typ } = instrument(rynek, ticker);
-  const kwota = naGrosze(kwotaZl);
-  if (!(kwota > 0)) throw new Error("Kwota zakupu musi być większa od zera.");
-  if (kwota > portfel.gotowka) {
+  const info = instrument(rynek, ticker);
+  const budzet = naGrosze(kwotaZl);
+  if (!(budzet > 0)) throw new Error("Kwota zakupu musi być większa od zera.");
+  if (budzet > portfel.gotowka) {
     throw new Error(`Za mało gotówki: masz ${naZlote(portfel.gotowka).toFixed(2)} zł.`);
   }
-  const ilosc = zaokraglIlosc(naZlote(kwota) / cena);
-  if (ilosc <= 0) throw new Error("Kwota jest za mała, żeby kupić choćby ułamek jednostki.");
 
-  const poz = portfel.pozycje[ticker] ?? { typ, ilosc: 0, koszt: 0 };
+  const calych = info.ulamkowe === false;
+  const ilosc = calych ? Math.floor(naZlote(budzet) / info.cena) : zaokraglIlosc(naZlote(budzet) / info.cena);
+  if (ilosc <= 0) {
+    throw new Error(
+      calych
+        ? `${ticker} kupuje się tylko w całych sztukach po ${info.cena} zł.`
+        : "Kwota jest za mała, żeby kupić choćby ułamek jednostki.",
+    );
+  }
+  const kwota = calych ? naGrosze(ilosc * info.cena) : budzet;
+
+  const poz = portfel.pozycje[ticker] ?? { typ: info.typ, od: data, ilosc: 0, koszt: 0 };
   poz.ilosc = zaokraglIlosc(poz.ilosc + ilosc);
   poz.koszt += kwota;
   portfel.pozycje[ticker] = poz;
   portfel.gotowka -= kwota;
-  portfel.historia.push({ data, akcja: "kupno", ticker, ilosc, cena, kwota });
+  portfel.historia.push({ data, akcja: "kupno", ticker, ilosc, cena: info.cena, kwota });
   return { ilosc, kwota };
 }
 
 // Sprzedaż podanej ilości jednostek (albo "wszystko").
+// Przy obligacjach odejmujemy opłatę za wcześniejszy wykup – nie więcej niż naliczone odsetki.
 export function sprzedaj(portfel, rynek, ticker, ile, data) {
-  const { cena } = instrument(rynek, ticker);
+  const info = instrument(rynek, ticker);
   const poz = portfel.pozycje[ticker];
   if (!poz) throw new Error(`Nie masz w portfelu ${ticker}.`);
   const ilosc = ile === "wszystko" ? poz.ilosc : zaokraglIlosc(Number(ile));
   if (!(ilosc > 0)) throw new Error("Ilość do sprzedaży musi być większa od zera.");
   if (ilosc > poz.ilosc) throw new Error(`Masz tylko ${poz.ilosc} szt. ${ticker}.`);
+  if (info.ulamkowe === false && !Number.isInteger(ilosc)) {
+    throw new Error(`${ticker} sprzedaje się tylko w całych sztukach.`);
+  }
 
+  let cena = cenaJednostki(info, poz, data);
+  if (info.typ === "obligacja" && info.oplataZaWykup) {
+    const odsetki = cena - info.cena;
+    cena -= Math.min(info.oplataZaWykup, odsetki);
+  }
   const kwota = naGrosze(ilosc * cena);
   const kosztCzesci = ilosc === poz.ilosc ? poz.koszt : Math.round((poz.koszt * ilosc) / poz.ilosc);
   const zysk = kwota - kosztCzesci;
@@ -62,18 +117,20 @@ export function sprzedaj(portfel, rynek, ticker, ile, data) {
   return { ilosc, kwota, zysk };
 }
 
-// Wycena portfela po bieżących cenach.
-export function wycena(portfel, rynek) {
+// Wycena portfela po bieżących cenach (obligacje: nominał + odsetki na dzień "dzis").
+export function wycena(portfel, rynek, dzis) {
   const pozycje = Object.entries(portfel.pozycje).map(([ticker, poz]) => {
     const info = rynek[ticker] ?? {};
-    const wartosc = naGrosze(poz.ilosc * (info.cena ?? 0));
+    const cena = info.cena > 0 ? cenaJednostki(info, poz, dzis) : 0;
+    const wartosc = naGrosze(poz.ilosc * cena);
     return {
       ticker,
       nazwa: info.nazwa ?? ticker,
       typ: poz.typ,
       ilosc: poz.ilosc,
-      cena: info.cena,
-      dataCeny: info.data,
+      cenaZakupu: naZlote(poz.koszt) / poz.ilosc,
+      cena,
+      dataCeny: info.typ === "obligacja" ? dzis : info.data,
       koszt: poz.koszt,
       wartosc,
       zysk: wartosc - poz.koszt,

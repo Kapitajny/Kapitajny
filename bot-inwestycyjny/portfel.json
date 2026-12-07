@@ -1,6 +1,6 @@
 {
   "utworzono": "2026-12-06",
-  "wplacono": 20000,
+  "wplacono": 45000,
   "gotowka": 0,
   "pozycje": {
     "XDD": {
@@ -27,9 +27,32 @@
       "typ": "akcje",
       "ilosc": 0.279731,
       "koszt": 3500
+    },
+    "EDO1236": {
+      "typ": "obligacja",
+      "od": "2026-12-07",
+      "ilosc": 1,
+      "koszt": 10000
+    },
+    "BTC": {
+      "typ": "krypto",
+      "od": "2026-12-07",
+      "ilosc": 0.00049751,
+      "koszt": 9000
+    },
+    "ETH": {
+      "typ": "krypto",
+      "od": "2026-12-07",
+      "ilosc": 0.01499628,
+      "koszt": 6000
     }
   },
   "historia": [
+    {
+      "data": "2026-12-06",
+      "akcja": "wpłata",
+      "kwota": 20000
+    },
     {
       "data": "2026-12-06",
       "akcja": "kupno",
@@ -69,6 +92,35 @@
       "ilosc": 0.279731,
       "cena": 125.12,
       "kwota": 3500
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "wpłata",
+      "kwota": 25000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "EDO1236",
+      "ilosc": 1,
+      "cena": 100,
+      "kwota": 10000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "BTC",
+      "ilosc": 0.00049751,
+      "cena": 180900,
+      "kwota": 9000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "ETH",
+      "ilosc": 0.01499628,
+      "cena": 4000.99,
+      "kwota": 6000
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Fikcyjny bot inwestycyjny
 
-Portfel na niby: żadnych prawdziwych pieniędzy ani zleceń. Bot pozwala kupować akcje i ETF-y za kwotę w złotych (części ułamkowe), wycenia portfel i zapisuje historię transakcji.
+Portfel na niby: żadnych prawdziwych pieniędzy ani zleceń. Bot pozwala kupować akcje, ETF-y i krypto za kwotę w złotych (części ułamkowe) oraz obligacje skarbowe (całe sztuki). Wycenia portfel, pokazuje, co urosło, a co spadło, i zapisuje historię transakcji.
 
 - `portfel.json`: gotówka, pozycje i historia transakcji
 - `rynek.json`: instrumenty, jakie zna bot, i ich ostatnie ceny
@@ -9,12 +9,14 @@ Portfel na niby: żadnych prawdziwych pieniędzy ani zleceń. Bot pozwala kupowa
 ## Komendy (z katalogu głównego repo)
 
 ```
-npm run bot -- stan                    wycena portfela
+npm run bot -- stan                    wycena portfela + co urosło / spadło
+npm run bot -- wplac 100               dopłać gotówkę
 npm run bot -- kup XDD 20              kup XDD za 20 zł
+npm run bot -- kup EDO1236 100         kup 1 obligację (tylko całe sztuki)
 npm run bot -- sprzedaj XDD 0.5        sprzedaj 0,5 szt.
 npm run bot -- sprzedaj XDD wszystko
 npm run bot -- cena XDD 23.10          wpisz nową cenę ręcznie
-npm run bot -- odswiez                 pobierz kursy ze stooq.pl
+npm run bot -- odswiez                 pobierz kursy (akcje/ETF: stooq.pl, krypto: CoinGecko)
 npm run bot -- rynek                   lista instrumentów
 npm run bot -- historia                transakcje
 npm run bot -- nowy 200                zacznij od nowa (kasuje portfel!)
@@ -26,5 +28,6 @@ Nowy instrument dodajesz, dopisując go do `rynek.json` (nazwa, typ, rynek, symb
 ## Założenia
 
 - Brak prowizji i podatku: na razie liczymy czysty wynik.
-- Kupno „za kwotę”: ilość = kwota / cena, ucięta do 6 miejsc po przecinku.
-- Ceny startowe pochodzą z serwisów giełdowych z 2–4 grudnia 2026 r. i mogą być nieaktualne.
+- Kupno „za kwotę”: ilość = kwota / cena, ucięta do 8 miejsc po przecinku.
+- Obligacje (np. EDO): wartość = nominał + odsetki naliczane dziennie i kapitalizowane co rok według listy `oprocentowanie` w `rynek.json`. Stawkę na kolejny rok (inflacja + marża) dopisz, gdy będzie znana. Przy sprzedaży przed terminem bot odejmuje opłatę `oplataZaWykup` (3 zł za sztukę), ale nie więcej niż naliczone odsetki.
+- Ceny startowe: akcje i ETF z 2–4 grudnia 2026 r., krypto z 7 grudnia 2026 r. (zondacrypto). Mogą być nieaktualne.
