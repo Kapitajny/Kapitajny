@@ -4,40 +4,40 @@
     "typ": "akcje",
     "rynek": "NewConnect",
     "stooq": "xdd",
-    "cena": 22.8,
-    "data": "2026-12-04"
+    "cena": 22.4,
+    "data": "2026-12-07"
   },
   "PKO": {
     "nazwa": "PKO Bank Polski",
     "typ": "akcje",
     "rynek": "GPW",
     "stooq": "pko",
-    "cena": 111.5,
-    "data": "2026-12-04"
+    "cena": 111.36,
+    "data": "2026-12-09"
   },
   "PKN": {
     "nazwa": "Orlen",
     "typ": "akcje",
     "rynek": "GPW",
     "stooq": "pkn",
-    "cena": 125.12,
-    "data": "2026-12-04"
+    "cena": 118.98,
+    "data": "2026-12-09"
   },
   "ETFBSPXPL": {
     "nazwa": "Beta ETF S&P 500 PLN-Hedged",
     "typ": "ETF",
     "rynek": "GPW",
     "stooq": "etfbspxpl",
-    "cena": 127.64,
-    "data": "2026-12-02"
+    "cena": 125.36,
+    "data": "2026-12-09"
   },
   "ETFBW20TR": {
     "nazwa": "Beta ETF WIG20TR",
     "typ": "ETF",
     "rynek": "GPW",
     "stooq": "etfbw20tr",
-    "cena": 87.2,
-    "data": "2026-12-02"
+    "cena": 86.22,
+    "data": "2026-12-09"
   },
   "EDO1236": {
     "nazwa": "Obligacje skarbowe 10-letnie EDO1236",
@@ -45,7 +45,10 @@
     "rynek": "obligacjeskarbowe.pl",
     "ulamkowe": false,
     "cena": 100,
-    "oprocentowanie": [0.0535, 0.055],
+    "oprocentowanie": [
+      0.0535,
+      0.055
+    ],
     "oplataZaWykup": 3,
     "uwagi": "Rok 1: 5,35%. Od roku 2: inflacja + 2,00 pkt proc. – wpisz stawkę na kolejny rok, gdy MF ją ogłosi (0.055 to szacunek: inflacja 3,5% + marża 2%)."
   },
@@ -54,15 +57,15 @@
     "typ": "krypto",
     "rynek": "zondacrypto (BTC/PLN)",
     "coingecko": "bitcoin",
-    "cena": 180900,
-    "data": "2026-12-07"
+    "cena": 194949.26,
+    "data": "2026-12-09"
   },
   "ETH": {
     "nazwa": "Ethereum",
     "typ": "krypto",
     "rynek": "zondacrypto (ETH/PLN)",
     "coingecko": "ethereum",
-    "cena": 4000.99,
-    "data": "2026-12-07"
+    "cena": 5890.45,
+    "data": "2026-12-09"
   }
 }
