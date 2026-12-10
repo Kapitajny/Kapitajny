@@ -1,0 +1,165 @@
+{
+  "utworzono": "2026-12-06",
+  "wplacono": 65000,
+  "gotowka": 0,
+  "pozycje": {
+    "XDD": {
+      "typ": "akcje",
+      "ilosc": 2.192982,
+      "koszt": 5000
+    },
+    "ETFBSPXPL": {
+      "typ": "ETF",
+      "ilosc": 0.352554,
+      "koszt": 4500
+    },
+    "ETFBW20TR": {
+      "typ": "ETF",
+      "ilosc": 0.401376,
+      "koszt": 3500
+    },
+    "PKO": {
+      "typ": "akcje",
+      "ilosc": 0.313901,
+      "koszt": 3500
+    },
+    "PKN": {
+      "typ": "akcje",
+      "ilosc": 0.279731,
+      "koszt": 3500
+    },
+    "EDO1236": {
+      "typ": "obligacja",
+      "od": "2026-12-07",
+      "ilosc": 1,
+      "koszt": 10000
+    },
+    "BTC": {
+      "typ": "krypto",
+      "od": "2026-12-07",
+      "ilosc": 0.00049751,
+      "koszt": 9000
+    },
+    "ETH": {
+      "typ": "krypto",
+      "od": "2026-12-07",
+      "ilosc": 0.01499628,
+      "koszt": 6000
+    },
+    "TSLA": {
+      "typ": "akcje",
+      "od": "2026-12-10",
+      "ilosc": 0.06995374,
+      "koszt": 10000
+    },
+    "EIMI": {
+      "typ": "ETF",
+      "od": "2026-12-10",
+      "ilosc": 0.50237149,
+      "koszt": 10000
+    }
+  },
+  "historia": [
+    {
+      "data": "2026-12-06",
+      "akcja": "wpłata",
+      "kwota": 20000
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "XDD",
+      "ilosc": 2.192982,
+      "cena": 22.8,
+      "kwota": 5000
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "ETFBSPXPL",
+      "ilosc": 0.352554,
+      "cena": 127.64,
+      "kwota": 4500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "ETFBW20TR",
+      "ilosc": 0.401376,
+      "cena": 87.2,
+      "kwota": 3500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "PKO",
+      "ilosc": 0.313901,
+      "cena": 111.5,
+      "kwota": 3500
+    },
+    {
+      "data": "2026-12-06",
+      "akcja": "kupno",
+      "ticker": "PKN",
+      "ilosc": 0.279731,
+      "cena": 125.12,
+      "kwota": 3500
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "wpłata",
+      "kwota": 25000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "EDO1236",
+      "ilosc": 1,
+      "cena": 100,
+      "kwota": 10000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "BTC",
+      "ilosc": 0.00049751,
+      "cena": 180900,
+      "kwota": 9000
+    },
+    {
+      "data": "2026-12-07",
+      "akcja": "kupno",
+      "ticker": "ETH",
+      "ilosc": 0.01499628,
+      "cena": 4000.99,
+      "kwota": 6000
+    },
+    {
+      "data": "2026-12-10",
+      "akcja": "wpłata",
+      "kwota": 20000
+    },
+    {
+      "data": "2026-12-10",
+      "akcja": "kupno",
+      "ticker": "TSLA",
+      "ilosc": 0.06995374,
+      "cena": 1429.5161159999998,
+      "waluta": "USD",
+      "cenaWaluta": 349.02,
+      "kursWaluty": 4.0958,
+      "kwota": 10000
+    },
+    {
+      "data": "2026-12-10",
+      "akcja": "kupno",
+      "ticker": "EIMI",
+      "ilosc": 0.50237149,
+      "cena": 199.05588,
+      "waluta": "USD",
+      "cenaWaluta": 48.6,
+      "kursWaluty": 4.0958,
+      "kwota": 10000
+    }
+  ]
+}
