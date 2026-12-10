@@ -30,4 +30,5 @@ Nowy instrument dodajesz, dopisując go do `rynek.json` (nazwa, typ, rynek, symb
 - Brak prowizji i podatku: na razie liczymy czysty wynik.
 - Kupno „za kwotę”: ilość = kwota / cena, ucięta do 8 miejsc po przecinku.
 - Obligacje (np. EDO): wartość = nominał + odsetki naliczane dziennie i kapitalizowane co rok według listy `oprocentowanie` w `rynek.json`. Stawkę na kolejny rok (inflacja + marża) dopisz, gdy będzie znana. Przy sprzedaży przed terminem bot odejmuje opłatę `oplataZaWykup` (3 zł za sztukę), ale nie więcej niż naliczone odsetki.
+- Instrumenty zagraniczne (np. Tesla, EIMI) mają w `rynek.json` pole `"waluta": "USD"` i cenę w dolarach. Bot przelicza ją na złote kursem z wpisu `USDPLN`, więc wynik uwzględnia też zmiany kursu dolara. Kurs aktualizujesz tak jak cenę: `npm run bot -- cena USDPLN 4.10`.
 - Ceny startowe: akcje i ETF z 2–4 grudnia 2026 r., krypto z 7 grudnia 2026 r. (zondacrypto). Mogą być nieaktualne.

@@ -67,5 +67,31 @@
     "coingecko": "ethereum",
     "cena": 5890.45,
     "data": "2026-12-09"
+  },
+  "USDPLN": {
+    "nazwa": "Kurs dolara (średni NBP)",
+    "typ": "waluta",
+    "rynek": "NBP, tabela A",
+    "stooq": "usdpln",
+    "cena": 4.0958,
+    "data": "2026-12-09"
+  },
+  "TSLA": {
+    "nazwa": "Tesla",
+    "typ": "akcje",
+    "rynek": "NASDAQ",
+    "waluta": "USD",
+    "stooq": "tsla.us",
+    "cena": 349.02,
+    "data": "2026-12-09"
+  },
+  "EIMI": {
+    "nazwa": "iShares Core MSCI EM IMI (rynki wschodzące)",
+    "typ": "ETF",
+    "rynek": "LSE",
+    "waluta": "USD",
+    "cena": 48.6,
+    "data": "2026-12-04",
+    "uwagi": "ETF akumulujący na ok. 3000 spółek z rynków wschodzących, TER 0,18%. Cenę w USD aktualizuj ręcznie (komenda cena)."
   }
 }

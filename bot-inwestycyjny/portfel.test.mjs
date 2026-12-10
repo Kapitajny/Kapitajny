@@ -1,7 +1,7 @@
 // Uruchom: npm run bot:test
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { kup, nowyPortfel, sprzedaj, wartoscObligacji, wplac, wycena } from "./portfel.mjs";
+import { cenaPLN, kup, nowyPortfel, sprzedaj, wartoscObligacji, wplac, wycena } from "./portfel.mjs";
 
 const rynek = () => ({
   XDD: { nazwa: "Mentzen S.A.", typ: "akcje", cena: 22.8 },
@@ -109,4 +109,16 @@ test("obligacja: wycena rośnie z czasem, wcześniejszy wykup kosztuje max. 3 z�
   kup(p2, r, "EDO", 100, "2026-12-07");
   const { kwota: kwota2 } = sprzedaj(p2, r, "EDO", 1, "2026-12-17"); // odsetki < 3 zł
   assert.equal(kwota2, 10000);
+});
+
+test("instrument w dolarach: cena przeliczana na złote kursem USDPLN", () => {
+  const r = { ...rynek(), USDPLN: { typ: "waluta", cena: 4 }, TSLA: { typ: "akcje", waluta: "USD", cena: 250 } };
+  assert.equal(cenaPLN(r, r.TSLA), 1000);
+  const p = nowyPortfel(100, "d");
+  const { ilosc } = kup(p, r, "TSLA", 100, "d");
+  assert.equal(ilosc, 0.1);
+  assert.equal(p.historia.at(-1).cenaWaluta, 250);
+  r.USDPLN.cena = 4.4; // złoty słabnie – pozycja w dolarach zyskuje 10%
+  assert.equal(wycena(p, r, "d").pozycje[0].zysk, 1000);
+  assert.throws(() => kup(p, r, "USDPLN", 1, "d"), /kurs waluty/);
 });

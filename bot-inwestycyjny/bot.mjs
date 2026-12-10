@@ -133,9 +133,11 @@ async function main([komenda = "pomoc", ...arg]) {
       break;
     case "kup": {
       const portfel = wczytajPortfel();
-      const { ilosc, kwota } = kup(portfel, rynek, ticker, liczba(arg[1]), dzis());
+      const { ilosc, kwota, cena } = kup(portfel, rynek, ticker, liczba(arg[1]), dzis());
       zapisz(PLIK_PORTFELA, portfel);
-      console.log(`Kupiono ${szt(ilosc)} szt. ${ticker} za ${zl(kwota)} (po ${kurs(rynek[ticker].cena)} zł).`);
+      const info = rynek[ticker];
+      const wWalucie = info.waluta ? ` = ${kurs(info.cena)} ${info.waluta} × ${info.waluta}PLN ${rynek[`${info.waluta}PLN`].cena}` : "";
+      console.log(`Kupiono ${szt(ilosc)} szt. ${ticker} za ${zl(kwota)} (po ${kurs(cena)} zł${wWalucie}).`);
       console.log(`Zostało gotówki: ${zl(portfel.gotowka)}`);
       break;
     }
@@ -154,7 +156,7 @@ async function main([komenda = "pomoc", ...arg]) {
       rynek[ticker].cena = cena;
       rynek[ticker].data = arg[2] ?? dzis();
       zapisz(PLIK_RYNKU, rynek);
-      console.log(`${ticker}: ${cena.toFixed(2)} zł (${rynek[ticker].data})`);
+      console.log(`${ticker}: ${cena} ${rynek[ticker].waluta ?? "zł"} (${rynek[ticker].data})`);
       break;
     }
     case "odswiez":
@@ -169,6 +171,7 @@ async function main([komenda = "pomoc", ...arg]) {
           Typ: i.typ,
           Rynek: i.rynek,
           Cena: i.cena,
+          Waluta: i.waluta ?? "PLN",
           "Z dnia": i.data,
         })),
       );

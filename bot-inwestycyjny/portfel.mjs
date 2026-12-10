@@ -45,15 +45,31 @@ export function wartoscObligacji(info, od, dzis) {
   return wartosc * (1 + (stawka(pelneLata) * (dni % 365)) / 365);
 }
 
-// Cena jednej jednostki w danym dniu, liczona tak samo dla wyceny i sprzedaży.
-function cenaJednostki(info, poz, dzis) {
-  return info.typ === "obligacja" ? wartoscObligacji(info, poz.od, dzis) : info.cena;
+// Cena w złotych. Instrumenty notowane w obcej walucie ("waluta": "USD") przeliczamy
+// kursem zapisanym w rynek.json pod kluczem np. "USDPLN".
+export function cenaPLN(rynek, info) {
+  if (!info.waluta || info.waluta === "PLN") return info.cena;
+  const kurs = rynek[`${info.waluta}PLN`]?.cena;
+  if (!(kurs > 0)) throw new Error(`Brak kursu ${info.waluta}PLN w rynek.json.`);
+  return info.cena * kurs;
+}
+
+// Cena jednej jednostki w złotych w danym dniu, liczona tak samo dla wyceny i sprzedaży.
+function cenaJednostki(rynek, info, poz, dzis) {
+  return info.typ === "obligacja" ? wartoscObligacji(info, poz.od, dzis) : cenaPLN(rynek, info);
+}
+
+// Przy instrumentach w obcej walucie zapisujemy w historii też cenę oryginalną i kurs.
+function walutaDoHistorii(rynek, info) {
+  if (!info.waluta || info.waluta === "PLN") return {};
+  return { waluta: info.waluta, cenaWaluta: info.cena, kursWaluty: rynek[`${info.waluta}PLN`].cena };
 }
 
 function instrument(rynek, ticker) {
   const info = rynek[ticker];
   if (!info) throw new Error(`Nie znam instrumentu ${ticker}. Dodaj go do rynek.json.`);
   if (!(info.cena > 0)) throw new Error(`Brak ceny dla ${ticker}. Ustaw ją komendą "cena".`);
+  if (info.typ === "waluta") throw new Error(`${ticker} to kurs waluty – służy tylko do przeliczeń.`);
   return info;
 }
 
@@ -67,24 +83,25 @@ export function kup(portfel, rynek, ticker, kwotaZl, data) {
     throw new Error(`Za mało gotówki: masz ${naZlote(portfel.gotowka).toFixed(2)} zł.`);
   }
 
+  const cena = cenaPLN(rynek, info);
   const calych = info.ulamkowe === false;
-  const ilosc = calych ? Math.floor(naZlote(budzet) / info.cena) : zaokraglIlosc(naZlote(budzet) / info.cena);
+  const ilosc = calych ? Math.floor(naZlote(budzet) / cena) : zaokraglIlosc(naZlote(budzet) / cena);
   if (ilosc <= 0) {
     throw new Error(
       calych
-        ? `${ticker} kupuje się tylko w całych sztukach po ${info.cena} zł.`
+        ? `${ticker} kupuje się tylko w całych sztukach po ${cena} zł.`
         : "Kwota jest za mała, żeby kupić choćby ułamek jednostki.",
     );
   }
-  const kwota = calych ? naGrosze(ilosc * info.cena) : budzet;
+  const kwota = calych ? naGrosze(ilosc * cena) : budzet;
 
   const poz = portfel.pozycje[ticker] ?? { typ: info.typ, od: data, ilosc: 0, koszt: 0 };
   poz.ilosc = zaokraglIlosc(poz.ilosc + ilosc);
   poz.koszt += kwota;
   portfel.pozycje[ticker] = poz;
   portfel.gotowka -= kwota;
-  portfel.historia.push({ data, akcja: "kupno", ticker, ilosc, cena: info.cena, kwota });
-  return { ilosc, kwota };
+  portfel.historia.push({ data, akcja: "kupno", ticker, ilosc, cena, ...walutaDoHistorii(rynek, info), kwota });
+  return { ilosc, kwota, cena };
 }
 
 // Sprzedaż podanej ilości jednostek (albo "wszystko").
@@ -100,7 +117,7 @@ export function sprzedaj(portfel, rynek, ticker, ile, data) {
     throw new Error(`${ticker} sprzedaje się tylko w całych sztukach.`);
   }
 
-  let cena = cenaJednostki(info, poz, data);
+  let cena = cenaJednostki(rynek, info, poz, data);
   if (info.typ === "obligacja" && info.oplataZaWykup) {
     const odsetki = cena - info.cena;
     cena -= Math.min(info.oplataZaWykup, odsetki);
@@ -113,7 +130,7 @@ export function sprzedaj(portfel, rynek, ticker, ile, data) {
   poz.koszt -= kosztCzesci;
   if (poz.ilosc === 0) delete portfel.pozycje[ticker];
   portfel.gotowka += kwota;
-  portfel.historia.push({ data, akcja: "sprzedaż", ticker, ilosc, cena, kwota, zysk });
+  portfel.historia.push({ data, akcja: "sprzedaż", ticker, ilosc, cena, ...walutaDoHistorii(rynek, info), kwota, zysk });
   return { ilosc, kwota, zysk };
 }
 
@@ -121,7 +138,7 @@ export function sprzedaj(portfel, rynek, ticker, ile, data) {
 export function wycena(portfel, rynek, dzis) {
   const pozycje = Object.entries(portfel.pozycje).map(([ticker, poz]) => {
     const info = rynek[ticker] ?? {};
-    const cena = info.cena > 0 ? cenaJednostki(info, poz, dzis) : 0;
+    const cena = info.cena > 0 ? cenaJednostki(rynek, info, poz, dzis) : 0;
     const wartosc = naGrosze(poz.ilosc * cena);
     return {
       ticker,
